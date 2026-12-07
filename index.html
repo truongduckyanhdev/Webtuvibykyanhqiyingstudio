@@ -48,7 +48,27 @@
   </script>
 
   <style>
-    body {
+    :root {
+      --palace-height: 212px;
+    }
+    @media (min-width: 768px) {
+      :root {
+        --palace-height: 226px;
+      }
+    }
+    @media (min-width: 1024px) {
+      :root {
+        --palace-height: 248px;
+      }
+    }
+    @media (min-width: 1280px) {
+      :root {
+        --palace-height: 262px;
+      }
+    }
+
+    html, body {
+      overflow-x: hidden;
       background-color: #FAF8F3;
       color: #0F1E36;
       font-family: 'Be Vietnam Pro', sans-serif;
@@ -60,11 +80,11 @@
       font-family: 'Noto Serif', serif;
     }
 
-    /* Ngũ Hành Màu Sắc Chuẩn Mực (Tuyệt đối không đỏ chói) */
+    /* Ngũ Hành Màu Sắc Chuẩn Mực (Tuyệt đối không đỏ chói, dùng cam hổ phách / vàng đồng cho Hỏa) */
     .el-kim { color: #8A6D1B; }       /* Kim: Vàng đồng cổ */
     .el-moc { color: #157A5E; }       /* Mộc: Xanh ngọc bích */
     .el-thuy { color: #1E40AF; }      /* Thủy: Xanh lam thẫm */
-    .el-hoa { color: #9A3412; }       /* Hỏa: Hổ phách trầm / Nâu đỏ đất */
+    .el-hoa { color: #B45309; }       /* Hỏa: Cam hổ phách trầm */
     .el-tho { color: #6E473B; }       /* Thổ: Nâu đất trầm */
 
     .cat-tinh { color: #136F56; }     /* Cát tinh: Xanh ngọc trầm */
@@ -78,14 +98,16 @@
     .badge-khoa { background-color: #E0E7FF; color: #1E3A8A; border: 1px solid #1E40AF; }
     .badge-ky { background-color: #F3E8FF; color: #581C87; border: 1px solid #6B21A8; }
 
-    /* Lưới Thiên Bàn 4x4 */
+    /* Lưới Thiên Bàn 4x4 cố định đều nhau 100% */
     .tuvi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-template-rows: repeat(4, minmax(225px, auto));
+      grid-template-rows: repeat(4, var(--palace-height));
       border: 2px solid #B8860B;
       background-color: #B8860B;
       gap: 1.5px;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .palace-cell {
@@ -93,12 +115,47 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
       cursor: pointer;
       position: relative;
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+      padding: clamp(5px, 0.7vw, 10px);
     }
     .palace-cell:hover {
       background-color: #F6F1E3;
+    }
+
+    /* Fluid Typography cho 4 tầng bên trong mỗi cung (sắc nét trên iPad & Desktop) */
+    .palace-tier-top {
+      font-size: clamp(9.5px, 1.25vw, 11.5px);
+      line-height: 1.2;
+    }
+    .palace-cung-title {
+      font-size: clamp(10.5px, 1.45vw, 13.5px);
+      line-height: 1.15;
+    }
+    .palace-chinh-tinh {
+      font-size: clamp(11.5px, 1.5vw, 14px);
+      line-height: 1.25;
+    }
+    .palace-phu-tinh {
+      font-size: clamp(9.5px, 1.18vw, 11.2px);
+      line-height: 1.28;
+    }
+    .palace-tier-bottom {
+      font-size: clamp(9px, 1.12vw, 10.8px);
+      line-height: 1.2;
+    }
+
+    .palace-stars-scroll {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .palace-stars-scroll::-webkit-scrollbar {
+      display: none;
     }
 
     /* Highlight Tam Phương Tứ Chính */
@@ -121,10 +178,15 @@
       grid-row: 2 / span 2;
       background: radial-gradient(circle at center, #FFFDF9 0%, #F4EFE2 100%);
       position: relative;
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
     }
 
     /* Print Styling */
     @media print {
+      :root { --palace-height: 192px; }
       body { background: #FFFFFF !important; }
       .no-print { display: none !important; }
       .print-only { display: block !important; }
@@ -134,7 +196,6 @@
         page-break-inside: avoid;
       }
       .palace-cell {
-        min-height: 185px !important;
         background: #FFFFFF !important;
       }
     }
@@ -169,19 +230,19 @@
             <p class="text-[11px] text-parchment tracking-wide">Tử Vi Nam Phái &amp; Huyền Học Đông Phương (UTC+7)</p>
           </div>
         </div>
-        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-gold-600 text-gold-400 hover:bg-navy-800" aria-label="Mở menu">
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-gold-600 text-gold-400 hover:bg-navy-800" aria-label="Mở menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
 
       <!-- Navigation Tabs -->
-      <nav id="main-nav" class="hidden lg:flex flex-wrap items-center gap-1.5 text-xs sm:text-sm">
-        <button data-tab="tuvi" class="nav-tab active px-3 py-2 rounded-lg font-medium bg-gold-600 text-navy-950 shadow transition">1. Lá Số Tử Vi</button>
-        <button data-tab="battu" class="nav-tab px-3 py-2 rounded-lg font-medium text-ivory hover:bg-navy-800 transition">2. Bát Tự Tứ Trụ</button>
-        <button data-tab="lich" class="nav-tab px-3 py-2 rounded-lg font-medium text-ivory hover:bg-navy-800 transition">3. Lịch Âm Dương</button>
-        <button data-tab="battrach" class="nav-tab px-3 py-2 rounded-lg font-medium text-ivory hover:bg-navy-800 transition">4. Tuổi &amp; Bát Trạch</button>
-        <button data-tab="dieutinh" class="nav-tab px-3 py-2 rounded-lg font-medium text-ivory hover:bg-navy-800 transition">5. Tra Cứu 112 Sao</button>
-        <button data-tab="hoso" class="nav-tab px-3 py-2 rounded-lg font-medium text-ivory hover:bg-navy-800 transition flex items-center gap-1">
+      <nav id="main-nav" class="hidden md:flex md:flex-wrap items-center gap-1.5 text-xs lg:text-sm">
+        <button data-tab="tuvi" class="nav-tab active px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-lg font-medium bg-gold-600 text-navy-950 shadow transition">1. Lá Số Tử Vi</button>
+        <button data-tab="battu" class="nav-tab px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-lg font-medium text-ivory hover:bg-navy-800 transition">2. Bát Tự Tứ Trụ</button>
+        <button data-tab="lich" class="nav-tab px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-lg font-medium text-ivory hover:bg-navy-800 transition">3. Lịch Âm Dương</button>
+        <button data-tab="battrach" class="nav-tab px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-lg font-medium text-ivory hover:bg-navy-800 transition">4. Tuổi &amp; Bát Trạch</button>
+        <button data-tab="dieutinh" class="nav-tab px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-lg font-medium text-ivory hover:bg-navy-800 transition">5. Tra Cứu 112 Sao</button>
+        <button data-tab="hoso" class="nav-tab px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-lg font-medium text-ivory hover:bg-navy-800 transition flex items-center gap-1">
           <span>6. Kho Lá Số</span>
           <span id="saved-count-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-gold-500 text-navy-950 font-bold">0</span>
         </button>
@@ -243,16 +304,16 @@
           <!-- Ngày / Tháng / Năm -->
           <div class="grid grid-cols-3 gap-2 sm:col-span-2">
             <div>
-              <label class="block text-xs font-semibold text-navy-900 mb-1">Ngày Sinh</label>
-              <select id="inp-day" class="w-full px-2.5 py-2 rounded-lg bg-ivory border border-gold-600/50"></select>
+              <label class="block text-[11px] sm:text-xs font-semibold text-navy-900 mb-1 truncate">Ngày Sinh</label>
+              <select id="inp-day" class="w-full px-2 sm:px-2.5 py-2 rounded-lg bg-ivory border border-gold-600/50 text-xs sm:text-sm"></select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-navy-900 mb-1">Tháng Sinh</label>
-              <select id="inp-month" class="w-full px-2.5 py-2 rounded-lg bg-ivory border border-gold-600/50"></select>
+              <label class="block text-[11px] sm:text-xs font-semibold text-navy-900 mb-1 truncate">Tháng Sinh</label>
+              <select id="inp-month" class="w-full px-2 sm:px-2.5 py-2 rounded-lg bg-ivory border border-gold-600/50 text-xs sm:text-sm"></select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-navy-900 mb-1">Năm Sinh (1900–2100)</label>
-              <input type="number" id="inp-year" min="1900" max="2100" value="1990" class="w-full px-2.5 py-2 rounded-lg bg-ivory border border-gold-600/50" required />
+              <label class="block text-[11px] sm:text-xs font-semibold text-navy-900 mb-1 truncate">Năm Sinh</label>
+              <input type="number" id="inp-year" min="1900" max="2100" value="1990" class="w-full px-2 sm:px-2.5 py-2 rounded-lg bg-ivory border border-gold-600/50 text-xs sm:text-sm" required />
             </div>
           </div>
 
@@ -340,11 +401,17 @@
         </div>
       </div>
 
-      <!-- LƯỚI THIÊN BÀN TỬ VI 4x4 (RESPONSIVE WRAPPER) -->
-      <div class="overflow-x-auto pb-2">
-        <div id="tuvi-board-wrapper" class="min-w-[820px] lg:min-w-full shadow-xl rounded-lg overflow-hidden">
-          <div id="tuvi-grid" class="tuvi-grid">
-            <!-- Sẽ được render bằng JavaScript theo đúng vị trí 12 Địa Chi -->
+      <!-- LƯỚI THIÊN BÀN TỬ VI 4x4 (RESPONSIVE: ĐỀU 100% TRÊN MỌI MÀN HÌNH) -->
+      <div class="space-y-1.5">
+        <div class="md:hidden flex items-center justify-between text-[11px] text-amberdeep font-medium px-1 no-print">
+          <span>&larr; Vuốt ngang để xem toàn bộ Thiên Bàn 4x4 &rarr;</span>
+          <span>Chạm cung để luận giải</span>
+        </div>
+        <div class="overflow-x-auto pb-2 -mx-1 px-1 sm:mx-0 sm:px-0">
+          <div id="tuvi-board-wrapper" class="min-w-[660px] md:min-w-0 w-full shadow-xl rounded-lg overflow-hidden">
+            <div id="tuvi-grid" class="tuvi-grid">
+              <!-- Sẽ được render bằng JavaScript theo đúng vị trí 12 Địa Chi -->
+            </div>
           </div>
         </div>
       </div>
@@ -400,19 +467,25 @@
             <h2 class="font-serif-title text-lg font-bold text-navy-900">LỊCH VẠN NIÊN ÂM DƯƠNG (MÚI GIỜ VIỆT NAM UTC+7)</h2>
             <p class="text-xs text-slateink">Thuật toán thiên văn tính Điểm Sóc (New Moon) &amp; Trung Khí (1900–2100)</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button id="cal-prev-month" class="px-3 py-1.5 rounded-lg bg-navy-900 text-ivory text-xs hover:bg-navy-800 cursor-pointer">&larr; Tháng Trước</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="cal-prev-month" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-navy-900 text-ivory text-xs hover:bg-navy-800 cursor-pointer">&larr; Trước</button>
             <select id="cal-select-month" class="px-2.5 py-1.5 rounded-lg bg-ivory border border-gold-600/50 text-xs font-semibold"></select>
             <input type="number" id="cal-select-year" min="1900" max="2100" class="w-20 px-2.5 py-1.5 rounded-lg bg-ivory border border-gold-600/50 text-xs font-semibold" />
-            <button id="cal-next-month" class="px-3 py-1.5 rounded-lg bg-navy-900 text-ivory text-xs hover:bg-navy-800 cursor-pointer">Tháng Sau &rarr;</button>
+            <button id="cal-next-month" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-navy-900 text-ivory text-xs hover:bg-navy-800 cursor-pointer">Sau &rarr;</button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <!-- Lưới Lịch Tháng -->
           <div class="lg:col-span-2">
-            <div class="grid grid-cols-7 text-center text-xs font-bold bg-navy-900 text-gold-400 py-2 rounded-t-lg">
-              <div>Thứ 2</div><div>Thứ 3</div><div>Thứ 4</div><div>Thứ 5</div><div>Thứ 6</div><div class="text-amber-300">Thứ 7</div><div class="text-amber-300">Chủ Nhật</div>
+            <div class="grid grid-cols-7 text-center text-[11px] sm:text-xs font-bold bg-navy-900 text-gold-400 py-2 rounded-t-lg">
+              <div><span class="hidden sm:inline">Thứ 2</span><span class="sm:hidden">T2</span></div>
+              <div><span class="hidden sm:inline">Thứ 3</span><span class="sm:hidden">T3</span></div>
+              <div><span class="hidden sm:inline">Thứ 4</span><span class="sm:hidden">T4</span></div>
+              <div><span class="hidden sm:inline">Thứ 5</span><span class="sm:hidden">T5</span></div>
+              <div><span class="hidden sm:inline">Thứ 6</span><span class="sm:hidden">T6</span></div>
+              <div class="text-gold-300"><span class="hidden sm:inline">Thứ 7</span><span class="sm:hidden">T7</span></div>
+              <div class="text-gold-300"><span class="hidden sm:inline">Chủ Nhật</span><span class="sm:hidden">CN</span></div>
             </div>
             <div id="calendar-days-grid" class="grid grid-cols-7 border-l border-t border-gold-600/40 bg-ivory rounded-b-lg overflow-hidden"></div>
           </div>
@@ -466,9 +539,9 @@
             <h2 class="font-serif-title text-lg font-bold text-navy-900">TỪ ĐIỂN 112 DIỆU TINH TỬ VI NAM PHÁI</h2>
             <p class="text-xs text-slateink">Hệ thống hóa Ngũ Hành, Hóa Khí, Vượng Độ và Ý Nghĩa theo Chương III sách Mệnh Lý Thiên Cơ</p>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <input type="text" id="star-search" placeholder="Tìm tên sao (VD: Tử Vi, Thiên Cơ, Hóa Kỵ...)" class="px-3 py-1.5 rounded-lg bg-ivory border border-gold-600/50 text-xs w-60" />
-            <select id="star-filter" class="px-3 py-1.5 rounded-lg bg-ivory border border-gold-600/50 text-xs">
+          <div class="flex flex-col sm:flex-row flex-wrap gap-2 w-full md:w-auto">
+            <input type="text" id="star-search" placeholder="Tìm tên sao (VD: Tử Vi, Thiên Cơ...)" class="px-3 py-1.5 rounded-lg bg-ivory border border-gold-600/50 text-xs w-full sm:w-64" />
+            <select id="star-filter" class="px-3 py-1.5 rounded-lg bg-ivory border border-gold-600/50 text-xs w-full sm:w-auto">
               <option value="all">Tất cả nhóm sao</option>
               <option value="Chính Tinh">14 Chính Tinh</option>
               <option value="Lục Cát & Quý Tinh">Lục Cát &amp; Quý Tinh</option>
@@ -977,6 +1050,7 @@
           triet: false,
           daiHan: 0,
           tieuHanChi: '',
+          thangAm: 1,
           luuNienStars: []
         };
       });
@@ -1282,7 +1356,13 @@
       palaces[mod12(luuLocPos - 1)].luuNienStars.push('L.Đà La');
       let luuMaPos = [2, 11, 8, 5][viewCC.chiIdx % 4];
       palaces[luuMaPos].luuNienStars.push('L.Thiên Mã');
-      palaces[tieuHanViewPos].luuNienStars.push(`Tiểu Hạn ${viewYear}`);
+      palaces[tieuHanViewPos].luuNienStars.push(`TH ${viewYear}`);
+
+      // Lưu Nguyệt (Tháng Âm 1..12 trong năm xem hạn): Từ cung Tiểu Hạn nghịch tới tháng sinh, thuận tới giờ sinh -> Tháng 1, đi thuận 12 cung
+      let thang1Pos = mod12(tieuHanViewPos - (effectiveLunarMonth - 1) + hourChi);
+      for (let m = 0; m < 12; m++) {
+        palaces[mod12(thang1Pos + m)].thangAm = m + 1;
+      }
 
       return {
         meta: {
@@ -1442,41 +1522,41 @@
         if (slot.type === 'center') {
           const m = chart.meta;
           const centerDiv = document.createElement('div');
-          centerDiv.className = 'thien-ban-center p-3 sm:p-5 flex flex-col justify-between text-xs sm:text-[13px]';
+          centerDiv.className = 'thien-ban-center p-2.5 sm:p-4 lg:p-5 flex flex-col justify-between text-[11px] md:text-xs lg:text-[13px]';
           centerDiv.innerHTML = `
-            <div class="text-center border-b border-gold-600/40 pb-2">
-              <div class="text-[10px] uppercase tracking-widest text-gold-700 font-bold">Thiên Bàn Tử Vi Nam Phái</div>
-              <h3 class="font-serif-title text-base sm:text-lg font-extrabold text-navy-900 mt-0.5">${m.name}</h3>
-              <div class="flex flex-wrap justify-center gap-2 mt-1 text-[11px] font-semibold">
-                <span class="px-2 py-0.5 rounded bg-navy-900 text-gold-400">${m.amDuongStr}</span>
-                <span class="px-2 py-0.5 rounded bg-gold-600/15 text-navy-900 border border-gold-600/40">${m.cucName}</span>
-                <span class="px-2 py-0.5 rounded bg-jade/10 text-jade border border-jade/30">Mệnh: ${m.banMenh.name}</span>
+            <div class="text-center border-b border-gold-600/40 pb-1.5 sm:pb-2 shrink-0">
+              <div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gold-700 font-bold">Thiên Bàn Tử Vi Nam Phái</div>
+              <h3 class="font-serif-title text-sm sm:text-base lg:text-lg font-extrabold text-navy-900 mt-0.5 truncate">${m.name}</h3>
+              <div class="flex flex-wrap justify-center gap-1 sm:gap-1.5 mt-1 text-[10px] sm:text-[11px] font-semibold">
+                <span class="px-1.5 sm:px-2 py-0.5 rounded bg-navy-900 text-gold-400">${m.amDuongStr}</span>
+                <span class="px-1.5 sm:px-2 py-0.5 rounded bg-gold-600/15 text-navy-900 border border-gold-600/40">${m.cucName}</span>
+                <span class="px-1.5 sm:px-2 py-0.5 rounded bg-jade/10 text-jade border border-jade/30">Mệnh: ${m.banMenh.name}</span>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 my-2 text-[11px] sm:text-xs">
+            <div class="grid grid-cols-[auto_1fr] gap-x-2.5 sm:gap-x-3 gap-y-1 sm:gap-y-1.5 my-1.5 text-[10px] sm:text-[11px] lg:text-xs overflow-y-auto palace-stars-scroll">
               <div class="text-slateink">Dương Lịch:</div>
               <div class="font-semibold text-navy-900">${String(m.solarDate[0]).padStart(2, '0')}/${String(m.solarDate[1]).padStart(2, '0')}/${m.solarDate[2]}</div>
 
               <div class="text-slateink">Âm Lịch (UTC+7):</div>
               <div class="font-semibold text-navy-900">${String(m.lunarDate.day).padStart(2, '0')}/${String(m.lunarDate.month).padStart(2, '0')}${m.lunarDate.leap ? ' (Nhuận)' : ''}/${m.lunarDate.year}</div>
 
-              <div class="text-slateink">Tứ Trụ Giờ Sinh:</div>
-              <div class="font-semibold text-navy-900">${m.yearCC.text} • ${m.monthCC.text} • ${m.dayCC.text} • ${m.hourCC.text}</div>
+              <div class="text-slateink">Tứ Trụ:</div>
+              <div class="font-semibold text-navy-900 leading-snug">${m.yearCC.text} • ${m.monthCC.text} • ${m.dayCC.text} • ${m.hourCC.text}</div>
 
-              <div class="text-slateink">Mệnh Chủ / Thân Chủ:</div>
+              <div class="text-slateink">Mệnh / Thân Chủ:</div>
               <div class="font-semibold text-navy-900">${m.menhChu} / ${m.thanChu}</div>
 
               <div class="text-slateink">Cung Mệnh / Thân:</div>
               <div class="font-semibold text-navy-900">${DIA_CHI[m.menhPos]} / ${DIA_CHI[m.thanPos]} (${chart.palaces[m.thanPos].cungName})</div>
 
               <div class="text-slateink">Hạn Năm ${m.viewYear}:</div>
-              <div class="font-semibold text-amberdeep">${m.viewCC.text} (${m.tuoiMu} tuổi) — TH tại ${DIA_CHI[m.tieuHanViewPos]}</div>
+              <div class="font-semibold text-amberdeep">${m.viewCC.text} (${m.tuoiMu} tuổi) — TH ${DIA_CHI[m.tieuHanViewPos]}</div>
             </div>
 
-            ${m.leapNote ? `<div class="text-[10px] text-amberdeep bg-amber-50 border border-amber-300 rounded px-2 py-1 text-center">${m.leapNote}</div>` : ''}
+            ${m.leapNote ? `<div class="text-[9.5px] sm:text-[10px] text-amberdeep bg-amber-50 border border-amber-300 rounded px-2 py-0.5 text-center shrink-0 truncate" title="${m.leapNote}">${m.leapNote}</div>` : ''}
 
-            <div class="text-center pt-1.5 border-t border-gold-600/30 text-[10px] text-slateink italic">
+            <div class="text-center pt-1 border-t border-gold-600/30 text-[9px] sm:text-[10px] text-slateink italic shrink-0">
               Chuẩn hóa thuật toán "Tuyển Tập Mệnh Lý Thiên Cơ"
             </div>
           `;
@@ -1491,65 +1571,63 @@
         else if (slot.chi === doiCungChi) highlightClass = 'palace-xungchieu';
         else if (slot.chi === th1Chi || slot.chi === th2Chi) highlightClass = 'palace-tamhop';
 
-        cell.className = `palace-cell p-2 select-none ${highlightClass}`;
+        cell.className = `palace-cell select-none ${highlightClass}`;
         cell.onclick = () => {
           selectedPalaceChi = slot.chi;
           renderTuViBoard(currentChart);
         };
 
-        // 1) Header Bar: Trái = Can Chi + Đại Hạn | Giữa = Tên Cung + [THÂN] | Phải = Số thứ tự cung
+        // TẦNG 1 — HÀNG TRÊN CÙNG: Địa Chi ở góc trái | Tên Cung + nhãn <Thân> ở giữa | Số cung ở góc phải
         const headerHtml = `
-          <div class="flex items-center justify-between border-b border-gold-600/25 pb-1 text-[10px] sm:text-[11px]">
-            <div class="font-semibold text-slateink">
-              <span>${p.canName[0]}.${p.chiName}</span>
-              <span class="ml-1 px-1 rounded bg-navy-900/10 text-navy-900 font-bold">${p.daiHan}</span>
+          <div class="palace-tier-top grid grid-cols-[1fr_auto_1fr] items-center gap-1 border-b border-gold-600/30 pb-1 shrink-0">
+            <div class="font-semibold text-navy-900 truncate" title="${p.canName} ${p.chiName}">
+              <span class="font-bold">${p.chiName}</span><span class="text-slateink/70 font-normal text-[0.88em]"> · ${p.canName}</span>
             </div>
-            <div class="font-serif-title font-bold text-navy-900 text-center tracking-tight">
-              ${p.cungName}
-              ${p.isThan ? '<span class="ml-0.5 px-1 py-0.2 text-[9px] rounded bg-gold-600 text-white font-sansvn">THÂN</span>' : ''}
+            <div class="palace-cung-title font-serif-title font-bold text-navy-900 text-center tracking-tight whitespace-nowrap flex items-center justify-center gap-1">
+              <span>${p.cungName}</span>
+              ${p.isThan ? '<span class="px-1 py-[1px] text-[0.72em] rounded bg-gold-600 text-ivory font-sansvn font-bold leading-none">&lt;Thân&gt;</span>' : ''}
             </div>
-            <div class="text-[10px] text-slateink font-medium">${p.cungIndex + 1}</div>
+            <div class="text-right text-slateink/65 font-medium text-[0.9em]">${p.cungIndex + 1}</div>
           </div>
         `;
 
-        // 2) Khối Chính Tinh (Căn giữa nổi bật)
+        // TẦNG 2 — TẦNG CHÍNH TINH: Nằm nổi bật ngay dưới tên cung kèm vượng độ (M)/(V)/(Đ)/(B)/(H)
         let chinhHtml = '';
         if (p.chinhTinh.length === 0) {
           let doiStars = chart.palaces[mod12(slot.chi + 6)].chinhTinh.map(s => s.name).join(' • ');
           chinhHtml = `
-            <div class="my-1.5 text-center">
-              <div class="text-[11px] italic text-slateink/75 font-medium">Vô Chính Diệu</div>
-              ${doiStars ? `<div class="text-[9px] text-slateink/60">(${doiStars} chiếu)</div>` : ''}
+            <div class="py-1 text-center shrink-0 border-b border-gold-600/15">
+              <div class="palace-chinh-tinh italic text-slateink/80 font-semibold">Vô Chính Diệu</div>
+              ${doiStars ? `<div class="text-[9px] sm:text-[9.5px] text-slateink/65 truncate">(${doiStars} chiếu)</div>` : ''}
             </div>
           `;
         } else {
           chinhHtml = `
-            <div class="my-1 flex flex-col items-center justify-center gap-0.5">
+            <div class="py-1 flex flex-col items-center justify-center gap-0.5 shrink-0 border-b border-gold-600/15">
               ${p.chinhTinh.map(s => `
-                <div class="flex items-center gap-1 font-serif-body font-bold text-xs sm:text-[13px] ${getHanhClass(s.hanh)}">
-                  <span>${s.name}</span>
-                  ${s.vd ? `<span class="text-[10px] font-sansvn font-semibold">(${s.vd})</span>` : ''}
-                  ${s.badge ? `<span class="text-[9px] font-sansvn px-1 rounded ${getHoaBadgeClass(s.badge)}">${s.badge}</span>` : ''}
+                <div class="palace-chinh-tinh flex items-center justify-center flex-wrap gap-x-1 font-serif-body font-bold ${getHanhClass(s.hanh)}">
+                  <span>${s.name}${s.vd ? ` <span class="font-sansvn font-semibold text-[0.82em]">(${s.vd})</span>` : ''}</span>
+                  ${s.badge ? `<span class="text-[8.5px] sm:text-[9px] font-sansvn px-1 rounded leading-tight ${getHoaBadgeClass(s.badge)}">${s.badge}</span>` : ''}
                 </div>
               `).join('')}
             </div>
           `;
         }
 
-        // 3) Khối Phụ Tinh chia 2 cột đối xứng (Trái: Cát & Quý tinh | Phải: Sát & Bại tinh)
+        // TẦNG 3 — TẦNG PHỤ TINH: Chia 2 cột rõ ràng, Cát tinh bên trái, Sát/Bại tinh bên phải
         const phuTinhHtml = `
-          <div class="grid grid-cols-2 gap-1 text-[10px] leading-tight my-1 flex-1 items-start">
-            <div class="space-y-0.5 pr-0.5">
+          <div class="palace-phu-tinh palace-stars-scroll grid grid-cols-2 gap-x-1.5 py-1 flex-1 min-h-0 overflow-y-auto items-start">
+            <div class="space-y-0.5 pr-1 border-r border-gold-600/15 min-w-0">
               ${p.catTinh.map(s => `
-                <div class="flex items-center flex-wrap gap-0.5 ${getHanhClass(s.hanh)} font-medium">
+                <div class="flex items-center flex-wrap gap-x-0.5 ${getHanhClass(s.hanh)} font-medium break-words">
                   <span>${s.name}${s.vd ? `(${s.vd})` : ''}</span>
-                  ${s.badge ? `<span class="text-[8px] px-1 rounded ${getHoaBadgeClass(s.badge)}">${s.badge}</span>` : ''}
+                  ${s.badge ? `<span class="text-[8px] px-0.5 rounded leading-tight ${getHoaBadgeClass(s.badge)}">${s.badge}</span>` : ''}
                 </div>
               `).join('')}
             </div>
-            <div class="space-y-0.5 pl-0.5 text-right">
+            <div class="space-y-0.5 pl-0.5 text-right min-w-0">
               ${p.satTinh.map(s => `
-                <div class="sat-tinh font-medium">
+                <div class="sat-tinh font-medium break-words">
                   <span>${s.name}${s.vd ? `(${s.vd})` : ''}</span>
                 </div>
               `).join('')}
@@ -1557,25 +1635,33 @@
           </div>
         `;
 
-        // 4) Footer Bar: Trái = Tiểu Hạn & Lưu Niên | Giữa = Vòng Tràng Sinh | Phải = Thái Tuế + TUẦN / TRIỆT
+        // Dải phụ gọn: Tuần / Triệt / Vòng Thái Tuế / Lưu Niên (nếu có) ngay trên hàng đáy
+        const extraTags = [];
+        if (p.tuan) extraTags.push('<span class="px-1 rounded bg-navy-900 text-gold-400 font-bold">TUẦN</span>');
+        if (p.triet) extraTags.push('<span class="px-1 rounded bg-plum text-white font-bold">TRIỆT</span>');
+        if (p.luuNienStars.length) extraTags.push(`<span class="text-amberdeep font-semibold truncate">${p.luuNienStars.join(', ')}</span>`);
+        const extraRowHtml = extraTags.length ? `
+          <div class="flex items-center justify-center flex-wrap gap-1 py-0.5 text-[8.5px] sm:text-[9px] leading-none shrink-0 border-t border-gold-600/15">
+            ${extraTags.join('')}
+          </div>
+        ` : '';
+
+        // TẦNG 4 — HÀNG ĐÁY: Đại Hạn ở góc trái | Vòng Tràng Sinh ở giữa | Tiểu Hạn + Tháng Âm ở góc phải
         const footerHtml = `
-          <div class="border-t border-gold-600/25 pt-1 mt-1 flex items-center justify-between text-[9.5px] gap-1">
-            <div class="text-slateink font-medium truncate" title="Tiểu hạn & Lưu niên">
-              <span>TH:${p.tieuHanChi}</span>
-              ${p.luuNienStars.length ? `<span class="block text-[8.5px] text-amberdeep font-semibold">${p.luuNienStars.join(', ')}</span>` : ''}
+          <div class="palace-tier-bottom border-t border-gold-600/30 pt-1 grid grid-cols-[1fr_auto_1fr] items-center gap-1 shrink-0">
+            <div class="font-bold text-navy-900 truncate" title="Đại Hạn ${p.daiHan} tuổi">
+              ĐH ${p.daiHan}
             </div>
-            <div class="font-bold text-navy-900 text-center shrink-0">${p.trangSinh}</div>
-            <div class="text-right flex flex-col items-end shrink-0">
-              <span class="text-slateink">${p.thaiTueStar}</span>
-              <div class="flex gap-0.5 mt-0.5">
-                ${p.tuan ? '<span class="px-1 rounded bg-navy-900 text-gold-400 font-bold text-[8.5px]">TUẦN</span>' : ''}
-                ${p.triet ? '<span class="px-1 rounded bg-plum text-white font-bold text-[8.5px]">TRIỆT</span>' : ''}
-              </div>
+            <div class="font-bold text-navy-900 text-center whitespace-nowrap" title="Vòng Tràng Sinh: ${p.trangSinh} | ${p.thaiTueStar}">
+              ${p.trangSinh}
+            </div>
+            <div class="text-right font-semibold text-slateink truncate" title="Tiểu Hạn ${p.tieuHanChi} • Tháng ${p.thangAm} Âm lịch">
+              TH:${p.tieuHanChi}·T${p.thangAm}
             </div>
           </div>
         `;
 
-        cell.innerHTML = headerHtml + chinhHtml + phuTinhHtml + footerHtml;
+        cell.innerHTML = headerHtml + chinhHtml + phuTinhHtml + extraRowHtml + footerHtml;
         gridEl.appendChild(cell);
       });
 
@@ -1787,7 +1873,7 @@
 
       for (let i = 0; i < startOffset; i++) {
         let empty = document.createElement('div');
-        empty.className = 'h-20 border-r border-b border-gold-600/30 bg-cream/40';
+        empty.className = 'h-16 sm:h-20 border-r border-b border-gold-600/30 bg-cream/40';
         grid.appendChild(empty);
       }
 
@@ -1798,7 +1884,7 @@
         let isSelected = (calSelectedSolar[0] === d && calSelectedSolar[1] === calCurrentMonth && calSelectedSolar[2] === calCurrentYear);
 
         let cell = document.createElement('div');
-        cell.className = `h-20 p-1.5 border-r border-b border-gold-600/30 flex flex-col justify-between cursor-pointer transition ${isSelected ? 'bg-gold-500/25 ring-2 ring-inset ring-gold-600' : 'hover:bg-cream'}`;
+        cell.className = `h-16 sm:h-20 p-1 sm:p-1.5 border-r border-b border-gold-600/30 flex flex-col justify-between cursor-pointer transition overflow-hidden ${isSelected ? 'bg-gold-500/25 ring-2 ring-inset ring-gold-600' : 'hover:bg-cream'}`;
         cell.onclick = () => {
           calSelectedSolar = [d, calCurrentMonth, calCurrentYear];
           renderCalendarTab();
@@ -1807,12 +1893,12 @@
         let lunarText = (lunar.day === 1) ? `${lunar.day}/${lunar.month}${lunar.leap ? 'N' : ''}` : `${lunar.day}`;
         cell.innerHTML = `
           <div class="flex items-center justify-between">
-            <span class="font-bold text-sm text-navy-900">${d}</span>
-            <span class="w-2 h-2 rounded-full ${isHoangDao ? 'bg-jade' : 'bg-slateink/30'}" title="${isHoangDao ? 'Ngày Hoàng Đạo' : 'Ngày Hắc Đạo'}"></span>
+            <span class="font-bold text-xs sm:text-sm text-navy-900">${d}</span>
+            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${isHoangDao ? 'bg-jade' : 'bg-slateink/30'}" title="${isHoangDao ? 'Ngày Hoàng Đạo' : 'Ngày Hắc Đạo'}"></span>
           </div>
-          <div class="text-right">
-            <div class="text-[11px] font-semibold ${lunar.day === 1 || lunar.day === 15 ? 'text-amberdeep' : 'text-slateink'}">${lunarText}</div>
-            <div class="text-[9px] text-slateink/75 truncate">${dayCC.text}</div>
+          <div class="text-right min-w-0">
+            <div class="text-[10px] sm:text-[11px] font-semibold ${lunar.day === 1 || lunar.day === 15 ? 'text-amberdeep' : 'text-slateink'}">${lunarText}</div>
+            <div class="text-[8.5px] sm:text-[9px] text-slateink/75 truncate">${dayCC.text}</div>
           </div>
         `;
         grid.appendChild(cell);
@@ -2176,15 +2262,16 @@
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.addEventListener('click', () => {
           switchTab(btn.dataset.tab);
-          if (window.innerWidth < 1024) {
+          if (window.innerWidth < 768) {
             document.getElementById('main-nav').classList.add('hidden');
           }
         });
       });
 
       document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-        document.getElementById('main-nav').classList.toggle('hidden');
-        document.getElementById('main-nav').classList.add('flex', 'flex-col', 'pt-2');
+        const nav = document.getElementById('main-nav');
+        nav.classList.toggle('hidden');
+        nav.classList.add('flex', 'flex-col', 'md:flex-row', 'pt-2', 'md:pt-0');
       });
 
       // Form Submit
