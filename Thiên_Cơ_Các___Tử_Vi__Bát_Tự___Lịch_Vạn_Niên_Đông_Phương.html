@@ -1,0 +1,2943 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiên Cơ Các — Tử Vi, Bát Tự & Lịch Vạn Niên Đông Phương</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro & Noto Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#07111F',
+                            900: '#0B192C',
+                            850: '#102A43',
+                            800: '#16324F',
+                            700: '#1E4266',
+                        },
+                        gold: {
+                            200: '#F7EBC6',
+                            300: '#EDD797',
+                            400: '#D4AF37',
+                            500: '#C5A059',
+                            600: '#A68036',
+                        },
+                        cream: {
+                            50: '#FFFDF7',
+                            100: '#FAF8F2',
+                            200: '#F2EDE1',
+                            300: '#E4DCCB',
+                        },
+                        ink: '#1E293B',
+                        // Ngũ hành tông trầm sang trọng (Kim - Mộc - Thủy - Hỏa - Thổ)
+                        hanh: {
+                            kim: '#64748B',    // Xám bạc thép
+                            moc: '#166534',    // Xanh ngọc lục bảo đậm
+                            thuy: '#1E3A8A',   // Xanh lam trầm
+                            hoa: '#991B1B',    // Đỏ đô trầm / đồng cổ
+                            tho: '#92400E',    // Nâu vàng đất
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Noto Serif"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F2;
+            color: #1E293B;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-image: radial-gradient(#C5A0591A 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .font-display {
+            font-family: 'Noto Serif', serif;
+        }
+        .royal-card {
+            background: #FFFDF7;
+            border: 1px solid #E4DCCB;
+            box-shadow: 0 10px 30px -12px rgba(11, 25, 44, 0.08);
+            border-radius: 1rem;
+        }
+        .royal-header-gradient {
+            background: linear-gradient(135deg, #07111F 0%, #0B192C 55%, #102A43 100%);
+        }
+        .tab-active {
+            color: #D4AF37 !important;
+            border-bottom: 2px solid #D4AF37;
+            background: rgba(212, 175, 55, 0.1);
+        }
+        /* Thanh cuộn thanh lịch */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #FAF8F2; }
+        ::-webkit-scrollbar-thumb { background: #C8BEA9; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C5A059; }
+
+        /* Lưới Lá Số Tử Vi 4x4 chuẩn cổ điển */
+        .tuvi-board-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .tuvi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(210px, 1fr));
+            grid-template-rows: repeat(4, minmax(225px, auto));
+            border: 2px solid #0B192C;
+            background-color: #0B192C;
+            gap: 1.5px;
+            min-width: 860px;
+        }
+        .tuvi-cell {
+            background-color: #FFFDF7;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 8px 9px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .tuvi-cell:hover {
+            background-color: #F7F1E3;
+        }
+        /* Cung đang chọn (Bản cung) */
+        .tuvi-cell.palace-selected {
+            background-color: #FDF6E2 !important;
+            box-shadow: inset 0 0 0 2.5px #C5A059;
+        }
+        /* Cung Tam Phương Tứ Chính (Xung chiếu & Tam hợp) */
+        .tuvi-cell.palace-related {
+            background-color: #F1F6FA !important;
+            box-shadow: inset 0 0 0 1.5px #1E4266;
+        }
+        /* Thiên Bàn ở giữa 2x2 */
+        .tuvi-center-panel {
+            grid-column: 2 / span 2;
+            grid-row: 2 / span 2;
+            background: linear-gradient(160deg, #FFFDF7 0%, #F6EFE0 100%);
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+        /* Nhãn Tuần / Triệt nằm giữa ranh giới 2 cung */
+        .tuan-triet-badge {
+            position: absolute;
+            z-index: 20;
+            background-color: #0B192C;
+            color: #D4AF37;
+            border: 1px solid #C5A059;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            padding: 1px 7px;
+            border-radius: 4px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        /* Chế độ in lá số */
+        @media print {
+            header, footer, .no-print { display: none !important; }
+            body { background: #FFF !important; }
+            .royal-card { box-shadow: none !important; border: none !important; padding: 0 !important; }
+            .tuvi-grid { min-width: 100% !important; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-400/25 selection:text-navy-900">
+
+    <!-- Thông báo Toast (Thay thế hoàn toàn alert/confirm) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0 no-print"></div>
+
+    <!-- ===================================================================== -->
+    <!-- THANH ĐIỀU HƯỚNG CHÍNH                                                -->
+    <!-- ===================================================================== -->
+    <header class="royal-header-gradient text-cream-100 sticky top-0 z-40 border-b border-gold-500/35 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Thương hiệu -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('tuvi')">
+                    <div class="w-10 h-10 md:w-11 md:h-11 rounded-full border-2 border-gold-400 flex items-center justify-center bg-navy-950 shadow-inner relative">
+                        <span class="font-display text-gold-400 text-lg md:text-xl font-bold">易</span>
+                        <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-gold-400"></span>
+                    </div>
+                    <div>
+                        <h1 class="font-display text-lg md:text-xl font-bold tracking-wide text-gold-400">THIÊN CƠ CÁC</h1>
+                        <p class="text-[11px] text-cream-300/80 tracking-widest uppercase hidden sm:block">Tử Vi • Bát Tự • Lịch Vạn Niên</p>
+                    </div>
+                </div>
+
+                <!-- Menu Desktop (5 Phân hệ) -->
+                <nav class="hidden xl:flex items-center space-x-1 h-full">
+                    <button onclick="switchTab('tuvi')" id="nav-tuvi" class="nav-btn tab-active px-3.5 h-full flex items-center gap-2 text-sm font-medium text-cream-200 hover:text-gold-400 transition">
+                        <i data-lucide="orbit" class="w-4 h-4"></i>
+                        <span>Lập Lá Số Tử Vi</span>
+                    </button>
+                    <button onclick="switchTab('battu')" id="nav-battu" class="nav-btn px-3.5 h-full flex items-center gap-2 text-sm font-medium text-cream-200 hover:text-gold-400 transition">
+                        <i data-lucide="compass" class="w-4 h-4"></i>
+                        <span>Lập Lá Số Bát Tự</span>
+                    </button>
+                    <button onclick="switchTab('lich')" id="nav-lich" class="nav-btn px-3.5 h-full flex items-center gap-2 text-sm font-medium text-cream-200 hover:text-gold-400 transition">
+                        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                        <span>Lịch & Trạch Nhật</span>
+                    </button>
+                    <button onclick="switchTab('phongthuy')" id="nav-phongthuy" class="nav-btn px-3.5 h-full flex items-center gap-2 text-sm font-medium text-cream-200 hover:text-gold-400 transition">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>Tuổi & Bát Trạch</span>
+                    </button>
+                    <button onclick="switchTab('sao')" id="nav-sao" class="nav-btn px-3.5 h-full flex items-center gap-2 text-sm font-medium text-cream-200 hover:text-gold-400 transition">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Tra Cứu Sao</span>
+                    </button>
+                </nav>
+
+                <!-- Khu vực Thành viên & Hồ sơ -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openProfileDrawer()" class="relative p-2.5 rounded-xl bg-navy-850 hover:bg-navy-800 text-gold-400 border border-gold-500/35 transition flex items-center gap-2 text-xs sm:text-sm font-medium" title="Hồ sơ đã lưu">
+                        <i data-lucide="bookmark" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Hồ Sơ</span>
+                        <span id="saved-count-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-gold-400 text-navy-950 font-bold">0</span>
+                    </button>
+
+                    <div id="auth-guest-actions">
+                        <button onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-navy-950 font-semibold text-xs sm:text-sm shadow-md transition flex items-center gap-1.5">
+                            <i data-lucide="user-circle" class="w-4 h-4"></i>
+                            <span>Đăng Nhập</span>
+                        </button>
+                    </div>
+
+                    <div id="auth-user-actions" class="hidden items-center gap-2">
+                        <button onclick="openProfileDrawer()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-navy-850 border border-gold-400/45 text-cream-100 hover:border-gold-400 transition">
+                            <div class="w-6 h-6 rounded-full bg-gold-400/20 text-gold-400 flex items-center justify-center font-bold text-xs" id="user-avatar-initial">H</div>
+                            <span id="user-display-name" class="text-xs font-medium max-w-[100px] truncate">Đạo Hữu</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Mobile / Tablet -->
+            <div class="flex xl:hidden overflow-x-auto border-t border-gold-500/20 py-1.5 gap-1">
+                <button onclick="switchTab('tuvi')" id="mnav-tuvi" class="mnav-btn tab-active flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-cream-200 flex items-center gap-1.5">
+                    <i data-lucide="orbit" class="w-3.5 h-3.5"></i> Tử Vi
+                </button>
+                <button onclick="switchTab('battu')" id="mnav-battu" class="mnav-btn flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-cream-200 flex items-center gap-1.5">
+                    <i data-lucide="compass" class="w-3.5 h-3.5"></i> Bát Tự
+                </button>
+                <button onclick="switchTab('lich')" id="mnav-lich" class="mnav-btn flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-cream-200 flex items-center gap-1.5">
+                    <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> Lịch & Ngày Tốt
+                </button>
+                <button onclick="switchTab('phongthuy')" id="mnav-phongthuy" class="mnav-btn flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-cream-200 flex items-center gap-1.5">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Bát Trạch
+                </button>
+                <button onclick="switchTab('sao')" id="mnav-sao" class="mnav-btn flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-cream-200 flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tra Cứu Sao
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- NỘI DUNG CHÍNH                                                        -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: LẬP LÁ SỐ TỬ VI (TỬ VI ĐẨU SỐ)                               -->
+        <!-- =================================================================== -->
+        <section id="tab-tuvi" class="tab-section space-y-6">
+            <!-- Banner giới thiệu -->
+            <div class="royal-header-gradient rounded-2xl p-6 md:p-7 text-cream-100 border border-gold-500/35 relative overflow-hidden no-print">
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-gold-400/20 text-gold-400 text-xs font-semibold tracking-wider uppercase mb-2 border border-gold-400/30">Tử Vi Đẩu Số • Tinh Đẩu Cổ Pháp</span>
+                    <h2 class="font-display text-2xl md:text-3xl font-bold text-white mb-1.5">Lập Lá Số Tử Vi Trọn Đời & Vận Hạn</h2>
+                    <p class="text-sm text-cream-200/85 leading-relaxed">An đủ 14 Chính Tinh, Tứ Hóa, Lục Cát, Lục Sát, Vòng Thái Tuế, Bác Sĩ, Tràng Sinh, Tuần Triệt, Đại Hạn & Tiểu Hạn. Nhấp vào bất kỳ cung nào trên lá số để soi chiếu <strong>Tam Phương Tứ Chính</strong> và đọc luận giải chi tiết.</p>
+                </div>
+                <div class="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 w-28 h-28 rounded-full border border-gold-400/25 items-center justify-center opacity-45">
+                    <span class="font-display text-5xl text-gold-400">紫</span>
+                </div>
+            </div>
+
+            <!-- Biểu mẫu nhập thông tin đương số Tử Vi -->
+            <div class="royal-card p-5 md:p-6 no-print">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4 items-end">
+                    <div class="lg:col-span-2">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-navy-800 mb-1.5">Họ và Tên Đương Số</label>
+                        <input type="text" id="tv-name" value="Trần Gia Bảo" placeholder="Nhập họ tên..." class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-cream-100 focus:outline-none focus:border-gold-500 text-sm font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-navy-800 mb-1.5">Giới Tính</label>
+                        <select id="tv-gender" class="w-full px-3 py-2.5 rounded-xl border border-cream-300 bg-cream-100 focus:outline-none focus:border-gold-500 text-sm font-medium">
+                            <option value="nam">Nam Mạng</option>
+                            <option value="nu">Nữ Mạng</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-navy-800 mb-1.5">Loại Lịch</label>
+                        <select id="tv-cal-type" onchange="toggleTuviLeapInput()" class="w-full px-3 py-2.5 rounded-xl border border-cream-300 bg-cream-100 focus:outline-none focus:border-gold-500 text-sm font-medium">
+                            <option value="solar">Dương Lịch</option>
+                            <option value="lunar">Âm Lịch</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-navy-800 mb-1.5">Ngày / Tháng / Năm</label>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <input type="number" id="tv-day" min="1" max="31" value="18" class="w-full px-2 py-2.5 rounded-xl border border-cream-300 bg-cream-100 text-center text-sm font-semibold focus:border-gold-500 focus:outline-none">
+                            <input type="number" id="tv-month" min="1" max="12" value="9" class="w-full px-2 py-2.5 rounded-xl border border-cream-300 bg-cream-100 text-center text-sm font-semibold focus:border-gold-500 focus:outline-none">
+                            <input type="number" id="tv-year" min="1900" max="2100" value="1994" class="w-full px-1.5 py-2.5 rounded-xl border border-cream-300 bg-cream-100 text-center text-sm font-semibold focus:border-gold-500 focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-navy-800 mb-1.5">Giờ Sinh</label>
+                        <select id="tv-hour" class="w-full px-3 py-2.5 rounded-xl border border-cream-300 bg-cream-100 focus:outline-none focus:border-gold-500 text-sm font-medium">
+                            <option value="0">Tý (23:00 - 00:59)</option>
+                            <option value="2">Sửu (01:00 - 02:59)</option>
+                            <option value="4">Dần (03:00 - 04:59)</option>
+                            <option value="6">Mão (05:00 - 06:59)</option>
+                            <option value="8" selected>Thìn (07:00 - 08:59)</option>
+                            <option value="10">Tỵ (09:00 - 10:59)</option>
+                            <option value="12">Ngọ (11:00 - 12:59)</option>
+                            <option value="14">Mùi (13:00 - 14:59)</option>
+                            <option value="16">Thân (15:00 - 16:59)</option>
+                            <option value="18">Dậu (17:00 - 18:59)</option>
+                            <option value="20">Tuất (19:00 - 20:59)</option>
+                            <option value="22">Hợi (21:00 - 22:59)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-navy-800 mb-1.5">Năm Xem Hạn</label>
+                        <input type="number" id="tv-view-year" min="1950" max="2100" value="2026" class="w-full px-3 py-2.5 rounded-xl border border-cream-300 bg-cream-100 text-center text-sm font-semibold focus:border-gold-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-cream-200 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-4">
+                        <div id="tv-leap-wrap" class="hidden items-center gap-2">
+                            <input type="checkbox" id="tv-leap" class="w-4 h-4 accent-navy-900 rounded">
+                            <label for="tv-leap" class="text-xs font-medium text-navy-800">Tháng Âm lịch nhuận</label>
+                        </div>
+                        <span class="text-xs text-navy-700/80 flex items-center gap-1.5">
+                            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-gold-600"></i>
+                            <span>Nhấp vào từng cung trên lá số để xem Tam Phương Tứ Chính & luận giải</span>
+                        </span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 ml-auto">
+                        <button onclick="window.print()" class="px-3.5 py-2.5 rounded-xl border border-cream-300 hover:bg-cream-200/60 text-navy-900 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
+                            <i data-lucide="printer" class="w-4 h-4 text-navy-700"></i>
+                            <span>In / Xuất Lá Số</span>
+                        </button>
+                        <button onclick="saveCurrentTuvi()" class="px-4 py-2.5 rounded-xl border border-gold-500 text-navy-900 hover:bg-gold-400/15 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
+                            <i data-lucide="bookmark-plus" class="w-4 h-4 text-gold-600"></i>
+                            <span>Lưu Lá Số Tử Vi</span>
+                        </button>
+                        <button onclick="calculateAndRenderTuvi()" class="px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-850 text-gold-400 font-semibold text-xs sm:text-sm shadow-md transition flex items-center gap-2 border border-gold-500/45">
+                            <i data-lucide="orbit" class="w-4 h-4"></i>
+                            <span>An Sao Lá Số</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bảng Lá Số Tử Vi 12 Cung & Thiên Bàn (4x4) -->
+            <div class="royal-card p-3 sm:p-5">
+                <div class="tuvi-board-wrapper rounded-xl">
+                    <div id="tuvi-board-grid" class="tuvi-grid rounded-xl">
+                        <!-- Render 12 cung + Thiên bàn 2x2 bằng JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khung Luận Giải Chi Tiết Cung Đang Chọn -->
+            <div id="tuvi-palace-analysis-card" class="royal-card p-5 md:p-6 bg-gradient-to-br from-cream-50 to-cream-100 border-gold-500/40 no-print">
+                <!-- Render nội dung luận giải cung đang chọn -->
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: LẬP LÁ SỐ BÁT TỰ (TỨ TRỤ)                                    -->
+        <!-- =================================================================== -->
+        <section id="tab-battu" class="tab-section hidden space-y-6">
+            <div class="royal-header-gradient rounded-2xl p-6 md:p-7 text-cream-100 border border-gold-500/35 relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-gold-400/20 text-gold-400 text-xs font-semibold tracking-wider uppercase mb-2 border border-gold-400/30">Tử Bình Mệnh Lý • 24 Tiết Khí Thiên Văn</span>
+                    <h2 class="font-display text-2xl md:text-3xl font-bold text-white mb-1.5">Lập Lá Số Bát Tự Tứ Trụ</h2>
+                    <p class="text-sm text-cream-200/85 leading-relaxed">Lập trụ chuẩn xác theo kinh độ Mặt Trời (đổi năm tại Lập Xuân, đổi tháng tại 12 tiết khí), phân tích Tàng Can, Thập Thần, Nạp Âm, Vòng Trường Sinh, Thần Sát, tỷ lệ Ngũ Hành và chuỗi Đại Vận 10 năm.</p>
+                </div>
+            </div>
+
+            <div class="royal-card p-5 md:p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+                    <div class="lg:col-span-2">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-navy-800 mb-1.5">Họ và Tên Mệnh Chủ</label>
+                        <input type="text" id="bt-name" value="Nguyễn Minh Quân" placeholder="Nhập họ tên..." class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-cream-100 focus:outline-none focus:border-gold-500 text-sm font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-navy-800 mb-1.5">Giới Tính</label>
+                        <select id="bt-gender" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-cream-100 focus:outline-none focus:border-gold-500 text-sm font-medium">
+                            <option value="nam">Nam Mạng (Càn Tạo)</option>
+                            <option value="nu">Nữ Mạng (Khôn Tạo)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-navy-800 mb-1.5">Loại Lịch</label>
+                        <select id="bt-cal-type" onchange="toggleBattuCalendarInput()" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-cream-100 focus:outline-none focus:border-gold-500 text-sm font-medium">
+                            <option value="solar">Dương Lịch</option>
+                            <option value="lunar">Âm Lịch</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-navy-800 mb-1.5">Ngày / Tháng / Năm</label>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <input type="number" id="bt-day" min="1" max="31" value="15" class="w-full px-2 py-2.5 rounded-xl border border-cream-300 bg-cream-100 text-center text-sm font-medium focus:border-gold-500 focus:outline-none">
+                            <input type="number" id="bt-month" min="1" max="12" value="8" class="w-full px-2 py-2.5 rounded-xl border border-cream-300 bg-cream-100 text-center text-sm font-medium focus:border-gold-500 focus:outline-none">
+                            <input type="number" id="bt-year" min="1900" max="2100" value="1992" class="w-full px-2 py-2.5 rounded-xl border border-cream-300 bg-cream-100 text-center text-sm font-medium focus:border-gold-500 focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-navy-800 mb-1.5">Giờ Sinh</label>
+                        <select id="bt-hour" class="w-full px-3 py-2.5 rounded-xl border border-cream-300 bg-cream-100 focus:outline-none focus:border-gold-500 text-sm font-medium">
+                            <option value="0">Tý Sớm (00:00 - 00:59)</option>
+                            <option value="2">Sửu (01:00 - 02:59)</option>
+                            <option value="4">Dần (03:00 - 04:59)</option>
+                            <option value="6">Mão (05:00 - 06:59)</option>
+                            <option value="8">Thìn (07:00 - 08:59)</option>
+                            <option value="10" selected>Tỵ (09:00 - 10:59)</option>
+                            <option value="12">Ngọ (11:00 - 12:59)</option>
+                            <option value="14">Mùi (13:00 - 14:59)</option>
+                            <option value="16">Thân (15:00 - 16:59)</option>
+                            <option value="18">Dậu (17:00 - 18:59)</option>
+                            <option value="20">Tuất (19:00 - 20:59)</option>
+                            <option value="22">Hợi (21:00 - 22:59)</option>
+                            <option value="23">Tý Muộn (23:00 - 23:59)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-cream-200 flex flex-wrap items-center justify-between gap-3">
+                    <div id="bt-lunar-leap-wrap" class="hidden items-center gap-2">
+                        <input type="checkbox" id="bt-leap" class="w-4 h-4 accent-navy-900 rounded">
+                        <label for="bt-leap" class="text-xs font-medium text-navy-800">Tháng Âm lịch nhuận</label>
+                    </div>
+                    <p class="text-xs text-navy-700/80 flex items-center gap-1.5">
+                        <i data-lucide="info" class="w-3.5 h-3.5 text-gold-600"></i>
+                        <span>Trụ Năm đổi tại tiết <strong>Lập Xuân</strong>; Trụ Tháng đổi chính xác theo 12 tiết khí giao mùa.</span>
+                    </p>
+                    <div class="flex items-center gap-2.5 ml-auto">
+                        <button onclick="saveCurrentBattu()" class="px-4 py-2.5 rounded-xl border border-gold-500 text-navy-900 hover:bg-gold-400/15 font-semibold text-sm transition flex items-center gap-2">
+                            <i data-lucide="bookmark-plus" class="w-4 h-4 text-gold-600"></i>
+                            <span>Lưu Lá Số Bát Tự</span>
+                        </button>
+                        <button onclick="calculateAndRenderBattu()" class="px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-850 text-gold-400 font-semibold text-sm shadow-md transition flex items-center gap-2 border border-gold-500/45">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Lập Lá Số</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="battu-result-container" class="space-y-6">
+                <div class="royal-card p-5 md:p-6 bg-gradient-to-r from-cream-50 to-cream-100">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-cream-200">
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <h3 id="res-bt-name" class="font-display text-xl font-bold text-navy-900">Nguyễn Minh Quân</h3>
+                                <span id="res-bt-gender-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-navy-900 text-gold-400">Nam Mạng</span>
+                            </div>
+                            <p id="res-bt-dates" class="text-xs sm:text-sm text-navy-700 mt-1"></p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <div class="px-3 py-2 rounded-xl bg-cream-200/75 border border-cream-300">
+                                <span class="text-navy-700 block text-[10px] uppercase">Tiết Khí Đang Hành</span>
+                                <strong id="res-bt-solar-term" class="text-navy-900 font-semibold"></strong>
+                            </div>
+                            <div class="px-3 py-2 rounded-xl bg-cream-200/75 border border-cream-300">
+                                <span class="text-navy-700 block text-[10px] uppercase">Nạp Âm Bản Mệnh</span>
+                                <strong id="res-bt-napam" class="text-navy-900 font-semibold"></strong>
+                            </div>
+                            <div class="px-3 py-2 rounded-xl bg-cream-200/75 border border-cream-300">
+                                <span class="text-navy-700 block text-[10px] uppercase">Khởi Đại Vận</span>
+                                <strong id="res-bt-start-luck" class="text-navy-900 font-semibold"></strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 overflow-x-auto">
+                        <table class="w-full min-w-[640px] border-collapse text-center">
+                            <thead>
+                                <tr class="bg-navy-900 text-gold-400 text-xs uppercase tracking-wider">
+                                    <th class="py-3 px-3 rounded-tl-xl text-left font-semibold w-28">Hạng Mục</th>
+                                    <th class="py-3 px-3 font-semibold">Trụ Năm (Niên)</th>
+                                    <th class="py-3 px-3 font-semibold">Trụ Tháng (Nguyệt)</th>
+                                    <th class="py-3 px-3 font-semibold bg-navy-850 border-x border-gold-500/30">Trụ Ngày (Nhật Chủ)</th>
+                                    <th class="py-3 px-3 rounded-tr-xl font-semibold">Trụ Giờ (Thời)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="battu-pillars-tbody" class="divide-y divide-cream-200 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="royal-card p-5 md:p-6 lg:col-span-5 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-display text-lg font-bold text-navy-900 flex items-center gap-2 mb-1">
+                                <i data-lucide="pie-chart" class="w-5 h-5 text-gold-600"></i>
+                                <span>Tỷ Lệ Ngũ Hành Tứ Trụ</span>
+                            </h4>
+                            <p class="text-xs text-navy-700/75 mb-4">Tính trọng số Thiên Can, Địa Chi, Tàng Can và Nguyệt Lệnh.</p>
+                            <div id="wuxing-bars" class="space-y-3.5"></div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-cream-200 grid grid-cols-2 gap-3 text-xs">
+                            <div class="p-3 rounded-xl bg-cream-100 border border-cream-200">
+                                <span class="text-navy-700 block">Trạng Thái Nhật Chủ</span>
+                                <strong id="res-bt-strength" class="text-base font-display text-navy-900"></strong>
+                            </div>
+                            <div class="p-3 rounded-xl bg-navy-900 text-cream-100 border border-gold-500/40">
+                                <span class="text-gold-400 block">Dụng Thần / Hỷ Thần</span>
+                                <strong id="res-bt-dungthan" class="text-base font-display text-white"></strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="royal-card p-5 md:p-6 lg:col-span-7 space-y-5">
+                        <div>
+                            <h4 class="font-display text-lg font-bold text-navy-900 flex items-center gap-2 mb-2">
+                                <i data-lucide="scroll-text" class="w-5 h-5 text-gold-600"></i>
+                                <span>Luận Giải Mệnh Cục & Dụng Thần</span>
+                            </h4>
+                            <div id="res-bt-analysis" class="p-4 rounded-xl bg-cream-100 border border-cream-200 text-sm text-navy-800 leading-relaxed space-y-2"></div>
+                        </div>
+                        <div>
+                            <h4 class="font-display text-base font-bold text-navy-900 flex items-center gap-2 mb-2.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-gold-600"></i>
+                                <span>Thần Sát Tiêu Biểu Trong Lá Số</span>
+                            </h4>
+                            <div id="res-bt-thansat" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="royal-card p-5 md:p-6">
+                    <div class="mb-4">
+                        <h4 class="font-display text-lg font-bold text-navy-900 flex items-center gap-2">
+                            <i data-lucide="trending-up" class="w-5 h-5 text-gold-600"></i>
+                            <span>Chuỗi Đại Vận 10 Năm (80 Năm Cuộc Đời)</span>
+                        </h4>
+                        <p id="res-bt-luck-dir" class="text-xs text-navy-700/75 mt-0.5"></p>
+                    </div>
+                    <div id="res-bt-daivan" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 3: LỊCH ÂM DƯƠNG & XEM NGÀY TỐT XẤU THEO TUỔI                   -->
+        <!-- =================================================================== -->
+        <section id="tab-lich" class="tab-section hidden space-y-6">
+            <div class="royal-card p-5 md:p-6">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-grow">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-navy-800 mb-1.5">Năm Sinh Người Xem (Dương Lịch)</label>
+                            <div class="flex gap-2">
+                                <input type="number" id="cal-user-year" value="1994" min="1920" max="2030" onchange="renderCalendar()" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-cream-100 text-sm font-semibold focus:border-gold-500 focus:outline-none">
+                                <select id="cal-saved-profile" onchange="applySavedProfileToCalendar()" class="max-w-[145px] px-2.5 py-2.5 rounded-xl border border-cream-300 bg-cream-100 text-xs font-medium focus:border-gold-500 focus:outline-none" title="Chọn nhanh từ hồ sơ">
+                                    <option value="">-- Hồ sơ lưu --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-navy-800 mb-1.5">Mục Đích Trạch Nhật</label>
+                            <select id="cal-purpose" onchange="renderCalendar()" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-cream-100 text-sm font-medium focus:border-gold-500 focus:outline-none">
+                                <option value="all">Xem Tổng Quát (Hoàng Đạo / Hắc Đạo)</option>
+                                <option value="cuoi">Cưới Hỏi • Hỷ Sự</option>
+                                <option value="khaitruong">Khai Trương • Cầu Tài</option>
+                                <option value="xuathanh">Xuất Hành • Di Chuyển</option>
+                                <option value="dongtho">Động Thổ • Xây Dựng</option>
+                                <option value="kyket">Ký Kết • Giao Dịch</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-navy-800 mb-1.5">Chuyển Nhanh Tháng / Năm</label>
+                            <div class="flex items-center gap-2">
+                                <button onclick="changeCalendarMonth(-1)" class="p-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 border border-cream-300 text-navy-900">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <div id="cal-month-year-label" class="flex-grow text-center font-display font-bold text-navy-900 text-sm sm:text-base">Tháng 12, 2026</div>
+                                <button onclick="changeCalendarMonth(1)" class="p-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 border border-cream-300 text-navy-900">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="goToToday()" class="px-4 py-2.5 rounded-xl bg-navy-900 text-gold-400 text-xs sm:text-sm font-semibold hover:bg-navy-850 transition border border-gold-500/35 self-start lg:self-end">
+                        Hôm Nay
+                    </button>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-cream-200 flex flex-wrap items-center gap-4 text-xs text-navy-700">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-hanh-moc"></span> Ngày Đại Cát / Rất Hợp Tuổi</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span> Ngày Hoàng Đạo / Tốt</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-hanh-hoa"></span> Ngày Xung Tuổi / Hắc Đạo</span>
+                    <span id="cal-user-info-pill" class="ml-auto font-medium text-navy-900 bg-cream-200/80 px-3 py-1 rounded-full"></span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="royal-card p-4 sm:p-6 lg:col-span-8">
+                    <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-xs font-bold uppercase tracking-wider text-navy-800 pb-3 border-b border-cream-200">
+                        <div>Thứ 2</div>
+                        <div>Thứ 3</div>
+                        <div>Thứ 4</div>
+                        <div>Thứ 5</div>
+                        <div>Thứ 6</div>
+                        <div class="text-hanh-thuy">Thứ 7</div>
+                        <div class="text-hanh-hoa">Chủ Nhật</div>
+                    </div>
+                    <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2 pt-3"></div>
+                </div>
+
+                <div class="royal-card p-5 md:p-6 lg:col-span-4 flex flex-col justify-between bg-gradient-to-b from-cream-50 to-cream-100">
+                    <div id="selected-day-detail" class="space-y-4"></div>
+                    <div class="mt-5 pt-4 border-t border-cream-200">
+                        <button onclick="saveSelectedDay()" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-850 text-gold-400 font-semibold text-sm transition flex items-center justify-center gap-2 border border-gold-500/45">
+                            <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                            <span>Lưu Ngày Tốt Vào Hồ Sơ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 4: TUỔI CON GIÁP & PHONG THUỶ BÁT TRẠCH                         -->
+        <!-- =================================================================== -->
+        <section id="tab-phongthuy" class="tab-section hidden space-y-6">
+            <div class="royal-card p-5 md:p-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-gold-600">Bát Trạch Minh Cảnh • Huyền Không</span>
+                        <h2 class="font-display text-2xl font-bold text-navy-900 mt-0.5">Tuổi Con Giáp & Phong Thuỷ Bát Trạch</h2>
+                    </div>
+                    <div class="flex flex-wrap items-end gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-navy-800 mb-1">Năm Sinh Âm/Dương</label>
+                            <input type="number" id="pt-year" value="1994" min="1920" max="2030" class="w-28 px-3.5 py-2 rounded-xl border border-cream-300 bg-cream-100 text-sm font-semibold focus:border-gold-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-navy-800 mb-1">Giới Tính</label>
+                            <select id="pt-gender" class="px-3.5 py-2 rounded-xl border border-cream-300 bg-cream-100 text-sm font-medium focus:border-gold-500 focus:outline-none">
+                                <option value="nam">Nam Mạng</option>
+                                <option value="nu">Nữ Mạng</option>
+                            </select>
+                        </div>
+                        <button onclick="renderPhongThuy()" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-850 text-gold-400 font-semibold text-sm border border-gold-500/45 transition">
+                            Xem Bát Trạch
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="royal-card p-6 royal-header-gradient text-cream-100 border border-gold-500/35">
+                        <div class="flex items-center gap-4">
+                            <div id="pt-zodiac-icon" class="w-16 h-16 rounded-2xl bg-navy-950 border-2 border-gold-400 flex items-center justify-center text-3xl shadow-lg">🐕</div>
+                            <div>
+                                <span id="pt-nhom-trach" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold-400 text-navy-950 uppercase"></span>
+                                <h3 id="pt-can-chi-title" class="font-display text-2xl font-bold text-white mt-1"></h3>
+                                <p id="pt-cung-phi" class="text-sm text-gold-400 font-medium"></p>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-gold-500/25 grid grid-cols-3 gap-2 text-center text-xs">
+                            <div class="p-2.5 rounded-xl bg-navy-950/65 border border-gold-500/20">
+                                <span class="text-cream-300/75 block mb-1">Tam Hợp</span>
+                                <strong id="pt-tam-hop" class="text-gold-400 font-semibold"></strong>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-navy-950/65 border border-gold-500/20">
+                                <span class="text-cream-300/75 block mb-1">Lục Hợp</span>
+                                <strong id="pt-luc-hop" class="text-emerald-300 font-semibold"></strong>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-navy-950/65 border border-gold-500/20">
+                                <span class="text-cream-300/75 block mb-1">Tứ Hành Xung</span>
+                                <strong id="pt-tu-xung" class="text-amber-300 font-semibold"></strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="royal-card p-6 space-y-4">
+                        <h4 class="font-display text-lg font-bold text-navy-900 flex items-center gap-2">
+                            <i data-lucide="palette" class="w-5 h-5 text-gold-600"></i>
+                            <span>Màu Sắc & Vật Phẩm Trợ Mệnh</span>
+                        </h4>
+                        <div id="pt-colors-guide" class="space-y-3 text-sm"></div>
+                        <div class="pt-3 border-t border-cream-200">
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-navy-800 mb-2">Ứng Dụng Bố Trí Không Gian</h5>
+                            <ul id="pt-layout-tips" class="space-y-2 text-xs text-navy-800 leading-relaxed"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="royal-card p-6 lg:col-span-7 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h4 class="font-display text-lg font-bold text-navy-900">Đồ Hình Bát Trạch 8 Phương Vị</h4>
+                            <p class="text-xs text-navy-700/75">4 Hướng Cát (Sinh Khí, Thiên Y, Diên Niên, Phục Vị) & 4 Hướng Hung</p>
+                        </div>
+                        <span class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-cream-200 text-navy-800">Chuẩn La Kinh</span>
+                    </div>
+
+                    <div id="bagua-grid" class="grid grid-cols-3 gap-2.5 sm:gap-3.5 my-2"></div>
+
+                    <div id="pt-direction-detail" class="mt-4 p-4 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm text-navy-800"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 5: TRA CỨU Ý NGHĨA CÁC SAO (TỬ VI & BÁT TỰ)                     -->
+        <!-- =================================================================== -->
+        <section id="tab-sao" class="tab-section hidden space-y-6">
+            <div class="royal-card p-5 md:p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-gold-600">Tàng Thư Các • Tinh Đẩu Học</span>
+                        <h2 class="font-display text-2xl font-bold text-navy-900 mt-0.5">Tra Cứu Ý Nghĩa Các Sao Tử Vi & Thần Sát</h2>
+                    </div>
+                    <div class="relative w-full md:w-72">
+                        <i data-lucide="search" class="w-4 h-4 text-navy-700/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="star-search" oninput="filterStars()" placeholder="Tìm tên sao (VD: Tử Vi, Hóa Lộc, Thiên Ất...)" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-cream-300 bg-cream-100 text-sm focus:border-gold-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-cream-200">
+                    <button onclick="setStarCategory('all')" class="star-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy-900 text-gold-400 transition" data-cat="all">Tất Cả</button>
+                    <button onclick="setStarCategory('chinhtinh')" class="star-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-cream-200 text-navy-800 hover:bg-cream-300 transition" data-cat="chinhtinh">14 Chính Tinh Tử Vi</button>
+                    <button onclick="setStarCategory('tuhoa')" class="star-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-cream-200 text-navy-800 hover:bg-cream-300 transition" data-cat="tuhoa">Tứ Hóa & Lục Cát Tử Vi</button>
+                    <button onclick="setStarCategory('quynhan')" class="star-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-cream-200 text-navy-800 hover:bg-cream-300 transition" data-cat="quynhan">Thần Sát Bát Tự</button>
+                    <button onclick="setStarCategory('hung')" class="star-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-cream-200 text-navy-800 hover:bg-cream-300 transition" data-cat="hung">Sát Tinh & Hung Tinh</button>
+                </div>
+            </div>
+
+            <div id="stars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- CHÂN TRANG                                                            -->
+    <!-- ===================================================================== -->
+    <footer class="bg-navy-950 text-cream-300/75 border-t border-gold-500/25 py-8 mt-12 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2.5">
+                <span class="font-display text-gold-400 font-bold text-base">THIÊN CƠ CÁC</span>
+                <span>•</span>
+                <span>Tử Vi Đẩu Số, Bát Tự & Lịch Pháp Đông Phương</span>
+            </div>
+            <p class="text-center sm:text-right text-cream-300/60">Nội dung mang tính chất chiêm nghiệm văn hoá, phong thuỷ truyền thống và tham khảo học thuật.</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL ĐĂNG NHẬP / ĐĂNG KÝ THÀNH VIÊN (LOCALSTORAGE + TÀI KHOẢN MẪU)   -->
+    <!-- ===================================================================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4 no-print">
+        <div class="bg-cream-50 rounded-2xl max-w-md w-full border border-gold-500/45 shadow-2xl overflow-hidden">
+            <div class="royal-header-gradient p-6 text-center relative">
+                <button onclick="closeAuthModal()" class="absolute right-4 top-4 text-cream-300 hover:text-gold-400">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="w-12 h-12 rounded-full border border-gold-400 mx-auto flex items-center justify-center bg-navy-950 text-gold-400 font-display text-xl font-bold mb-2">易</div>
+                <h3 id="auth-modal-title" class="font-display text-xl font-bold text-white">Đăng Nhập Thành Viên</h3>
+                <p class="text-xs text-cream-300/80 mt-1">Lưu giữ bộ sưu tập Lá Số Tử Vi, Bát Tự và Ngày Tốt</p>
+            </div>
+
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="p-6 space-y-4">
+                <div id="auth-name-field" class="hidden">
+                    <label class="block text-xs font-semibold text-navy-800 mb-1">Danh Xưng / Họ Tên</label>
+                    <input type="text" id="auth-input-name" placeholder="Ví dụ: Minh Triết" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-white text-sm focus:border-gold-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy-800 mb-1">Email Thành Viên</label>
+                    <input type="email" id="auth-input-email" required placeholder="daohuu@thiencocac.vn" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-white text-sm focus:border-gold-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy-800 mb-1">Mật Khẩu</label>
+                    <input type="password" id="auth-input-password" required minlength="4" placeholder="Nhập mật khẩu..." class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-white text-sm focus:border-gold-500 focus:outline-none">
+                </div>
+
+                <div id="auth-error-msg" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs"></div>
+
+                <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-850 text-gold-400 font-semibold text-sm border border-gold-500/45 shadow-md transition">
+                    Đăng Nhập Ngay
+                </button>
+
+                <button type="button" onclick="loginWithDemoAccount()" class="w-full py-2.5 rounded-xl bg-gold-400/20 hover:bg-gold-400/30 text-navy-900 font-semibold text-xs border border-gold-500/40 transition flex items-center justify-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-600"></i>
+                    <span>Dùng Thử Tài Khoản Mẫu (1 Chạm)</span>
+                </button>
+
+                <div class="text-center text-xs text-navy-700 pt-1">
+                    <span id="auth-switch-text">Chưa có tài khoản thành viên?</span>
+                    <button type="button" onclick="toggleAuthMode()" id="auth-switch-btn" class="text-gold-600 font-bold hover:underline ml-1">Đăng ký mới</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- NGĂN KÉO HỒ SƠ THÀNH VIÊN (TỬ VI, BÁT TỰ & NGÀY TỐT ĐÃ LƯU)           -->
+    <!-- ===================================================================== -->
+    <div id="profile-drawer" class="fixed inset-0 z-50 hidden justify-end bg-navy-950/70 backdrop-blur-sm no-print">
+        <div class="bg-cream-100 w-full max-w-md h-full shadow-2xl border-l border-gold-500/35 flex flex-col">
+            <div class="royal-header-gradient p-5 text-cream-100 flex items-center justify-between border-b border-gold-500/35">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gold-400/20 border border-gold-400 flex items-center justify-center text-gold-400 font-display font-bold">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 id="drawer-user-name" class="font-display font-bold text-white text-base">Khách Viếng Thăm</h3>
+                        <p id="drawer-user-email" class="text-[11px] text-cream-300/75">Lưu trữ trên trình duyệt cá nhân</p>
+                    </div>
+                </div>
+                <button onclick="closeProfileDrawer()" class="p-2 rounded-lg text-cream-300 hover:text-gold-400">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="flex-grow overflow-y-auto p-5 space-y-6">
+                <!-- Danh sách Lá Số Tử Vi -->
+                <div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h4 class="font-display font-bold text-navy-900 text-sm flex items-center gap-1.5">
+                            <i data-lucide="orbit" class="w-4 h-4 text-gold-600"></i>
+                            <span>Lá Số Tử Vi Đã Lưu</span>
+                        </h4>
+                        <span id="drawer-tuvi-count" class="text-xs font-semibold text-navy-800 bg-cream-200 px-2 py-0.5 rounded-full">0</span>
+                    </div>
+                    <div id="saved-tuvi-list" class="space-y-2"></div>
+                </div>
+
+                <!-- Danh sách Lá Số Bát Tự -->
+                <div class="pt-4 border-t border-cream-200">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h4 class="font-display font-bold text-navy-900 text-sm flex items-center gap-1.5">
+                            <i data-lucide="compass" class="w-4 h-4 text-gold-600"></i>
+                            <span>Lá Số Bát Tự Đã Lưu</span>
+                        </h4>
+                        <span id="drawer-battu-count" class="text-xs font-semibold text-navy-800 bg-cream-200 px-2 py-0.5 rounded-full">0</span>
+                    </div>
+                    <div id="saved-battu-list" class="space-y-2"></div>
+                </div>
+
+                <!-- Danh sách Ngày Tốt -->
+                <div class="pt-4 border-t border-cream-200">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h4 class="font-display font-bold text-navy-900 text-sm flex items-center gap-1.5">
+                            <i data-lucide="calendar-check" class="w-4 h-4 text-gold-600"></i>
+                            <span>Ngày Tốt Đã Chọn</span>
+                        </h4>
+                        <span id="drawer-days-count" class="text-xs font-semibold text-navy-800 bg-cream-200 px-2 py-0.5 rounded-full">0</span>
+                    </div>
+                    <div id="saved-days-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-cream-50 border-t border-cream-200">
+                <div id="drawer-guest-footer" class="text-center space-y-2">
+                    <p class="text-xs text-navy-700">Đăng nhập thành viên để quản lý hồ sơ riêng biệt.</p>
+                    <button onclick="closeProfileDrawer(); openAuthModal('login')" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-xs border border-gold-500/45">
+                        Đăng Nhập / Đăng Ký Thành Viên
+                    </button>
+                </div>
+                <div id="drawer-user-footer" class="hidden">
+                    <button onclick="handleLogout()" class="w-full py-2.5 rounded-xl border border-cream-300 hover:bg-cream-200/60 text-navy-900 font-semibold text-xs flex items-center justify-center gap-2">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        <span>Đăng Xuất Tài Khoản</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPT TOÀN BỘ THUẬT TOÁN TỬ VI, BÁT TỰ, LỊCH ÂM DƯƠNG & THÀNH VIÊN   -->
+    <!-- ===================================================================== -->
+    <script>
+        // =========================================================================
+        // PHẦN 1: QUẢN LÝ THÀNH VIÊN & LƯU TRỮ DỮ LIỆU (LOCALSTORAGE SẠCH, NHANH)
+        // =========================================================================
+        const STORAGE_USERS_KEY = 'thiencocac_users_v1';
+        const STORAGE_SESSION_KEY = 'thiencocac_session_v1';
+        const STORAGE_RECORDS_PREFIX = 'thiencocac_records_';
+
+        let currentMember = null; // { email, name } hoặc null (khách)
+        let authMode = 'login';
+
+        function getUsersDB() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || '[]'); }
+            catch { return []; }
+        }
+        function saveUsersDB(users) {
+            localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+        }
+        function getActiveRecordsKey() {
+            return STORAGE_RECORDS_PREFIX + (currentMember ? currentMember.email : 'guest');
+        }
+        function getSavedRecords() {
+            try { return JSON.parse(localStorage.getItem(getActiveRecordsKey()) || '[]'); }
+            catch { return []; }
+        }
+        function setSavedRecords(list) {
+            localStorage.setItem(getActiveRecordsKey(), JSON.stringify(list));
+            renderSavedRecordsUI();
+        }
+
+        function initAuthSession() {
+            try {
+                const sess = JSON.parse(localStorage.getItem(STORAGE_SESSION_KEY) || 'null');
+                if (sess && sess.email) currentMember = sess;
+            } catch { currentMember = null; }
+            updateAuthHeaderUI();
+            renderSavedRecordsUI();
+        }
+
+        function updateAuthHeaderUI() {
+            const guestBox = document.getElementById('auth-guest-actions');
+            const userBox = document.getElementById('auth-user-actions');
+            const drawerName = document.getElementById('drawer-user-name');
+            const drawerEmail = document.getElementById('drawer-user-email');
+            const drawerGuest = document.getElementById('drawer-guest-footer');
+            const drawerUser = document.getElementById('drawer-user-footer');
+
+            if (currentMember) {
+                guestBox.classList.add('hidden');
+                userBox.classList.remove('hidden');
+                userBox.classList.add('flex');
+                document.getElementById('user-display-name').textContent = currentMember.name;
+                document.getElementById('user-avatar-initial').textContent = currentMember.name.charAt(0).toUpperCase();
+
+                drawerName.textContent = currentMember.name;
+                drawerEmail.textContent = currentMember.email;
+                drawerGuest.classList.add('hidden');
+                drawerUser.classList.remove('hidden');
+            } else {
+                guestBox.classList.remove('hidden');
+                userBox.classList.add('hidden');
+                userBox.classList.remove('flex');
+
+                drawerName.textContent = 'Khách Viếng Thăm';
+                drawerEmail.textContent = 'Lưu trữ cục bộ trên trình duyệt';
+                drawerGuest.classList.remove('hidden');
+                drawerUser.classList.add('hidden');
+            }
+        }
+
+        function openAuthModal(mode = 'login') {
+            authMode = mode;
+            const modal = document.getElementById('auth-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updateAuthModalView();
+        }
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('auth-error-msg').classList.add('hidden');
+        }
+        function toggleAuthMode() {
+            authMode = authMode === 'login' ? 'register' : 'login';
+            updateAuthModalView();
+        }
+        function updateAuthModalView() {
+            const isReg = authMode === 'register';
+            document.getElementById('auth-modal-title').textContent = isReg ? 'Đăng Ký Thành Viên Mới' : 'Đăng Nhập Thành Viên';
+            document.getElementById('auth-name-field').classList.toggle('hidden', !isReg);
+            document.getElementById('auth-submit-btn').textContent = isReg ? 'Tạo Tài Khoản' : 'Đăng Nhập Ngay';
+            document.getElementById('auth-switch-text').textContent = isReg ? 'Đã có tài khoản?' : 'Chưa có tài khoản thành viên?';
+            document.getElementById('auth-switch-btn').textContent = isReg ? 'Đăng nhập' : 'Đăng ký mới';
+            document.getElementById('auth-error-msg').classList.add('hidden');
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-input-email').value.trim().toLowerCase();
+            const password = document.getElementById('auth-input-password').value;
+            const nameInput = document.getElementById('auth-input-name').value.trim();
+            const errBox = document.getElementById('auth-error-msg');
+            const users = getUsersDB();
+
+            if (authMode === 'register') {
+                if (users.some(u => u.email === email)) {
+                    errBox.textContent = 'Email này đã được đăng ký trước đó. Vui lòng chọn đăng nhập.';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+                const displayName = nameInput || email.split('@')[0];
+                users.push({ email, password, name: displayName });
+                saveUsersDB(users);
+                currentMember = { email, name: displayName };
+                localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(currentMember));
+                updateAuthHeaderUI();
+                renderSavedRecordsUI();
+                closeAuthModal();
+                showToast(`Chào mừng ${displayName} gia nhập Thiên Cơ Các!`, 'success');
+            } else {
+                const found = users.find(u => u.email === email && u.password === password);
+                if (!found) {
+                    errBox.textContent = 'Email hoặc mật khẩu chưa chính xác (hoặc hãy nhấn "Dùng Thử Tài Khoản Mẫu").';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+                currentMember = { email: found.email, name: found.name };
+                localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(currentMember));
+                updateAuthHeaderUI();
+                renderSavedRecordsUI();
+                closeAuthModal();
+                showToast(`Đăng nhập thành công. Xin chào ${found.name}!`, 'success');
+            }
+        }
+
+        function loginWithDemoAccount() {
+            const demoEmail = 'daohuu@thiencocac.vn';
+            const demoName = 'Đạo Hữu Minh Triết';
+            const users = getUsersDB();
+            if (!users.some(u => u.email === demoEmail)) {
+                users.push({ email: demoEmail, password: 'demo', name: demoName });
+                saveUsersDB(users);
+            }
+            currentMember = { email: demoEmail, name: demoName };
+            localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(currentMember));
+            updateAuthHeaderUI();
+            renderSavedRecordsUI();
+            closeAuthModal();
+            showToast('Đã đăng nhập bằng Tài Khoản Mẫu!', 'success');
+        }
+
+        function handleLogout() {
+            currentMember = null;
+            localStorage.removeItem(STORAGE_SESSION_KEY);
+            updateAuthHeaderUI();
+            renderSavedRecordsUI();
+            closeProfileDrawer();
+            showToast('Đã đăng xuất khỏi tài khoản.', 'info');
+        }
+
+        function addSavedRecord(record) {
+            const list = getSavedRecords();
+            list.unshift({ id: 'rec_' + Date.now(), createdAt: Date.now(), ...record });
+            setSavedRecords(list);
+            showToast(currentMember ? `Đã lưu vào hồ sơ của ${currentMember.name}!` : 'Đã lưu vào Hồ Sơ trên trình duyệt!', 'success');
+        }
+
+        function deleteSavedRecord(id) {
+            const list = getSavedRecords().filter(r => r.id !== id);
+            setSavedRecords(list);
+            showToast('Đã xoá mục lưu trữ.', 'info');
+        }
+
+        function renderSavedRecordsUI() {
+            const all = getSavedRecords();
+            const tuviItems = all.filter(r => r.type === 'tuvi');
+            const battuItems = all.filter(r => r.type === 'battu');
+            const dayItems = all.filter(r => r.type === 'day');
+
+            document.getElementById('saved-count-badge').textContent = all.length;
+            document.getElementById('drawer-tuvi-count').textContent = tuviItems.length;
+            document.getElementById('drawer-battu-count').textContent = battuItems.length;
+            document.getElementById('drawer-days-count').textContent = dayItems.length;
+
+            // Tử Vi
+            const tuviEl = document.getElementById('saved-tuvi-list');
+            tuviEl.innerHTML = tuviItems.length === 0
+                ? `<p class="text-xs text-navy-700/60 italic bg-cream-50 p-3 rounded-xl border border-cream-200">Chưa có lá số Tử Vi nào được lưu.</p>`
+                : tuviItems.map(item => `
+                    <div class="p-3 rounded-xl bg-cream-50 border border-cream-200 hover:border-gold-500 transition flex items-center justify-between gap-2 shadow-sm">
+                        <div class="cursor-pointer flex-grow" onclick="loadSavedTuvi('${item.id}')">
+                            <div class="font-bold text-navy-900 text-xs sm:text-sm">${escapeHtml(item.name)} <span class="text-[11px] font-normal text-navy-600">(${item.gender === 'nam' ? 'Nam' : 'Nữ'})</span></div>
+                            <div class="text-[11px] text-navy-700 mt-0.5">DL: ${item.day}/${item.month}/${item.year} • ${escapeHtml(item.summary || '')}</div>
+                        </div>
+                        <button onclick="deleteSavedRecord('${item.id}')" class="p-1.5 text-navy-400 hover:text-hanh-hoa rounded-lg" title="Xoá">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+            // Bát Tự
+            const battuEl = document.getElementById('saved-battu-list');
+            battuEl.innerHTML = battuItems.length === 0
+                ? `<p class="text-xs text-navy-700/60 italic bg-cream-50 p-3 rounded-xl border border-cream-200">Chưa có lá số Bát Tự nào được lưu.</p>`
+                : battuItems.map(item => `
+                    <div class="p-3 rounded-xl bg-cream-50 border border-cream-200 hover:border-gold-500 transition flex items-center justify-between gap-2 shadow-sm">
+                        <div class="cursor-pointer flex-grow" onclick="loadSavedBattu('${item.id}')">
+                            <div class="font-bold text-navy-900 text-xs sm:text-sm">${escapeHtml(item.name)} <span class="text-[11px] font-normal text-navy-600">(${item.gender === 'nam' ? 'Nam' : 'Nữ'})</span></div>
+                            <div class="text-[11px] text-navy-700 mt-0.5">DL: ${item.day}/${item.month}/${item.year} • ${escapeHtml(item.pillarsText || '')}</div>
+                        </div>
+                        <button onclick="deleteSavedRecord('${item.id}')" class="p-1.5 text-navy-400 hover:text-hanh-hoa rounded-lg" title="Xoá">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+            // Ngày tốt
+            const daysEl = document.getElementById('saved-days-list');
+            daysEl.innerHTML = dayItems.length === 0
+                ? `<p class="text-xs text-navy-700/60 italic bg-cream-50 p-3 rounded-xl border border-cream-200">Chưa lưu ngày tốt nào.</p>`
+                : dayItems.map(item => `
+                    <div class="p-3 rounded-xl bg-cream-50 border border-cream-200 flex items-center justify-between gap-2 shadow-sm">
+                        <div class="cursor-pointer flex-grow" onclick="jumpToSavedDay(${item.year}, ${item.month}, ${item.day})">
+                            <div class="font-bold text-navy-900 text-xs sm:text-sm">${item.day}/${item.month}/${item.year} <span class="text-gold-600 font-medium">(${item.canChiDay})</span></div>
+                            <div class="text-[11px] text-navy-700 mt-0.5">ÂL: ${item.lunarText} • ${escapeHtml(item.purposeLabel)}</div>
+                        </div>
+                        <button onclick="deleteSavedRecord('${item.id}')" class="p-1.5 text-navy-400 hover:text-hanh-hoa rounded-lg" title="Xoá">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+            // Cập nhật dropdown chọn nhanh ở tab Lịch
+            const calSelect = document.getElementById('cal-saved-profile');
+            if (calSelect) {
+                const profiles = [...tuviItems, ...battuItems];
+                calSelect.innerHTML = `<option value="">-- Hồ sơ lưu --</option>` + profiles.map(b =>
+                    `<option value="${b.year}">${escapeHtml(b.name)} (${b.year})</option>`
+                ).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        function loadSavedTuvi(id) {
+            const item = getSavedRecords().find(r => r.id === id);
+            if (!item) return;
+            document.getElementById('tv-name').value = item.name;
+            document.getElementById('tv-gender').value = item.gender;
+            document.getElementById('tv-cal-type').value = 'solar';
+            toggleTuviLeapInput();
+            document.getElementById('tv-day').value = item.day;
+            document.getElementById('tv-month').value = item.month;
+            document.getElementById('tv-year').value = item.year;
+            document.getElementById('tv-hour').value = item.hour;
+            if (item.viewYear) document.getElementById('tv-view-year').value = item.viewYear;
+            closeProfileDrawer();
+            switchTab('tuvi');
+            calculateAndRenderTuvi();
+            showToast(`Đã mở lá số Tử Vi của ${item.name}`, 'success');
+        }
+
+        function loadSavedBattu(id) {
+            const item = getSavedRecords().find(r => r.id === id);
+            if (!item) return;
+            document.getElementById('bt-name').value = item.name;
+            document.getElementById('bt-gender').value = item.gender;
+            document.getElementById('bt-cal-type').value = 'solar';
+            toggleBattuCalendarInput();
+            document.getElementById('bt-day').value = item.day;
+            document.getElementById('bt-month').value = item.month;
+            document.getElementById('bt-year').value = item.year;
+            document.getElementById('bt-hour').value = item.hour;
+            closeProfileDrawer();
+            switchTab('battu');
+            calculateAndRenderBattu();
+            showToast(`Đã mở lá số Bát Tự của ${item.name}`, 'success');
+        }
+
+        function jumpToSavedDay(y, m, d) {
+            calViewYear = y;
+            calViewMonth = m;
+            calSelectedDate = { year: y, month: m, day: d };
+            closeProfileDrawer();
+            switchTab('lich');
+            renderCalendar();
+        }
+
+        // =========================================================================
+        // PHẦN 2: THUẬT TOÁN THIÊN VĂN & LỊCH ÂM DƯƠNG VIỆT NAM (HỒ NGỌC ĐỨC)
+        // =========================================================================
+        const PI = Math.PI;
+
+        function jdFromDate(dd, mm, yy) {
+            const a = Math.floor((14 - mm) / 12);
+            const y = yy + 4800 - a;
+            const m = mm + 12 * a - 3;
+            let jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+            if (jd < 2299161) {
+                jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32083;
+            }
+            return jd;
+        }
+
+        function jdToDate(jd) {
+            let a, b, c;
+            if (jd > 2299160) {
+                a = jd + 32044;
+                b = Math.floor((4 * a + 3) / 146097);
+                c = a - Math.floor((b * 146097) / 4);
+            } else {
+                b = 0;
+                c = jd + 32082;
+            }
+            const d = Math.floor((4 * c + 3) / 1461);
+            const e = c - Math.floor((1461 * d) / 4);
+            const m = Math.floor((5 * e + 2) / 153);
+            const day = e - Math.floor((153 * m + 2) / 5) + 1;
+            const month = m + 3 - 12 * Math.floor(m / 10);
+            const year = b * 100 + d - 4800 + Math.floor(m / 10);
+            return [day, month, year];
+        }
+
+        function getSunLongitudeDegrees(jdn) {
+            const T = (jdn - 2451545.0) / 36525;
+            const T2 = T * T;
+            const dr = PI / 180;
+            const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+            const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+            let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+            DL = DL + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+            let L = L0 + DL;
+            L = L - 360 * Math.floor(L / 360);
+            return L;
+        }
+
+        function getSunLongitude(jdn, timeZone = 7) {
+            return Math.floor(getSunLongitudeDegrees(jdn - 0.5 - timeZone / 24) / 30);
+        }
+
+        function getNewMoonDay(k, timeZone = 7) {
+            const T = k / 1236.85;
+            const T2 = T * T;
+            const T3 = T2 * T;
+            const dr = PI / 180;
+            let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+            Jd1 = Jd1 + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+            const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+            const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+            const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+            let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+            C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+            C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+            C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+            C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+            C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+            C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+            let deltat = T < -11
+                ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3
+                : -0.000278 + 0.000265 * T + 0.000262 * T2;
+            const JdNew = Jd1 + C1 - deltat;
+            return Math.floor(JdNew + 0.5 + timeZone / 24);
+        }
+
+        function getLunarMonth11(yy, timeZone = 7) {
+            const off = jdFromDate(31, 12, yy) - 2415021;
+            const k = Math.floor(off / 29.530588853);
+            let nm = getNewMoonDay(k, timeZone);
+            if (getSunLongitude(nm, timeZone) >= 9) nm = getNewMoonDay(k - 1, timeZone);
+            return nm;
+        }
+
+        function getLeapMonthOffset(a11, timeZone = 7) {
+            const k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+            let last = 0, i = 1;
+            let arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+            do {
+                last = arc;
+                i++;
+                arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+            } while (arc !== last && i < 14);
+            return i - 1;
+        }
+
+        function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
+            const dayNumber = jdFromDate(dd, mm, yy);
+            const k = Math.floor((dayNumber - 2415021.076998695) / 29.530588853);
+            let monthStart = getNewMoonDay(k + 1, timeZone);
+            if (monthStart > dayNumber) monthStart = getNewMoonDay(k, timeZone);
+            let a11 = getLunarMonth11(yy, timeZone);
+            let b11 = a11;
+            let lunarYear;
+            if (a11 >= monthStart) {
+                lunarYear = yy;
+                a11 = getLunarMonth11(yy - 1, timeZone);
+            } else {
+                lunarYear = yy + 1;
+                b11 = getLunarMonth11(yy + 1, timeZone);
+            }
+            const lunarDay = dayNumber - monthStart + 1;
+            const diff = Math.floor((monthStart - a11) / 29);
+            let lunarLeap = 0;
+            let lunarMonth = diff + 11;
+            if (b11 - a11 > 365) {
+                const leapMonthDiff = getLeapMonthOffset(a11, timeZone);
+                if (diff >= leapMonthDiff) {
+                    lunarMonth = diff + 10;
+                    if (diff === leapMonthDiff) lunarLeap = 1;
+                }
+            }
+            if (lunarMonth > 12) lunarMonth -= 12;
+            if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+            return { day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap, jd: dayNumber };
+        }
+
+        function convertLunar2Solar(lunarDay, lunarMonth, lunarYear, lunarLeap = 0, timeZone = 7) {
+            let a11, b11;
+            if (lunarMonth < 11) {
+                a11 = getLunarMonth11(lunarYear - 1, timeZone);
+                b11 = getLunarMonth11(lunarYear, timeZone);
+            } else {
+                a11 = getLunarMonth11(lunarYear, timeZone);
+                b11 = getLunarMonth11(lunarYear + 1, timeZone);
+            }
+            let off = lunarMonth - 11;
+            if (off < 0) off += 12;
+            if (b11 - a11 > 365) {
+                const leapOff = getLeapMonthOffset(a11, timeZone);
+                let leapMonth = leapOff - 2;
+                if (leapMonth < 0) leapMonth += 12;
+                if (lunarLeap !== 0 && lunarMonth !== leapMonth) return [0, 0, 0];
+                if (lunarLeap !== 0 || off >= leapOff) off += 1;
+            }
+            const k = Math.floor(0.5 + (a11 - 2415021.076998695) / 29.530588853);
+            const monthStart = getNewMoonDay(k + off, timeZone);
+            return jdToDate(monthStart + lunarDay - 1);
+        }
+
+        // =========================================================================
+        // PHẦN 3: HẰNG SỐ CAN CHI, NGŨ HÀNH & NẠP ÂM DÙNG CHUNG
+        // =========================================================================
+        const THIEN_CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+        const CAN_HANH = ['Mộc', 'Mộc', 'Hoả', 'Hoả', 'Thổ', 'Thổ', 'Kim', 'Kim', 'Thuỷ', 'Thuỷ'];
+        const CAN_AM_DUONG = [1, -1, 1, -1, 1, -1, 1, -1, 1, -1]; // 1: Dương, -1: Âm
+
+        const DIA_CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+        const CHI_HANH = ['Thuỷ', 'Thổ', 'Mộc', 'Mộc', 'Thổ', 'Hoả', 'Hoả', 'Thổ', 'Kim', 'Kim', 'Thổ', 'Thuỷ'];
+        const CHI_AM_DUONG = [1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1];
+        const CON_GIAP = ['Chuột (Tý)', 'Trâu (Sửu)', 'Hổ (Dần)', 'Mèo (Mão)', 'Rồng (Thìn)', 'Rắn (Tỵ)', 'Ngựa (Ngọ)', 'Dê (Mùi)', 'Khỉ (Thân)', 'Gà (Dậu)', 'Chó (Tuất)', 'Lợn (Hợi)'];
+        const CON_GIAP_EMOJI = ['🐀', '🐂', '🐅', '🐇', '🐉', '🐍', '🐎', '🐐', '🐒', '🐓', '🐕', '🐖'];
+
+        const NAP_AM_30 = [
+            'Hải Trung Kim', 'Lư Trung Hoả', 'Đại Lâm Mộc', 'Lộ Bàng Thổ', 'Kiếm Phong Kim',
+            'Sơn Đầu Hoả', 'Giản Hạ Thuỷ', 'Thành Đầu Thổ', 'Bạch Lạp Kim', 'Dương Liễu Mộc',
+            'Tuyền Trung Thuỷ', 'Ốc Thượng Thổ', 'Tích Lịch Hoả', 'Tùng Bách Mộc', 'Trường Lưu Thuỷ',
+            'Sa Trung Kim', 'Sơn Hạ Hoả', 'Bình Địa Mộc', 'Bích Thượng Thổ', 'Kim Bạch Kim',
+            'Phúc Đăng Hoả', 'Thiên Hà Thuỷ', 'Đại Trạch Thổ', 'Thoa Xuyến Kim', 'Tang Đố Mộc',
+            'Đại Khê Thuỷ', 'Sa Trung Thổ', 'Thiên Thượng Hoả', 'Thạch Lựu Mộc', 'Đại Hải Thuỷ'
+        ];
+
+        function getNapAm(canIdx, chiIdx) {
+            for (let i = 0; i < 60; i++) {
+                if (i % 10 === canIdx && i % 12 === chiIdx) return NAP_AM_30[Math.floor(i / 2)];
+            }
+            return 'Bình Hoà Mệnh';
+        }
+
+        function getHanhColorClass(hanh) {
+            const map = {
+                'Kim': 'text-hanh-kim',
+                'Mộc': 'text-hanh-moc',
+                'Thuỷ': 'text-hanh-thuy',
+                'Hoả': 'text-hanh-hoa',
+                'Thổ': 'text-hanh-tho'
+            };
+            return map[hanh] || 'text-navy-900';
+        }
+
+        // =========================================================================
+        // PHẦN 4: THUẬT TOÁN TỬ VI ĐẨU SỐ TOÀN THƯ (AN 12 CUNG & 14 CHÍNH TINH)
+        // =========================================================================
+        // Thứ tự 12 cung tính từ cung Mệnh đi thuận chiều kim đồng hồ:
+        const TUVI_PALACE_NAMES = [
+            'MỆNH', 'PHỤ MẪU', 'PHÚC ĐỨC', 'ĐIỀN TRẠCH',
+            'QUAN LỘC', 'NÔ BỘC', 'THIÊN DI', 'TẬT ÁCH',
+            'TÀI BẠCH', 'TỬ TỨC', 'PHU THÊ', 'HUYNH ĐỆ'
+        ];
+
+        // Mệnh Chủ theo Địa Chi của cung Mệnh (Tý..Hợi)
+        const MENH_CHU_BY_CHI = ['Tham Lang', 'Cự Môn', 'Lộc Tồn', 'Văn Khúc', 'Liêm Trinh', 'Vũ Khúc', 'Phá Quân', 'Vũ Khúc', 'Liêm Trinh', 'Văn Khúc', 'Lộc Tồn', 'Cự Môn'];
+        // Thân Chủ theo Địa Chi năm sinh (Tý..Hợi)
+        const THAN_CHU_BY_CHI = ['Linh Tinh', 'Thiên Tướng', 'Thiên Lương', 'Thiên Đồng', 'Văn Xương', 'Thiên Cơ', 'Hoả Tinh', 'Thiên Tướng', 'Thiên Lương', 'Thiên Đồng', 'Văn Xương', 'Thiên Cơ'];
+
+        // Ngũ hành 14 Chính Tinh
+        const CHINH_TINH_HANH = {
+            'Tử Vi': 'Thổ', 'Thiên Cơ': 'Mộc', 'Thái Dương': 'Hoả', 'Vũ Khúc': 'Kim', 'Thiên Đồng': 'Thuỷ', 'Liêm Trinh': 'Hoả',
+            'Thiên Phủ': 'Thổ', 'Thái Âm': 'Thuỷ', 'Tham Lang': 'Thuỷ', 'Cự Môn': 'Thuỷ', 'Thiên Tướng': 'Thuỷ', 'Thiên Lương': 'Mộc', 'Thất Sát': 'Kim', 'Phá Quân': 'Thuỷ'
+        };
+
+        // Bảng Miếu (M), Vượng (V), Đắc (Đ), Bình (B), Hãm (H) của 14 Chính Tinh tại 12 cung (index 0=Tý .. 11=Hợi)
+        const CHINH_TINH_MVDBH = {
+            'Tử Vi':      ['B', 'Đ', 'M', 'B', 'V', 'M', 'M', 'Đ', 'M', 'B', 'V', 'B'],
+            'Thiên Cơ':   ['M', 'H', 'Đ', 'V', 'M', 'B', 'M', 'H', 'Đ', 'V', 'M', 'B'],
+            'Thái Dương': ['H', 'H', 'V', 'M', 'V', 'V', 'M', 'Đ', 'B', 'H', 'H', 'H'],
+            'Vũ Khúc':    ['V', 'M', 'V', 'Đ', 'M', 'B', 'V', 'M', 'V', 'Đ', 'M', 'B'],
+            'Thiên Đồng': ['V', 'H', 'M', 'Đ', 'B', 'Đ', 'H', 'H', 'V', 'B', 'B', 'M'],
+            'Liêm Trinh': ['V', 'Đ', 'M', 'H', 'V', 'H', 'V', 'Đ', 'M', 'H', 'V', 'H'],
+            'Thiên Phủ':  ['M', 'M', 'M', 'B', 'M', 'Đ', 'V', 'M', 'M', 'B', 'M', 'V'],
+            'Thái Âm':    ['M', 'M', 'H', 'H', 'H', 'H', 'H', 'Đ', 'V', 'M', 'M', 'M'],
+            'Tham Lang':  ['V', 'M', 'Đ', 'H', 'M', 'H', 'V', 'M', 'Đ', 'H', 'M', 'H'],
+            'Cự Môn':     ['V', 'H', 'M', 'M', 'H', 'H', 'V', 'H', 'M', 'M', 'H', 'Đ'],
+            'Thiên Tướng':['M', 'M', 'M', 'H', 'V', 'Đ', 'V', 'Đ', 'M', 'H', 'Đ', 'Đ'],
+            'Thiên Lương':['V', 'Đ', 'V', 'M', 'V', 'H', 'M', 'Đ', 'H', 'B', 'V', 'H'],
+            'Thất Sát':   ['M', 'Đ', 'M', 'H', 'H', 'V', 'M', 'Đ', 'M', 'H', 'H', 'V'],
+            'Phá Quân':   ['M', 'V', 'H', 'H', 'Đ', 'H', 'M', 'V', 'H', 'H', 'Đ', 'H']
+        };
+
+        // Bảng Tứ Hóa theo Can Năm (0=Giáp .. 9=Quý): [Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ]
+        const TU_HOA_BY_CAN = [
+            ['Liêm Trinh', 'Phá Quân', 'Vũ Khúc', 'Thái Dương'],   // Giáp
+            ['Thiên Cơ', 'Thiên Lương', 'Tử Vi', 'Thái Âm'],        // Ất
+            ['Thiên Đồng', 'Thiên Cơ', 'Văn Xương', 'Liêm Trinh'],  // Bính
+            ['Thái Âm', 'Thiên Đồng', 'Thiên Cơ', 'Cự Môn'],        // Đinh
+            ['Tham Lang', 'Thái Âm', 'Hữu Bật', 'Thiên Cơ'],        // Mậu
+            ['Vũ Khúc', 'Tham Lang', 'Thiên Lương', 'Văn Khúc'],    // Kỷ
+            ['Thái Dương', 'Vũ Khúc', 'Thái Âm', 'Thiên Đồng'],     // Canh
+            ['Cự Môn', 'Thái Dương', 'Văn Khúc', 'Văn Xương'],      // Tân
+            ['Thiên Lương', 'Tử Vi', 'Tả Phù', 'Vũ Khúc'],          // Nhâm
+            ['Phá Quân', 'Cự Môn', 'Thái Âm', 'Tham Lang']          // Quý
+        ];
+
+        // Bảng tính Cục theo Can Năm (0..9) và Chi Cung Mệnh (0..11) -> Trả về số Cục (2=Thuỷ, 3=Mộc, 4=Kim, 5=Thổ, 6=Hoả)
+        function calculateTuviCuc(yearCanIdx, menhChiIdx) {
+            // Công thức Ngũ Hổ Độn tìm Can của cung Mệnh trên Thiên Bàn
+            const danCan = ((yearCanIdx % 5) * 2 + 2) % 10;
+            const offsetFromDan = (menhChiIdx - 2 + 12) % 12;
+            const menhPalaceCan = (danCan + offsetFromDan) % 10;
+            const napAmStr = getNapAm(menhPalaceCan, menhChiIdx);
+            const hanh = napAmStr.split(' ').pop();
+            const map = { 'Thuỷ': 2, 'Mộc': 3, 'Kim': 4, 'Thổ': 5, 'Hoả': 6 };
+            const nameMap = { 2: 'Thuỷ Nhị Cục', 3: 'Mộc Tam Cục', 4: 'Kim Tứ Cục', 5: 'Thổ Ngũ Cục', 6: 'Hoả Lục Cục' };
+            const num = map[hanh] || 4;
+            return { num, hanh, name: nameMap[num] };
+        }
+
+        // Thuật toán cổ pháp an sao Tử Vi theo Số Cục (2..6) và Ngày Sinh Âm Lịch (1..30)
+        function findTuviStarPosition(cucNum, lunarDay) {
+            let X = 0;
+            while ((lunarDay + X) % cucNum !== 0) {
+                X++;
+            }
+            const quotient = (lunarDay + X) / cucNum;
+            // Khởi từ cung Dần (index 2) tiến thuận quotient bước
+            let pos = (2 + quotient - 1) % 12;
+            if (X % 2 === 1) {
+                pos = (pos - X + 120) % 12;
+            } else {
+                pos = (pos + X) % 12;
+            }
+            return pos;
+        }
+
+        // Bố cục 12 ô cung trên lưới 4x4 (hàng 1..4, cột 1..4)
+        const TUVI_GRID_LAYOUT = [
+            { chi: 5,  row: 1, col: 1 }, // Tỵ
+            { chi: 6,  row: 1, col: 2 }, // Ngọ
+            { chi: 7,  row: 1, col: 3 }, // Mùi
+            { chi: 8,  row: 1, col: 4 }, // Thân
+            { chi: 4,  row: 2, col: 1 }, // Thìn
+            { chi: 9,  row: 2, col: 4 }, // Dậu
+            { chi: 3,  row: 3, col: 1 }, // Mão
+            { chi: 10, row: 3, col: 4 }, // Tuất
+            { chi: 2,  row: 4, col: 1 }, // Dần
+            { chi: 1,  row: 4, col: 2 }, // Sửu
+            { chi: 0,  row: 4, col: 3 }, // Tý
+            { chi: 11, row: 4, col: 4 }  // Hợi
+        ];
+
+        let currentTuviChart = null;
+        let selectedTuviChi = 0;
+
+        function toggleTuviLeapInput() {
+            const type = document.getElementById('tv-cal-type').value;
+            const wrap = document.getElementById('tv-leap-wrap');
+            if (type === 'lunar') {
+                wrap.classList.remove('hidden');
+                wrap.classList.add('flex');
+            } else {
+                wrap.classList.add('hidden');
+                wrap.classList.remove('flex');
+            }
+        }
+
+        function calculateAndRenderTuvi() {
+            const name = document.getElementById('tv-name').value.trim() || 'Đương Số';
+            const gender = document.getElementById('tv-gender').value;
+            const calType = document.getElementById('tv-cal-type').value;
+            let day = parseInt(document.getElementById('tv-day').value) || 1;
+            let month = parseInt(document.getElementById('tv-month').value) || 1;
+            let year = parseInt(document.getElementById('tv-year').value) || 1994;
+            const hour = parseInt(document.getElementById('tv-hour').value) || 0;
+            const viewYear = parseInt(document.getElementById('tv-view-year').value) || 2026;
+            const isLeap = document.getElementById('tv-leap').checked ? 1 : 0;
+
+            let solarDay = day, solarMonth = month, solarYear = year;
+            let lunarInfo;
+
+            if (calType === 'lunar') {
+                const conv = convertLunar2Solar(day, month, year, isLeap, 7);
+                if (conv[0] === 0) {
+                    showToast('Ngày Âm lịch không hợp lệ (tháng này không có tháng nhuận).', 'warn');
+                    return;
+                }
+                [solarDay, solarMonth, solarYear] = conv;
+                lunarInfo = { day, month, year, leap: isLeap, jd: jdFromDate(solarDay, solarMonth, solarYear) };
+            } else {
+                lunarInfo = convertSolar2Lunar(solarDay, solarMonth, solarYear, 7);
+            }
+
+            // Can Chi Năm, Tháng, Ngày, Giờ
+            const yearCanIdx = (lunarInfo.year - 4 + 6000) % 10;
+            const yearChiIdx = (lunarInfo.year - 4 + 6000) % 12;
+            const monthChiIdx = (lunarInfo.month + 1) % 12;
+            const monthCanIdx = (((yearCanIdx % 5) * 2 + 2) + (lunarInfo.month - 1)) % 10;
+
+            // Giờ Tý muộn (23h-24h) tính sang Can ngày hôm sau trong Tử Vi
+            const effectiveJdn = hour >= 23 ? lunarInfo.jd + 1 : lunarInfo.jd;
+            const dayCanIdx = (effectiveJdn + 9) % 10;
+            const dayChiIdx = (effectiveJdn + 1) % 12;
+            const hourChiIdx = hour >= 23 ? 0 : Math.floor((hour + 1) / 2) % 12;
+            const hourCanIdx = ((dayCanIdx % 5) * 2 + hourChiIdx) % 10;
+
+            // Âm Dương thuận nghịch
+            const isYangYear = CAN_AM_DUONG[yearCanIdx] === 1;
+            const amDuongLabel = `${isYangYear ? 'Dương' : 'Âm'} ${gender === 'nam' ? 'Nam' : 'Nữ'}`;
+            const isThuan = (isYangYear && gender === 'nam') || (!isYangYear && gender === 'nu');
+
+            // 1. Định vị Cung Mệnh & Cung Thân
+            // Khởi Dần (2) thuận đến tháng sinh (lunarMonth - 1), nghịch đến giờ sinh (hourChiIdx)
+            const menhChiIdx = (2 + (lunarInfo.month - 1) - hourChiIdx + 24) % 12;
+            // Cung Thân: khởi Dần (2) thuận tháng sinh, thuận giờ sinh
+            const thanChiIdx = (2 + (lunarInfo.month - 1) + hourChiIdx) % 12;
+
+            // 2. Tính Cục & Bản Mệnh Nạp Âm
+            const cuc = calculateTuviCuc(yearCanIdx, menhChiIdx);
+            const banMenhNapAm = getNapAm(yearCanIdx, yearChiIdx);
+            const banMenhHanh = banMenhNapAm.split(' ').pop();
+
+            // Khởi tạo dữ liệu 12 cung (0=Tý .. 11=Hợi)
+            const palaces = Array.from({ length: 12 }, (_, chiIdx) => ({
+                chiIdx,
+                chiName: DIA_CHI[chiIdx],
+                palaceName: '',
+                isThan: chiIdx === thanChiIdx,
+                isLaiNhan: false,
+                daiHan: 0,
+                tieuHan: '',
+                chinhTinh: [], // { name, status, hanh, tuHoa }
+                catTinh: [],   // { name, hanh, tuHoa }
+                satTinh: [],   // { name, hanh, tuHoa }
+                trangSinh: '',
+                tuan: false,
+                triet: false
+            }));
+
+            // Gán tên 12 cung & Đại Hạn
+            for (let i = 0; i < 12; i++) {
+                const cIdx = (menhChiIdx + i) % 12;
+                palaces[cIdx].palaceName = TUVI_PALACE_NAMES[i];
+                const step = isThuan ? i : (12 - i) % 12;
+                palaces[cIdx].daiHan = cuc.num + step * 10;
+
+                // Kiểm tra Lai Nhân Cung (cung có Can trùng Can năm sinh)
+                const danCan = ((yearCanIdx % 5) * 2 + 2) % 10;
+                const pCan = (danCan + (cIdx - 2 + 12) % 12) % 10;
+                if (pCan === yearCanIdx) palaces[cIdx].isLaiNhan = true;
+            }
+
+            // Tiểu Hạn 12 cung theo Tam Hợp Chi Năm Sinh
+            // Dần Ngọ Tuất khởi Thìn (4); Thân Tý Thìn khởi Tuất (10); Tỵ Dậu Sửu khởi Mùi (7); Hợi Mão Mùi khởi Sửu (1)
+            const tieuHanStartMap = { 2: 4, 6: 4, 10: 4, 8: 10, 0: 10, 4: 10, 5: 7, 9: 7, 1: 7, 11: 1, 3: 1, 7: 1 };
+            const thStart = tieuHanStartMap[yearChiIdx];
+            const thDir = gender === 'nam' ? 1 : -1;
+            for (let i = 0; i < 12; i++) {
+                const cIdx = (thStart + thDir * i + 120) % 12;
+                const chiOfYear = (yearChiIdx + i) % 12;
+                palaces[cIdx].tieuHan = DIA_CHI[chiOfYear];
+            }
+
+            // 3. An 14 Chính Tinh
+            const tuviPos = findTuviStarPosition(cuc.num, lunarInfo.day);
+            // Chòm Tử Vi đi nghịch
+            const tuviGroup = [
+                { name: 'Tử Vi', offset: 0 },
+                { name: 'Thiên Cơ', offset: -1 },
+                { name: 'Thái Dương', offset: -3 },
+                { name: 'Vũ Khúc', offset: -4 },
+                { name: 'Thiên Đồng', offset: -5 },
+                { name: 'Liêm Trinh', offset: -8 }
+            ];
+            tuviGroup.forEach(s => {
+                const pos = (tuviPos + s.offset + 24) % 12;
+                palaces[pos].chinhTinh.push({
+                    name: s.name,
+                    status: CHINH_TINH_MVDBH[s.name][pos],
+                    hanh: CHINH_TINH_HANH[s.name],
+                    tuHoa: ''
+                });
+            });
+
+            // Chòm Thiên Phủ đối xứng Tử Vi qua trục Dần(2) - Thân(8): thienPhuPos = (4 - tuviPos + 12) % 12
+            const thienPhuPos = (4 - tuviPos + 12) % 12;
+            const thienPhuGroup = [
+                { name: 'Thiên Phủ', offset: 0 },
+                { name: 'Thái Âm', offset: 1 },
+                { name: 'Tham Lang', offset: 2 },
+                { name: 'Cự Môn', offset: 3 },
+                { name: 'Thiên Tướng', offset: 4 },
+                { name: 'Thiên Lương', offset: 5 },
+                { name: 'Thất Sát', offset: 6 },
+                { name: 'Phá Quân', offset: 10 }
+            ];
+            thienPhuGroup.forEach(s => {
+                const pos = (thienPhuPos + s.offset) % 12;
+                palaces[pos].chinhTinh.push({
+                    name: s.name,
+                    status: CHINH_TINH_MVDBH[s.name][pos],
+                    hanh: CHINH_TINH_HANH[s.name],
+                    tuHoa: ''
+                });
+            });
+
+            // 4. An Phụ Tinh & Lục Cát / Lục Sát
+            const addCat = (chi, name, hanh = 'Thuỷ') => palaces[(chi + 120) % 12].catTinh.push({ name, hanh, tuHoa: '' });
+            const addSat = (chi, name, hanh = 'Hoả') => palaces[(chi + 120) % 12].satTinh.push({ name, hanh, tuHoa: '' });
+
+            // Tả Phù (khởi Thìn=4 thuận tháng), Hữu Bật (khởi Tuất=10 nghịch tháng)
+            addCat(4 + (lunarInfo.month - 1), 'Tả Phù', 'Thổ');
+            addCat(10 - (lunarInfo.month - 1), 'Hữu Bật', 'Thuỷ');
+
+            // Văn Xương (khởi Tuất=10 nghịch giờ), Văn Khúc (khởi Thìn=4 thuận giờ)
+            addCat(10 - hourChiIdx, 'Văn Xương', 'Kim');
+            addCat(4 + hourChiIdx, 'Văn Khúc', 'Thuỷ');
+
+            // Thiên Khôi & Thiên Việt theo Can Năm
+            const khoiVietMap = [
+                [1, 7], [0, 8], [11, 9], [11, 9], [1, 7],
+                [0, 8], [1, 7], [6, 2], [3, 5], [3, 5]
+            ];
+            addCat(khoiVietMap[yearCanIdx][0], 'Thiên Khôi', 'Hoả');
+            addCat(khoiVietMap[yearCanIdx][1], 'Thiên Việt', 'Hoả');
+
+            // Lộc Tồn, Kình Dương, Đà La theo Can Năm
+            const locTonMap = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
+            const locPos = locTonMap[yearCanIdx];
+            addCat(locPos, 'Lộc Tồn', 'Thổ');
+            addSat(locPos + 1, 'Kình Dương', 'Kim');
+            addSat(locPos - 1, 'Đà La', 'Kim');
+
+            // Địa Không (khởi Hợi=11 nghịch giờ), Địa Kiếp (khởi Hợi=11 thuận giờ)
+            addSat(11 - hourChiIdx, 'Địa Không', 'Hoả');
+            addSat(11 + hourChiIdx, 'Địa Kiếp', 'Hoả');
+
+            // Hoả Tinh & Linh Tinh theo Tam Hợp Chi Năm Sinh & Giờ Sinh
+            const hoaLinhStart = {
+                2: [1, 3], 6: [1, 3], 10: [1, 3],   // Dần Ngọ Tuất -> Hoả Sửu(1), Linh Mão(3)
+                8: [2, 10], 0: [2, 10], 4: [2, 10], // Thân Tý Thìn -> Hoả Dần(2), Linh Tuất(10)
+                5: [3, 10], 9: [3, 10], 1: [3, 10], // Tỵ Dậu Sửu -> Hoả Mão(3), Linh Tuất(10)
+                11: [9, 10], 3: [9, 10], 7: [9, 10] // Hợi Mão Mùi -> Hoả Dậu(9), Linh Tuất(10)
+            };
+            const [hBase, lBase] = hoaLinhStart[yearChiIdx];
+            if (isThuan) {
+                addSat(hBase + hourChiIdx, 'Hoả Tinh', 'Hoả');
+                addSat(lBase - hourChiIdx, 'Linh Tinh', 'Hoả');
+            } else {
+                addSat(hBase - hourChiIdx, 'Hoả Tinh', 'Hoả');
+                addSat(lBase + hourChiIdx, 'Linh Tinh', 'Hoả');
+            }
+
+            // Vòng Thái Tuế 12 sao (khởi từ Chi Năm Sinh đi thuận)
+            const thaiTueStars = [
+                { n: 'Thái Tuế', cat: false }, { n: 'Thiếu Dương', cat: true }, { n: 'Tang Môn', cat: false },
+                { n: 'Thiếu Âm', cat: true }, { n: 'Quan Phù', cat: false }, { n: 'Tử Phù', cat: false },
+                { n: 'Tuế Phá', cat: false }, { n: 'Long Đức', cat: true }, { n: 'Bạch Hổ', cat: false },
+                { n: 'Phúc Đức', cat: true }, { n: 'Điếu Khách', cat: false }, { n: 'Trực Phù', cat: false }
+            ];
+            thaiTueStars.forEach((st, idx) => {
+                if (st.cat) addCat(yearChiIdx + idx, st.n, 'Thuỷ');
+                else addSat(yearChiIdx + idx, st.n, 'Kim');
+            });
+
+            // Vòng Bác Sĩ 12 sao (khởi từ Lộc Tồn, đi thuận với Dương Nam/Âm Nữ, nghịch với Âm Nam/Dương Nữ)
+            const bacSiStars = [
+                { n: 'Bác Sĩ', cat: true }, { n: 'Lực Sĩ', cat: true }, { n: 'Thanh Long', cat: true },
+                { n: 'Tiểu Hao', cat: false }, { n: 'Tướng Quân', cat: true }, { n: 'Tấu Thư', cat: true },
+                { n: 'Phi Liêm', cat: false }, { n: 'Hỷ Thần', cat: true }, { n: 'Bệnh Phù', cat: false },
+                { n: 'Đại Hao', cat: false }, { n: 'Phục Binh', cat: false }, { n: 'Quan Phủ', cat: false }
+            ];
+            bacSiStars.forEach((st, idx) => {
+                const pos = isThuan ? locPos + idx : locPos - idx;
+                if (st.cat) addCat(pos, st.n, 'Mộc');
+                else addSat(pos, st.n, 'Hoả');
+            });
+
+            // Vòng Tràng Sinh 12 sao (theo Cục: Thuỷ/Thổ khởi Thân=8, Mộc khởi Hợi=11, Kim khởi Tỵ=5, Hoả khởi Dần=2)
+            const tsStartMap = { 2: 8, 5: 8, 3: 11, 4: 5, 6: 2 };
+            const tsStart = tsStartMap[cuc.num];
+            const tsNames = ['Tràng Sinh', 'Mộc Dục', 'Quan Đới', 'Lâm Quan', 'Đế Vượng', 'Suy', 'Bệnh', 'Tử', 'Mộ', 'Tuyệt', 'Thai', 'Dưỡng'];
+            tsNames.forEach((nm, idx) => {
+                const pos = isThuan ? (tsStart + idx) % 12 : (tsStart - idx + 120) % 12;
+                palaces[pos].trangSinh = nm;
+            });
+
+            // Các sao phụ quan trọng khác
+            // Thiên Mã & Đào Hoa & Hoa Cái & Kiếp Sát theo Tam Hợp Chi Năm
+            const tamHopExtras = {
+                2: { ma: 8, dh: 3, hc: 10, ks: 11 }, 6: { ma: 8, dh: 3, hc: 10, ks: 11 }, 10: { ma: 8, dh: 3, hc: 10, ks: 11 },
+                8: { ma: 2, dh: 9, hc: 4, ks: 5 },   0: { ma: 2, dh: 9, hc: 4, ks: 5 },   4: { ma: 2, dh: 9, hc: 4, ks: 5 },
+                5: { ma: 11, dh: 6, hc: 1, ks: 2 },  9: { ma: 11, dh: 6, hc: 1, ks: 2 },  1: { ma: 11, dh: 6, hc: 1, ks: 2 },
+                11: { ma: 5, dh: 0, hc: 7, ks: 8 },  3: { ma: 5, dh: 0, hc: 7, ks: 8 },  7: { ma: 5, dh: 0, hc: 7, ks: 8 }
+            };
+            const ext = tamHopExtras[yearChiIdx];
+            addCat(ext.ma, 'Thiên Mã', 'Hoả');
+            addCat(ext.dh, 'Đào Hoa', 'Mộc');
+            addCat(ext.hc, 'Hoa Cái', 'Kim');
+            addSat(ext.ks, 'Kiếp Sát', 'Hoả');
+
+            // Hồng Loan (khởi Mão=3 nghịch Chi Năm), Thiên Hỷ (xung Hồng Loan)
+            const hongLoanPos = (3 - yearChiIdx + 12) % 12;
+            addCat(hongLoanPos, 'Hồng Loan', 'Thuỷ');
+            addCat((hongLoanPos + 6) % 12, 'Thiên Hỷ', 'Thuỷ');
+
+            // Cô Thần & Quả Tú theo Tam Hội Chi Năm
+            const coQuaMap = {
+                11: [2, 10], 0: [2, 10], 1: [2, 10],
+                2: [5, 1], 3: [5, 1], 4: [5, 1],
+                5: [8, 4], 6: [8, 4], 7: [8, 4],
+                8: [11, 7], 9: [11, 7], 10: [11, 7]
+            };
+            addSat(coQuaMap[yearChiIdx][0], 'Cô Thần', 'Thổ');
+            addSat(coQuaMap[yearChiIdx][1], 'Quả Tú', 'Thổ');
+
+            // Thiên Hình (khởi Dậu=9 thuận tháng), Thiên Riêu (khởi Sửu=1 thuận tháng)
+            addSat(9 + (lunarInfo.month - 1), 'Thiên Hình', 'Hoả');
+            addSat(1 + (lunarInfo.month - 1), 'Thiên Riêu', 'Thuỷ');
+
+            // Long Trì (khởi Thìn=4 thuận Chi Năm), Phượng Các (khởi Tuất=10 nghịch Chi Năm), Giải Thần (đồng cung Phượng Các)
+            addCat(4 + yearChiIdx, 'Long Trì', 'Thuỷ');
+            addCat(10 - yearChiIdx, 'Phượng Các', 'Thổ');
+            addCat(10 - yearChiIdx, 'Giải Thần', 'Mộc');
+
+            // Quốc Ấn (Lộc Tồn + 8), Đường Phù (Lộc Tồn - 7)
+            addCat(locPos + 8, 'Quốc Ấn', 'Thổ');
+            addCat(locPos - 7, 'Đường Phù', 'Mộc');
+
+            // Tam Thai (Tả Phù + ngày - 1), Bát Toạ (Hữu Bật - ngày + 1)
+            const taPhuPos = (4 + (lunarInfo.month - 1)) % 12;
+            const huuBatPos = (10 - (lunarInfo.month - 1) + 12) % 12;
+            addCat(taPhuPos + (lunarInfo.day - 1), 'Tam Thai', 'Thuỷ');
+            addCat(huuBatPos - (lunarInfo.day - 1), 'Bát Toạ', 'Mộc');
+
+            // Ân Quang (Văn Xương + ngày - 2), Thiên Quý (Văn Khúc - ngày + 2)
+            const vanXuongPos = (10 - hourChiIdx + 12) % 12;
+            const vanKhucPos = (4 + hourChiIdx) % 12;
+            addCat(vanXuongPos + lunarInfo.day - 2, 'Ân Quang', 'Hoả');
+            addCat(vanKhucPos - lunarInfo.day + 2, 'Thiên Quý', 'Thổ');
+
+            // Thiên Tài (Mệnh + Chi Năm), Thiên Thọ (Thân + Chi Năm)
+            addCat(menhChiIdx + yearChiIdx, 'Thiên Tài', 'Thổ');
+            addCat(thanChiIdx + yearChiIdx, 'Thiên Thọ', 'Thổ');
+
+            // 5. Gắn nhãn Tứ Hóa (Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ)
+            const [locStar, quyenStar, khoaStar, kyStar] = TU_HOA_BY_CAN[yearCanIdx];
+            const tuHoaTargets = [
+                { star: locStar, label: 'Hóa Lộc', isGood: true },
+                { star: quyenStar, label: 'Hóa Quyền', isGood: true },
+                { star: khoaStar, label: 'Hóa Khoa', isGood: true },
+                { star: kyStar, label: 'Hóa Kỵ', isGood: false }
+            ];
+            tuHoaTargets.forEach(th => {
+                palaces.forEach(p => {
+                    p.chinhTinh.forEach(ct => {
+                        if (ct.name === th.star) ct.tuHoa = th.label;
+                    });
+                    p.catTinh.forEach(cat => {
+                        if (cat.name === th.star) cat.tuHoa = th.label;
+                    });
+                });
+            });
+
+            // 6. An Tuần Trung Không Vong & Triệt Lộ Không Vong
+            // Tuần: (Chi Năm - Can Năm + 10) % 12 và +11
+            const tuan1 = (yearChiIdx - yearCanIdx + 22) % 12;
+            const tuan2 = (tuan1 + 1) % 12;
+            palaces[tuan1].tuan = true;
+            palaces[tuan2].tuan = true;
+
+            // Triệt: Giáp/Kỷ -> Thân Dậu (8,9); Ất/Canh -> Ngọ Mùi (6,7); Bính/Tân -> Thìn Tỵ (4,5); Đinh/Nhâm -> Dần Mão (2,3); Mậu/Quý -> Tý Sửu (0,1)
+            const trietMap = [[8, 9], [6, 7], [4, 5], [2, 3], [0, 1]];
+            const [tr1, tr2] = trietMap[yearCanIdx % 5];
+            palaces[tr1].triet = true;
+            palaces[tr2].triet = true;
+
+            // Tìm cung Tiểu Hạn năm xem & Đại Hạn hiện hành
+            const viewYearChiIdx = (viewYear - 4 + 6000) % 12;
+            const tuoiMu = viewYear - lunarInfo.year + 1;
+            const tieuHanPalace = palaces.find(p => p.tieuHan === DIA_CHI[viewYearChiIdx]) || palaces[menhChiIdx];
+            let daiHanPalace = palaces[menhChiIdx];
+            for (const p of palaces) {
+                if (tuoiMu >= p.daiHan && tuoiMu <= p.daiHan + 9) {
+                    daiHanPalace = p;
+                    break;
+                }
+            }
+
+            currentTuviChart = {
+                name, gender,
+                solar: { day: solarDay, month: solarMonth, year: solarYear, hour },
+                lunar: lunarInfo,
+                viewYear, tuoiMu,
+                canChiYear: `${THIEN_CAN[yearCanIdx]} ${DIA_CHI[yearChiIdx]}`,
+                canChiMonth: `${THIEN_CAN[monthCanIdx]} ${DIA_CHI[monthChiIdx]}`,
+                canChiDay: `${THIEN_CAN[dayCanIdx]} ${DIA_CHI[dayChiIdx]}`,
+                canChiHour: `${THIEN_CAN[hourCanIdx]} ${DIA_CHI[hourChiIdx]}`,
+                amDuongLabel,
+                banMenhNapAm,
+                banMenhHanh,
+                cuc,
+                menhChiIdx,
+                thanChiIdx,
+                menhChu: MENH_CHU_BY_CHI[menhChiIdx],
+                thanChu: THAN_CHU_BY_CHI[yearChiIdx],
+                palaces,
+                tuanPair: [tuan1, tuan2],
+                trietPair: [tr1, tr2],
+                daiHanPalace,
+                tieuHanPalace
+            };
+
+            selectedTuviChi = menhChiIdx; // Mặc định chọn cung Mệnh để hiển thị luận giải
+            renderTuviBoard();
+            renderTuviPalaceAnalysis(selectedTuviChi);
+        }
+
+        function selectTuviPalace(chiIdx) {
+            selectedTuviChi = chiIdx;
+            renderTuviBoard();
+            renderTuviPalaceAnalysis(chiIdx);
+        }
+
+        function renderTuviBoard() {
+            const chart = currentTuviChart;
+            if (!chart) return;
+
+            // Các cung Tam Phương Tứ Chính của cung đang chọn (Bản cung, Xung chiếu +6, Tam hợp +4, +8)
+            const xungChi = (selectedTuviChi + 6) % 12;
+            const tamHop1 = (selectedTuviChi + 4) % 12;
+            const tamHop2 = (selectedTuviChi + 8) % 12;
+            const relatedSet = new Set([xungChi, tamHop1, tamHop2]);
+
+            // Tương quan sinh khắc giữa Mệnh và Cục
+            const sinhMap = { 'Mộc': 'Thuỷ', 'Hoả': 'Mộc', 'Thổ': 'Hoả', 'Kim': 'Thổ', 'Thuỷ': 'Kim' };
+            let menhCucRelation = 'Mệnh Cục Bình Hoà';
+            if (chart.banMenhHanh === chart.cuc.hanh) menhCucRelation = 'Mệnh Cục Tỷ Hoà (Thuận lợi)';
+            else if (sinhMap[chart.banMenhHanh] === chart.cuc.hanh) menhCucRelation = 'Cục Sinh Mệnh (Rất tốt, gặp thời)';
+            else if (sinhMap[chart.cuc.hanh] === chart.banMenhHanh) menhCucRelation = 'Mệnh Sinh Cục (Nỗ lực cống hiến)';
+            else menhCucRelation = 'Mệnh Cục Tương Khắc (Cần nghị lực)';
+
+            // Render 12 ô cung xung quanh
+            const cellsHtml = TUVI_GRID_LAYOUT.map(slot => {
+                const p = chart.palaces[slot.chi];
+                const isSelected = slot.chi === selectedTuviChi;
+                const isRelated = relatedSet.has(slot.chi);
+                let stateCls = '';
+                if (isSelected) stateCls = 'palace-selected';
+                else if (isRelated) stateCls = 'palace-related';
+
+                // Nhãn Tuần / Triệt trên cung
+                const ttTags = [];
+                if (p.tuan) ttTags.push('TUẦN');
+                if (p.triet) ttTags.push('TRIỆT');
+
+                return `
+                    <div onclick="selectTuviPalace(${slot.chi})" style="grid-row:${slot.row}; grid-column:${slot.col};" class="tuvi-cell ${stateCls}">
+                        <!-- Hàng trên: Địa Chi + Đại Hạn | Tên Cung (+ Thân) | Tiểu Hạn -->
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] border-b border-cream-200 pb-1">
+                                <span class="font-semibold text-navy-700">${p.chiName} <strong class="text-navy-900 ml-0.5">${p.daiHan}</strong></span>
+                                <span class="font-bold tracking-tight ${p.palaceName === 'MỆNH' ? 'text-hanh-hoa underline' : 'text-navy-900'}">
+                                    ${p.palaceName}${p.isThan ? ' <span class="px-1 py-0.2 bg-navy-900 text-gold-400 rounded text-[9px]">THÂN</span>' : ''}
+                                </span>
+                                <span class="text-[10px] font-medium text-navy-600">${p.tieuHan}</span>
+                            </div>
+
+                            <!-- Chính Tinh (Giữa trên) -->
+                            <div class="mt-1.5 text-center min-h-[38px] flex flex-col justify-center">
+                                ${p.chinhTinh.length === 0
+                                    ? `<span class="text-[11px] italic text-navy-400">Vô Chính Diệu</span>`
+                                    : p.chinhTinh.map(ct => `
+                                        <div class="leading-tight">
+                                            <span class="font-display font-bold text-[13px] uppercase ${getHanhColorClass(ct.hanh)}">${ct.name} (${ct.status})</span>
+                                            ${ct.tuHoa ? `<span class="ml-1 px-1 rounded text-[9px] font-bold ${ct.tuHoa === 'Hóa Kỵ' ? 'bg-amber-100 text-hanh-hoa' : 'bg-emerald-100 text-hanh-moc'}">${ct.tuHoa}</span>` : ''}
+                                        </div>
+                                    `).join('')
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Phụ Tinh 2 cột: Cát Tinh (trái) & Sát/Bại Tinh (phải) -->
+                        <div class="grid grid-cols-2 gap-1 my-1 text-[10.5px] leading-snug flex-grow items-start">
+                            <div class="space-y-0.5 text-left">
+                                ${p.catTinh.map(c => `
+                                    <div class="font-medium ${getHanhColorClass(c.hanh)} truncate" title="${c.name}">
+                                        ${c.name}${c.tuHoa ? ` <strong class="text-hanh-moc">[${c.tuHoa.replace('Hóa ', '')}]</strong>` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="space-y-0.5 text-right">
+                                ${p.satTinh.map(s => `
+                                    <div class="text-navy-700 truncate" title="${s.name}">${s.name}</div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Đáy cung: Lai Nhân / Tuần Triệt / Tràng Sinh -->
+                        <div class="pt-1 border-t border-cream-200/80 flex items-center justify-between text-[10px]">
+                            <span class="font-bold text-gold-600">${p.isLaiNhan ? 'Lai Nhân' : ''}</span>
+                            <span class="font-semibold text-navy-800">${p.trangSinh}</span>
+                            <span class="font-bold text-navy-950">${ttTags.length ? `[${ttTags.join('-')}]` : ''}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Thiên Bàn ở trung tâm (2x2)
+            const centerHtml = `
+                <div class="tuvi-center-panel">
+                    <div class="text-center border-b border-gold-500/35 pb-2.5">
+                        <div class="text-[11px] uppercase tracking-[0.2em] text-gold-600 font-bold">Thiên Cơ Các • Tử Vi Đẩu Số</div>
+                        <h3 class="font-display text-xl font-bold text-navy-900 mt-0.5">${escapeHtml(chart.name)}</h3>
+                        <div class="text-xs font-semibold text-navy-700 mt-0.5">${chart.amDuongLabel} • Tuổi ${chart.canChiYear} (${chart.tuoiMu} tuổi âm)</div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs my-2">
+                        <div class="flex justify-between border-b border-cream-200 pb-1">
+                            <span class="text-navy-600">Dương Lịch:</span>
+                            <strong class="text-navy-900">${String(chart.solar.day).padStart(2,'0')}/${String(chart.solar.month).padStart(2,'0')}/${chart.solar.year} (${chart.solar.hour}h)</strong>
+                        </div>
+                        <div class="flex justify-between border-b border-cream-200 pb-1">
+                            <span class="text-navy-600">Âm Lịch:</span>
+                            <strong class="text-navy-900">${String(chart.lunar.day).padStart(2,'0')}/${String(chart.lunar.month).padStart(2,'0')}/${chart.lunar.year}${chart.lunar.leap ? ' (Nhuận)' : ''}</strong>
+                        </div>
+                        <div class="flex justify-between border-b border-cream-200 pb-1">
+                            <span class="text-navy-600">Tứ Trụ:</span>
+                            <strong class="text-navy-900 text-[11px]">${chart.canChiYear} • ${chart.canChiMonth} • ${chart.canChiDay} • ${chart.canChiHour}</strong>
+                        </div>
+                        <div class="flex justify-between border-b border-cream-200 pb-1">
+                            <span class="text-navy-600">Năm Xem Hạn:</span>
+                            <strong class="text-gold-600">${chart.viewYear} (${THIEN_CAN[(chart.viewYear - 4 + 6000) % 10]} ${DIA_CHI[(chart.viewYear - 4 + 6000) % 12]})</strong>
+                        </div>
+                        <div class="flex justify-between border-b border-cream-200 pb-1">
+                            <span class="text-navy-600">Bản Mệnh:</span>
+                            <strong class="text-navy-900">${chart.banMenhNapAm}</strong>
+                        </div>
+                        <div class="flex justify-between border-b border-cream-200 pb-1">
+                            <span class="text-navy-600">Cục Số:</span>
+                            <strong class="text-navy-900">${chart.cuc.name}</strong>
+                        </div>
+                        <div class="flex justify-between border-b border-cream-200 pb-1">
+                            <span class="text-navy-600">Mệnh Chủ:</span>
+                            <strong class="text-navy-900">${chart.menhChu}</strong>
+                        </div>
+                        <div class="flex justify-between border-b border-cream-200 pb-1">
+                            <span class="text-navy-600">Thân Chủ:</span>
+                            <strong class="text-navy-900">${chart.thanChu}</strong>
+                        </div>
+                    </div>
+
+                    <div class="p-2.5 rounded-xl bg-navy-900 text-cream-100 text-[11px] space-y-1 border border-gold-500/40">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gold-400 font-semibold">Tương Quan Mệnh - Cục:</span>
+                            <span>${menhCucRelation}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gold-400 font-semibold">Thân Cư:</span>
+                            <span>Cung ${chart.palaces[chart.thanChiIdx].palaceName} (${DIA_CHI[chart.thanChiIdx]})</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gold-400 font-semibold">Vận Hạn ${chart.viewYear}:</span>
+                            <span>Đại hạn ${chart.daiHanPalace.palaceName} • Tiểu hạn ${chart.tieuHanPalace.palaceName}</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-[10px] text-navy-600 pt-1.5">
+                        <span>■ Viền Vàng: Cung đang chọn</span>
+                        <span>■ Nền Xanh Nhạt: Tam Phương Tứ Chính</span>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('tuvi-board-grid').innerHTML = cellsHtml + centerHtml;
+        }
+
+        // Kho dữ liệu luận giải nhanh 14 Chính Tinh & 12 Cung Tử Vi
+        const CHINH_TINH_BRIEF = {
+            'Tử Vi': 'Đế tinh chủ về uy nghi, bao dung, năng lực tổ chức và lãnh đạo; gặp Tả Hữu, Khôi Việt càng rực rỡ.',
+            'Thiên Cơ': 'Thiện tinh chủ về trí tuệ mưu lược, linh hoạt, khéo léo, giỏi phân tích hoạch định và thích nghi nhanh.',
+            'Thái Dương': 'Quý tinh tượng trưng cho ánh sáng mặt trời, sự chính trực, nhiệt huyết cống hiến và danh tiếng xã hội.',
+            'Vũ Khúc': 'Tài tinh cương nghị, quyết đoán, thực tế, có năng lực quản trị tài chính và kinh doanh bền bỉ.',
+            'Thiên Đồng': 'Phúc tinh hiền hoà, lạc quan, giàu lòng nhân ái, có duyên với nghệ thuật, hưởng phúc và sự an nhiên.',
+            'Liêm Trinh': 'Tù tinh / Thứ đào hoa, mang tính kỷ luật cao, thẳng thắn, mạnh mẽ, hợp công việc quản lý, pháp chế hoặc nghệ thuật.',
+            'Thiên Phủ': 'Lệnh tinh cai quản kho lộc, chủ về sự điềm đạm, chắc chắn, giữ gìn nền tảng và tích luỹ tài sản.',
+            'Thái Âm': 'Phú tinh dịu dàng, tinh tế, giàu cảm xúc và trực giác, thuận lợi tích luỹ điền sản và các lĩnh vực văn hoá.',
+            'Tham Lang': 'Đào hoa tinh đa tài, quảng giao, năng động, giàu khát vọng khám phá và nhạy bén với cơ hội mới.',
+            'Cự Môn': 'Ám tinh chủ về ngôn ngữ, khả năng tranh luận, nghiên cứu chuyên sâu; đắc cách rất hợp sư phạm, luật, truyền thông.',
+            'Thiên Tướng': 'Ấn tinh trung hậu, trọng chữ tín, thích giúp đỡ người khác, làm việc nguyên tắc và đáng tin cậy.',
+            'Thiên Lương': 'Ấm tinh thanh cao, điềm tĩnh, có duyên che chở cứu giúp, hợp y dược, giáo dục, tư vấn và nghiên cứu.',
+            'Thất Sát': 'Tướng tinh bản lĩnh, độc lập, dám dấn thân mở đường, trải qua rèn giũa sẽ lập nên sự nghiệp lớn.',
+            'Phá Quân': 'Hao tinh tiên phong cải cách, giàu sáng tạo, không ngại thay đổi cái cũ để kiến tạo giá trị mới.'
+        };
+
+        const PALACE_ADVICE_BRIEF = {
+            'MỆNH': 'Cung Mệnh phản ánh cốt cách, tư duy, năng lực cốt lõi và xu hướng phát triển cả đời của đương số.',
+            'PHỤ MẪU': 'Cung Phụ Mẫu thể hiện mối duyên với cha mẹ, bậc trưởng thượng, cấp trên và nền tảng giáo dưỡng.',
+            'PHÚC ĐỨC': 'Cung Phúc Đức biểu thị phước báu dòng họ, đời sống tinh thần và sự an yên nội tâm.',
+            'ĐIỀN TRẠCH': 'Cung Điền Trạch phản ánh duyên nhà cửa, bất động sản, môi trường sống và nơi làm việc.',
+            'QUAN LỘC': 'Cung Quan Lộc chủ về con đường công danh, nghề nghiệp phù hợp và phương thức làm việc.',
+            'NÔ BỘC': 'Cung Nô Bộc thể hiện mối quan hệ với bạn bè, đồng nghiệp, cộng sự và nhân viên cấp dưới.',
+            'THIÊN DI': 'Cung Thiên Di phản ánh vận hội khi đi xa, giao tiếp xã hội và khả năng thích nghi môi trường bên ngoài.',
+            'TẬT ÁCH': 'Cung Tật Ách lưu ý về phương diện sức khoẻ thể chất, tinh thần và cách phòng ngừa bệnh tật.',
+            'TÀI BẠCH': 'Cung Tài Bạch biểu thị năng lực kiếm tiền, quản lý tài chính và quan điểm về tiền bạc.',
+            'TỬ TỨC': 'Cung Tử Tức thể hiện duyên con cái, thế hệ kế thừa và khả năng đào tạo, dẫn dắt lớp trẻ.',
+            'PHU THÊ': 'Cung Phu Thê phản ánh đời sống hôn nhân, mẫu hình người bạn đời và cách vun đắp tình cảm.',
+            'HUYNH ĐỆ': 'Cung Huynh Đệ biểu thị tình cảm anh chị em ruột thịt và bạn bè thân thiết ngang hàng.'
+        };
+
+        function renderTuviPalaceAnalysis(chiIdx) {
+            const chart = currentTuviChart;
+            if (!chart) return;
+            const p = chart.palaces[chiIdx];
+            const xungP = chart.palaces[(chiIdx + 6) % 12];
+            const th1P = chart.palaces[(chiIdx + 4) % 12];
+            const th2P = chart.palaces[(chiIdx + 8) % 12];
+
+            // Tập hợp sao Tam Phương Tứ Chính
+            const relatedStars = [];
+            [xungP, th1P, th2P].forEach(rp => {
+                rp.chinhTinh.forEach(s => relatedStars.push(`${s.name} (${s.status}) tại ${rp.palaceName}`));
+                rp.catTinh.filter(c => ['Tả Phù', 'Hữu Bật', 'Văn Xương', 'Văn Khúc', 'Thiên Khôi', 'Thiên Việt', 'Lộc Tồn', 'Thiên Mã', 'Đào Hoa', 'Hồng Loan'].includes(c.name) || c.tuHoa)
+                    .forEach(c => relatedStars.push(`${c.name}${c.tuHoa ? ` [${c.tuHoa}]` : ''} (${rp.palaceName})`));
+            });
+
+            document.getElementById('tuvi-palace-analysis-card').innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-cream-200">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Luận Giải Chuyên Sâu • Tam Phương Tứ Chính</span>
+                        <h3 class="font-display text-xl font-bold text-navy-900 mt-0.5">
+                            Cung ${p.palaceName} (${p.chiName}) ${p.isThan ? '— Đồng Cung THÂN' : ''}
+                        </h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="px-3 py-1 rounded-full bg-navy-900 text-gold-400 font-semibold">Đại Hạn: ${p.daiHan} - ${p.daiHan + 9} tuổi</span>
+                        <span class="px-3 py-1 rounded-full bg-cream-200 text-navy-900 font-semibold">Tiểu Hạn Năm ${p.tieuHan}</span>
+                        <span class="px-3 py-1 rounded-full bg-cream-200 text-navy-900 font-semibold">Tràng Sinh: ${p.trangSinh}</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-4 text-sm">
+                    <div class="lg:col-span-7 space-y-3">
+                        <p class="text-navy-800 leading-relaxed bg-white p-3.5 rounded-xl border border-cream-200">
+                            <strong>Ý nghĩa bản cung:</strong> ${PALACE_ADVICE_BRIEF[p.palaceName] || ''}
+                        </p>
+
+                        ${p.chinhTinh.length === 0
+                            ? `<div class="p-3.5 rounded-xl bg-white border border-cream-200 text-navy-800">
+                                <strong>Cách cục Vô Chính Diệu:</strong> Bản cung không có chính tinh toạ thủ nên tính chất linh hoạt, chịu ảnh hưởng mạnh từ cung xung chiếu <strong>${xungP.palaceName} (${xungP.chiName})</strong> (${xungP.chinhTinh.map(s => s.name + ' ' + s.status).join(', ') || 'cũng Vô Chính Diệu'}) và các sao Tuần/Triệt nếu có.
+                               </div>`
+                            : p.chinhTinh.map(ct => `
+                                <div class="p-3.5 rounded-xl bg-white border border-cream-200">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <strong class="font-display text-base ${getHanhColorClass(ct.hanh)}">${ct.name} (${ct.status}) — Hành ${ct.hanh}</strong>
+                                        ${ct.tuHoa ? `<span class="px-2 py-0.5 rounded text-xs font-bold bg-gold-400/20 text-navy-900">${ct.tuHoa}</span>` : ''}
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-navy-700 leading-relaxed">${CHINH_TINH_BRIEF[ct.name] || ''}</p>
+                                </div>
+                            `).join('')
+                        }
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-3">
+                        <div class="p-3.5 rounded-xl bg-white border border-cream-200">
+                            <div class="text-xs font-bold uppercase tracking-wider text-navy-700 mb-2">Phụ Tinh Hội Chiếu Tam Phương Tứ Chính</div>
+                            <p class="text-xs text-navy-600 mb-2">Xung chiếu: <strong>${xungP.palaceName} (${xungP.chiName})</strong> • Tam hợp: <strong>${th1P.palaceName} (${th1P.chiName})</strong>, <strong>${th2P.palaceName} (${th2P.chiName})</strong></p>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${relatedStars.length
+                                    ? relatedStars.map(rs => `<span class="px-2 py-1 rounded-md bg-cream-100 border border-cream-200 text-[11px] font-medium text-navy-900">${rs}</span>`).join('')
+                                    : `<span class="text-xs text-navy-500 italic">Các sao phụ trợ bình hoà.</span>`
+                                }
+                            </div>
+                        </div>
+
+                        ${(p.tuan || p.triet) ? `
+                            <div class="p-3.5 rounded-xl bg-navy-900 text-cream-100 border border-gold-500/40 text-xs leading-relaxed">
+                                <strong class="text-gold-400 block mb-1">Lưu Ý Án Ngữ ${[p.tuan ? 'TUẦN' : '', p.triet ? 'TRIỆT' : ''].filter(Boolean).join(' & ')}:</strong>
+                                Tuần/Triệt đóng tại cung giúp chế giảm bớt tính hung của sát tinh, đồng thời nhắc nhở đương số giai đoạn đầu cần kiên nhẫn vượt qua thử thách trước khi hanh thông.
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveCurrentTuvi() {
+            if (!currentTuviChart) return;
+            addSavedRecord({
+                type: 'tuvi',
+                name: currentTuviChart.name,
+                gender: currentTuviChart.gender,
+                day: currentTuviChart.solar.day,
+                month: currentTuviChart.solar.month,
+                year: currentTuviChart.solar.year,
+                hour: currentTuviChart.solar.hour,
+                viewYear: currentTuviChart.viewYear,
+                summary: `${currentTuviChart.banMenhNapAm} • ${currentTuviChart.cuc.name}`
+            });
+        }
+
+        // =========================================================================
+        // PHẦN 5: THUẬT TOÁN TỬ BÌNH BÁT TỰ (TỨ TRỤ & 24 TIẾT KHÍ)
+        // =========================================================================
+        const TANG_CAN = [
+            [9], [5, 9, 7], [0, 2, 4], [1], [4, 1, 9], [2, 6, 4],
+            [3, 5], [5, 3, 1], [6, 8, 4], [7], [4, 7, 3], [8, 0]
+        ];
+
+        const TIET_KHI_24 = [
+            { deg: 315, name: 'Lập Xuân', isTiet: true, chiMonth: 2 },
+            { deg: 330, name: 'Vũ Thuỷ', isTiet: false, chiMonth: 2 },
+            { deg: 345, name: 'Kinh Trập', isTiet: true, chiMonth: 3 },
+            { deg: 0,   name: 'Xuân Phân', isTiet: false, chiMonth: 3 },
+            { deg: 15,  name: 'Thanh Minh', isTiet: true, chiMonth: 4 },
+            { deg: 30,  name: 'Cốc Vũ', isTiet: false, chiMonth: 4 },
+            { deg: 45,  name: 'Lập Hạ', isTiet: true, chiMonth: 5 },
+            { deg: 60,  name: 'Tiểu Mãn', isTiet: false, chiMonth: 5 },
+            { deg: 75,  name: 'Mang Chủng', isTiet: true, chiMonth: 6 },
+            { deg: 90,  name: 'Hạ Chí', isTiet: false, chiMonth: 6 },
+            { deg: 105, name: 'Tiểu Thử', isTiet: true, chiMonth: 7 },
+            { deg: 120, name: 'Đại Thử', isTiet: false, chiMonth: 7 },
+            { deg: 135, name: 'Lập Thu', isTiet: true, chiMonth: 8 },
+            { deg: 150, name: 'Xử Thử', isTiet: false, chiMonth: 8 },
+            { deg: 165, name: 'Bạch Lộ', isTiet: true, chiMonth: 9 },
+            { deg: 180, name: 'Thu Phân', isTiet: false, chiMonth: 9 },
+            { deg: 195, name: 'Hàn Lộ', isTiet: true, chiMonth: 10 },
+            { deg: 210, name: 'Sương Giáng', isTiet: false, chiMonth: 10 },
+            { deg: 225, name: 'Lập Đông', isTiet: true, chiMonth: 11 },
+            { deg: 240, name: 'Tiểu Tuyết', isTiet: false, chiMonth: 11 },
+            { deg: 255, name: 'Đại Tuyết', isTiet: true, chiMonth: 0 },
+            { deg: 270, name: 'Đông Chí', isTiet: false, chiMonth: 0 },
+            { deg: 285, name: 'Tiểu Hàn', isTiet: true, chiMonth: 1 },
+            { deg: 300, name: 'Đại Hàn', isTiet: false, chiMonth: 1 }
+        ];
+
+        const TRUONG_SINH_12 = ['Trường Sinh', 'Mộc Dục', 'Quan Đới', 'Lâm Quan', 'Đế Vượng', 'Suy', 'Bệnh', 'Tử', 'Mộ', 'Tuyệt', 'Thai', 'Dưỡng'];
+        const KHOI_TRUONG_SINH = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];
+
+        function getTruongSinh(dayCanIdx, branchChiIdx) {
+            const startChi = KHOI_TRUONG_SINH[dayCanIdx];
+            const isYang = CAN_AM_DUONG[dayCanIdx] === 1;
+            const offset = isYang ? (branchChiIdx - startChi + 12) % 12 : (startChi - branchChiIdx + 12) % 12;
+            return TRUONG_SINH_12[offset];
+        }
+
+        function getThapThan(dayCanIdx, targetCanIdx) {
+            if (dayCanIdx === targetCanIdx) return 'Tỷ Kiên';
+            const dayElem = Math.floor(dayCanIdx / 2);
+            const targetElem = Math.floor(targetCanIdx / 2);
+            const samePolarity = CAN_AM_DUONG[dayCanIdx] === CAN_AM_DUONG[targetCanIdx];
+            const diff = (targetElem - dayElem + 5) % 5;
+            if (diff === 0) return samePolarity ? 'Tỷ Kiên' : 'Kiếp Tài';
+            if (diff === 1) return samePolarity ? 'Thực Thần' : 'Thương Quan';
+            if (diff === 2) return samePolarity ? 'Thiên Tài' : 'Chính Tài';
+            if (diff === 3) return samePolarity ? 'Thất Sát' : 'Chính Quan';
+            if (diff === 4) return samePolarity ? 'Thiên Ấn' : 'Chính Ấn';
+            return '';
+        }
+
+        function getExactSolarTermInfo(dd, mm, yy, hourFloat = 12) {
+            const jdn = jdFromDate(dd, mm, yy) + (hourFloat - 12) / 24 - 7 / 24;
+            const sunDeg = getSunLongitudeDegrees(jdn);
+            const adjustedDeg = (sunDeg - 315 + 360) % 360;
+            const termIndex = Math.floor(adjustedDeg / 15);
+            const currentTerm = TIET_KHI_24[termIndex];
+
+            const nextDeg = (315 + (termIndex + 1) * 15) % 360;
+            let degToNext = (nextDeg - sunDeg + 360) % 360;
+            let degFromPrev = (sunDeg - currentTerm.deg + 360) % 360;
+            if (!currentTerm.isTiet) degToNext += 15;
+            else degFromPrev += 15;
+
+            return {
+                sunDeg,
+                termName: currentTerm.name,
+                monthChiIdx: currentTerm.chiMonth,
+                daysToNextTiet: degToNext / 0.9856,
+                daysFromPrevTiet: degFromPrev / 0.9856
+            };
+        }
+
+        let currentBattuData = null;
+
+        function toggleBattuCalendarInput() {
+            const type = document.getElementById('bt-cal-type').value;
+            const leapWrap = document.getElementById('bt-lunar-leap-wrap');
+            if (type === 'lunar') {
+                leapWrap.classList.remove('hidden');
+                leapWrap.classList.add('flex');
+            } else {
+                leapWrap.classList.add('hidden');
+                leapWrap.classList.remove('flex');
+            }
+        }
+
+        function calculateAndRenderBattu() {
+            const name = document.getElementById('bt-name').value.trim() || 'Mệnh Chủ';
+            const gender = document.getElementById('bt-gender').value;
+            const calType = document.getElementById('bt-cal-type').value;
+            let day = parseInt(document.getElementById('bt-day').value) || 1;
+            let month = parseInt(document.getElementById('bt-month').value) || 1;
+            let year = parseInt(document.getElementById('bt-year').value) || 1992;
+            const hour = parseInt(document.getElementById('bt-hour').value) || 0;
+            const isLeap = document.getElementById('bt-leap').checked ? 1 : 0;
+
+            let solarDay = day, solarMonth = month, solarYear = year;
+            let lunarInfo;
+
+            if (calType === 'lunar') {
+                const converted = convertLunar2Solar(day, month, year, isLeap, 7);
+                if (converted[0] === 0) {
+                    showToast('Ngày Âm lịch không hợp lệ (tháng này không có tháng nhuận).', 'warn');
+                    return;
+                }
+                [solarDay, solarMonth, solarYear] = converted;
+                lunarInfo = { day, month, year, leap: isLeap, jd: jdFromDate(solarDay, solarMonth, solarYear) };
+            } else {
+                lunarInfo = convertSolar2Lunar(solarDay, solarMonth, solarYear, 7);
+            }
+
+            const solarTerm = getExactSolarTermInfo(solarDay, solarMonth, solarYear, hour);
+            let baziYear = solarYear;
+            if (solarMonth === 1 || (solarMonth === 2 && solarTerm.sunDeg >= 270 && solarTerm.sunDeg < 315)) {
+                baziYear = solarYear - 1;
+            }
+            const yearCanIdx = (baziYear - 4 + 6000) % 10;
+            const yearChiIdx = (baziYear - 4 + 6000) % 12;
+
+            const monthChiIdx = solarTerm.monthChiIdx;
+            const monthStartCan = ((yearCanIdx % 5) * 2 + 2) % 10;
+            const monthCanIdx = (monthStartCan + (monthChiIdx - 2 + 12) % 12) % 10;
+
+            const effectiveJdn = hour >= 23 ? lunarInfo.jd + 1 : lunarInfo.jd;
+            const dayCanIdx = (effectiveJdn + 9) % 10;
+            const dayChiIdx = (effectiveJdn + 1) % 12;
+
+            const hourChiIdx = hour >= 23 ? 0 : Math.floor((hour + 1) / 2) % 12;
+            const hourCanIdx = ((dayCanIdx % 5) * 2 + hourChiIdx) % 10;
+
+            const pillars = [
+                { label: 'Trụ Năm', can: yearCanIdx, chi: yearChiIdx },
+                { label: 'Trụ Tháng', can: monthCanIdx, chi: monthChiIdx },
+                { label: 'Trụ Ngày', can: dayCanIdx, chi: dayChiIdx, isDayMaster: true },
+                { label: 'Trụ Giờ', can: hourCanIdx, chi: hourChiIdx }
+            ];
+
+            const elemScores = { 'Kim': 0, 'Mộc': 0, 'Thuỷ': 0, 'Hoả': 0, 'Thổ': 0 };
+            pillars.forEach((p, idx) => {
+                elemScores[CAN_HANH[p.can]] += 10;
+                const chiWeight = idx === 1 ? 24 : 12;
+                const tang = TANG_CAN[p.chi];
+                const ratios = tang.length === 1 ? [1] : (tang.length === 2 ? [0.7, 0.3] : [0.6, 0.25, 0.15]);
+                tang.forEach((tCan, tIdx) => { elemScores[CAN_HANH[tCan]] += chiWeight * ratios[tIdx]; });
+            });
+
+            const totalScore = Object.values(elemScores).reduce((a, b) => a + b, 0);
+            const elemPercents = {};
+            for (const k in elemScores) elemPercents[k] = Math.round((elemScores[k] / totalScore) * 100);
+
+            const dayHanh = CAN_HANH[dayCanIdx];
+            const sinhMap = { 'Mộc': 'Thuỷ', 'Hoả': 'Mộc', 'Thổ': 'Hoả', 'Kim': 'Thổ', 'Thuỷ': 'Kim' };
+            const khacMap = { 'Mộc': 'Kim', 'Hoả': 'Thuỷ', 'Thổ': 'Mộc', 'Kim': 'Hoả', 'Thuỷ': 'Thổ' };
+            const tietMap = { 'Mộc': 'Hoả', 'Hoả': 'Thổ', 'Thổ': 'Kim', 'Kim': 'Thuỷ', 'Thuỷ': 'Mộc' };
+            const taiMap = { 'Mộc': 'Thổ', 'Hoả': 'Kim', 'Thổ': 'Thuỷ', 'Kim': 'Mộc', 'Thuỷ': 'Hoả' };
+
+            const supportScore = elemPercents[dayHanh] + elemPercents[sinhMap[dayHanh]];
+            const isStrong = supportScore >= 46;
+
+            let dungThan, hyThan, analysisText;
+            if (isStrong) {
+                const sorted = [tietMap[dayHanh], taiMap[dayHanh], khacMap[dayHanh]].sort((a, b) => elemPercents[a] - elemPercents[b]);
+                dungThan = sorted[0];
+                hyThan = sorted[1];
+                analysisText = `
+                    <p><strong>Nhật Chủ ${THIEN_CAN[dayCanIdx]} (${dayHanh})</strong> sinh vào tiết <strong>${solarTerm.termName}</strong>, tổng lực Ấn Tỷ trợ thân chiếm <strong>${supportScore}%</strong> nên thuộc cách cục <strong>Thân Vượng</strong>.</p>
+                    <p>Mệnh cục khí thế sung mãn, giàu nội lực và chủ kiến. Ưu tiên lấy hành <strong>${dungThan}</strong> làm <strong>Dụng Thần</strong> và <strong>${hyThan}</strong> làm <strong>Hỷ Thần</strong> nhằm tiết tú, sinh tài và cân bằng âm dương ngũ hành.</p>
+                `;
+            } else {
+                dungThan = sinhMap[dayHanh];
+                hyThan = dayHanh;
+                analysisText = `
+                    <p><strong>Nhật Chủ ${THIEN_CAN[dayCanIdx]} (${dayHanh})</strong> sinh vào tiết <strong>${solarTerm.termName}</strong>, tổng lực sinh trợ chiếm <strong>${supportScore}%</strong> nên thuộc cách cục <strong>Thân Nhược</strong>.</p>
+                    <p>Mệnh chủ tinh tế, linh hoạt, dễ thích nghi nhưng cần quý nhân nâng đỡ. Lấy hành <strong>${dungThan} (Ấn tinh)</strong> làm <strong>Dụng Thần</strong> và <strong>${hyThan} (Tỷ Kiếp)</strong> làm <strong>Hỷ Thần</strong> để bồi đắp nội lực, vững vàng lập nghiệp.</p>
+                `;
+            }
+
+            const thanSatList = computeBattuThanSat(yearCanIdx, yearChiIdx, monthChiIdx, dayCanIdx, dayChiIdx, hourChiIdx);
+            const isForward = (gender === 'nam' && CAN_AM_DUONG[yearCanIdx] === 1) || (gender === 'nu' && CAN_AM_DUONG[yearCanIdx] === -1);
+            const daysDiff = isForward ? solarTerm.daysToNextTiet : solarTerm.daysFromPrevTiet;
+            const startLuckYears = Math.max(1, Math.floor(daysDiff / 3));
+            const startLuckMonths = Math.round(((daysDiff / 3) - Math.floor(daysDiff / 3)) * 12);
+
+            const daiVanList = [];
+            for (let i = 1; i <= 8; i++) {
+                const step = isForward ? i : -i;
+                const dvCan = (monthCanIdx + step + 100) % 10;
+                const dvChi = (monthChiIdx + step + 120) % 12;
+                const ageStart = startLuckYears + (i - 1) * 10;
+                daiVanList.push({
+                    can: dvCan, chi: dvChi, ageStart, calYearStart: baziYear + ageStart,
+                    thapThan: getThapThan(dayCanIdx, dvCan), napAm: getNapAm(dvCan, dvChi)
+                });
+            }
+
+            currentBattuData = {
+                name, gender, day: solarDay, month: solarMonth, year: solarYear, hour,
+                lunarInfo, solarTerm, pillars, elemPercents, isStrong, dungThan, hyThan, analysisText,
+                thanSatList, daiVanList, isForward, startLuckYears, startLuckMonths,
+                pillarsText: pillars.map(p => `${THIEN_CAN[p.can]} ${DIA_CHI[p.chi]}`).join(' - ')
+            };
+            renderBattuView(currentBattuData);
+        }
+
+        function computeBattuThanSat(yCan, yChi, mChi, dCan, dChi, hChi) {
+            const allChis = [yChi, mChi, dChi, hChi];
+            const found = [];
+            const thienAtMap = {
+                0: [1, 7], 4: [1, 7], 6: [1, 7], 1: [0, 8], 5: [0, 8],
+                2: [11, 9], 3: [11, 9], 7: [2, 6], 8: [3, 5], 9: [3, 5]
+            };
+            const qnChis = [...new Set([...(thienAtMap[dCan] || []), ...(thienAtMap[yCan] || [])])];
+            if (allChis.some(c => qnChis.includes(c))) found.push({ name: 'Thiên Ất Quý Nhân', type: 'cat', desc: 'Cát tinh giải ách bậc nhất, gặp hung hoá cát, có quý nhân phù trợ.' });
+            const vanXuongMap = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3];
+            if (allChis.includes(vanXuongMap[dCan])) found.push({ name: 'Văn Xương Quý Nhân', type: 'cat', desc: 'Thông tuệ, hiếu học, có năng khiếu văn chương, thi cử và học thuật.' });
+            const dichMaMap = { 2: 8, 6: 8, 10: 8, 8: 2, 0: 2, 4: 2, 5: 11, 9: 11, 1: 11, 11: 5, 3: 5, 7: 5 };
+            if (allChis.includes(dichMaMap[dChi]) || allChis.includes(dichMaMap[yChi])) found.push({ name: 'Dịch Mã', type: 'cat', desc: 'Sao chủ về di chuyển, công tác xa, năng động, phát triển sự nghiệp phương xa.' });
+            const daoHoaMap = { 2: 3, 6: 3, 10: 3, 8: 9, 0: 9, 4: 9, 5: 6, 9: 6, 1: 6, 11: 0, 3: 0, 7: 0 };
+            if (allChis.includes(daoHoaMap[dChi]) || allChis.includes(daoHoaMap[yChi])) found.push({ name: 'Đào Hoa (Hàm Trì)', type: 'cat', desc: 'Tăng sức hút giao tiếp, nhân duyên tốt đẹp và khiếu thẩm mỹ nghệ thuật.' });
+            const tuanStart = (dChi - dCan + 12) % 12;
+            const kv1 = (tuanStart + 10) % 12, kv2 = (tuanStart + 11) % 12;
+            if ([yChi, mChi, hChi].includes(kv1) || [yChi, mChi, hChi].includes(kv2)) {
+                found.push({ name: `Không Vong (${DIA_CHI[kv1]}, ${DIA_CHI[kv2]})`, type: 'hung', desc: 'Giảm bớt lực của sao đóng cùng trụ, thích hợp tu dưỡng nội tâm.' });
+            }
+            if (found.length === 0) found.push({ name: 'Bình Hoà Cách', type: 'cat', desc: 'Tứ trụ không phạm sát tinh nặng, vận trình ổn định tuần tự.' });
+            return found;
+        }
+
+        function getHanhBadgeClass(hanh) {
+            const map = {
+                'Kim': 'bg-slate-100 text-slate-800 border-slate-300',
+                'Mộc': 'bg-emerald-50 text-emerald-900 border-emerald-300',
+                'Thuỷ': 'bg-sky-50 text-sky-900 border-sky-300',
+                'Hoả': 'bg-amber-50 text-amber-900 border-amber-300',
+                'Thổ': 'bg-yellow-50 text-yellow-900 border-yellow-300'
+            };
+            return map[hanh] || 'bg-cream-100 text-navy-900';
+        }
+        function getHanhBarColor(hanh) {
+            return { 'Kim': '#64748B', 'Mộc': '#166534', 'Thuỷ': '#1E3A8A', 'Hoả': '#991B1B', 'Thổ': '#92400E' }[hanh] || '#0B192C';
+        }
+
+        function renderBattuView(data) {
+            document.getElementById('res-bt-name').textContent = data.name;
+            document.getElementById('res-bt-gender-badge').textContent = data.gender === 'nam' ? 'Nam Mạng (Càn Tạo)' : 'Nữ Mạng (Khôn Tạo)';
+            const lCan = THIEN_CAN[(data.lunarInfo.year - 4 + 6000) % 10];
+            const lChi = DIA_CHI[(data.lunarInfo.year - 4 + 6000) % 12];
+            document.getElementById('res-bt-dates').textContent =
+                `Dương lịch: ${String(data.day).padStart(2,'0')}/${String(data.month).padStart(2,'0')}/${data.year} (${data.hour}h) • Âm lịch: ${String(data.lunarInfo.day).padStart(2,'0')}/${String(data.lunarInfo.month).padStart(2,'0')}/${data.lunarInfo.year}${data.lunarInfo.leap ? ' (Nhuận)' : ''} — Năm ${lCan} ${lChi}`;
+            document.getElementById('res-bt-solar-term').textContent = data.solarTerm.termName;
+            document.getElementById('res-bt-napam').textContent = getNapAm(data.pillars[0].can, data.pillars[0].chi);
+            document.getElementById('res-bt-start-luck').textContent = `${data.startLuckYears} tuổi ${data.startLuckMonths} tháng`;
+
+            const dayCanIdx = data.pillars[2].can;
+            document.getElementById('battu-pillars-tbody').innerHTML = `
+                <tr class="bg-cream-100/60">
+                    <td class="py-2.5 px-3 text-left text-xs font-bold uppercase text-navy-800">Thập Thần</td>
+                    ${data.pillars.map(p => `<td class="py-2.5 px-3 font-semibold text-xs ${p.isDayMaster ? 'bg-gold-400/15 text-navy-950 font-bold' : 'text-navy-800'}">${p.isDayMaster ? '★ NHẬT CHỦ' : getThapThan(dayCanIdx, p.can)}</td>`).join('')}
+                </tr>
+                <tr>
+                    <td class="py-3.5 px-3 text-left text-xs font-bold uppercase text-navy-800">Thiên Can</td>
+                    ${data.pillars.map(p => {
+                        const h = CAN_HANH[p.can];
+                        return `<td class="py-3.5 px-3 ${p.isDayMaster ? 'bg-gold-400/10' : ''}"><div class="font-display text-2xl font-bold text-navy-900">${THIEN_CAN[p.can]}</div><span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-medium border ${getHanhBadgeClass(h)}">${h} (${CAN_AM_DUONG[p.can] === 1 ? 'Dương' : 'Âm'})</span></td>`;
+                    }).join('')}
+                </tr>
+                <tr>
+                    <td class="py-3.5 px-3 text-left text-xs font-bold uppercase text-navy-800">Địa Chi</td>
+                    ${data.pillars.map(p => {
+                        const h = CHI_HANH[p.chi];
+                        return `<td class="py-3.5 px-3 ${p.isDayMaster ? 'bg-gold-400/10' : ''}"><div class="font-display text-2xl font-bold text-navy-900">${DIA_CHI[p.chi]}</div><span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-medium border ${getHanhBadgeClass(h)}">${h} • ${CON_GIAP_EMOJI[p.chi]}</span></td>`;
+                    }).join('')}
+                </tr>
+                <tr class="bg-cream-100/60">
+                    <td class="py-3 px-3 text-left text-xs font-bold uppercase text-navy-800">Tàng Can</td>
+                    ${data.pillars.map(p => `<td class="py-3 px-3 align-top ${p.isDayMaster ? 'bg-gold-400/10' : ''}"><div class="space-y-1">${TANG_CAN[p.chi].map(tc => `<div class="text-xs flex items-center justify-center gap-1.5"><span class="font-bold text-navy-900">${THIEN_CAN[tc]}</span><span class="text-[11px] text-navy-600">(${getThapThan(dayCanIdx, tc)})</span></div>`).join('')}</div></td>`).join('')}
+                </tr>
+                <tr>
+                    <td class="py-2.5 px-3 text-left text-xs font-bold uppercase text-navy-800">Nạp Âm</td>
+                    ${data.pillars.map(p => `<td class="py-2.5 px-3 text-xs font-medium text-navy-800 ${p.isDayMaster ? 'bg-gold-400/10' : ''}">${getNapAm(p.can, p.chi)}</td>`).join('')}
+                </tr>
+                <tr class="bg-cream-100/60">
+                    <td class="py-2.5 px-3 text-left text-xs font-bold uppercase text-navy-800 rounded-bl-xl">Trường Sinh</td>
+                    ${data.pillars.map((p, i) => `<td class="py-2.5 px-3 text-xs font-semibold text-gold-600 ${i === 3 ? 'rounded-br-xl' : ''} ${p.isDayMaster ? 'bg-gold-400/10' : ''}">${getTruongSinh(dayCanIdx, p.chi)}</td>`).join('')}
+                </tr>
+            `;
+
+            document.getElementById('wuxing-bars').innerHTML = ['Kim', 'Mộc', 'Thuỷ', 'Hoả', 'Thổ'].map(h => {
+                const pct = data.elemPercents[h] || 0;
+                return `<div><div class="flex justify-between text-xs font-semibold mb-1"><span class="text-navy-900">${h}</span><span class="text-navy-700">${pct}%</span></div><div class="w-full h-2.5 bg-cream-200 rounded-full overflow-hidden"><div class="h-full rounded-full transition-all duration-700" style="width:${pct}%; background-color:${getHanhBarColor(h)}"></div></div></div>`;
+            }).join('');
+
+            document.getElementById('res-bt-strength').textContent = data.isStrong ? 'Thân Vượng' : 'Thân Nhược';
+            document.getElementById('res-bt-dungthan').textContent = `${data.dungThan} • ${data.hyThan}`;
+            document.getElementById('res-bt-analysis').innerHTML = data.analysisText;
+
+            document.getElementById('res-bt-thansat').innerHTML = data.thanSatList.map(ts => `
+                <div class="p-3 rounded-xl bg-cream-50 border border-cream-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-1">
+                        <strong class="text-xs font-bold text-navy-900">${ts.name}</strong>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${ts.type === 'hung' ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'}">${ts.type === 'hung' ? 'Lưu Ý' : 'Cát Tinh'}</span>
+                    </div>
+                    <p class="text-[11px] text-navy-700 leading-relaxed">${ts.desc}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('res-bt-luck-dir').textContent = `Chiều vận hành: ${data.isForward ? 'Thuận hành (Dương Nam / Âm Nữ)' : 'Nghịch hành (Âm Nam / Dương Nữ)'} • Khởi vận lúc ${data.startLuckYears} tuổi ${data.startLuckMonths} tháng`;
+            document.getElementById('res-bt-daivan').innerHTML = data.daiVanList.map(dv => {
+                const isGood = CAN_HANH[dv.can] === data.dungThan || CAN_HANH[dv.can] === data.hyThan || CHI_HANH[dv.chi] === data.dungThan;
+                return `
+                    <div class="p-3 rounded-xl border ${isGood ? 'border-gold-500 bg-gradient-to-b from-cream-50 to-gold-400/15' : 'border-cream-200 bg-cream-100'} text-center">
+                        <div class="text-[11px] font-bold text-navy-800">${dv.ageStart} - ${dv.ageStart + 9} tuổi</div>
+                        <div class="text-[10px] text-navy-500 mb-1.5">(${dv.calYearStart})</div>
+                        <div class="font-display text-lg font-bold text-navy-900">${THIEN_CAN[dv.can]} ${DIA_CHI[dv.chi]}</div>
+                        <div class="text-[11px] font-medium text-gold-600 mt-0.5">${dv.thapThan}</div>
+                        <div class="text-[10px] text-navy-600 mt-1 truncate" title="${dv.napAm}">${dv.napAm}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function saveCurrentBattu() {
+            if (!currentBattuData) return;
+            addSavedRecord({
+                type: 'battu',
+                name: currentBattuData.name,
+                gender: currentBattuData.gender,
+                day: currentBattuData.day,
+                month: currentBattuData.month,
+                year: currentBattuData.year,
+                hour: currentBattuData.hour,
+                pillarsText: currentBattuData.pillarsText
+            });
+        }
+
+        // =========================================================================
+        // PHẦN 6: LỊCH ÂM DƯƠNG & TRẠCH NHẬT THEO TUỔI
+        // =========================================================================
+        const today = new Date();
+        let calViewYear = today.getFullYear();
+        let calViewMonth = today.getMonth() + 1;
+        let calSelectedDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
+        let currentSelectedDayDetail = null;
+
+        const THAP_NHI_TRUC = ['Kiến', 'Trừ', 'Mãn', 'Bình', 'Định', 'Chấp', 'Phá', 'Nguy', 'Thành', 'Thu', 'Khai', 'Bế'];
+        const NHI_THAP_BAT_TU = [
+            'Giác (Mộc Giao)', 'Cang (Kim Long)', 'Đê (Thổ Lạc)', 'Phòng (Nhật Thố)', 'Tâm (Nguyệt Hồ)', 'Vĩ (Hoả Hổ)', 'Cơ (Thuỷ Báo)',
+            'Đẩu (Mộc Giải)', 'Ngưu (Kim Ngưu)', 'Nữ (Thổ Bức)', 'Hư (Nhật Thử)', 'Nguy (Nguyệt Yến)', 'Thất (Hoả Trư)', 'Bích (Thuỷ Du)',
+            'Khuê (Mộc Lang)', 'Lâu (Kim Cẩu)', 'Vị (Thổ Trĩ)', 'Mão (Nhật Kê)', 'Tất (Nguyệt Ô)', 'Chủy (Hoả Hầu)', 'Sâm (Thuỷ Viên)',
+            'Tỉnh (Mộc Ngạn)', 'Quỷ (Kim Dương)', 'Liễu (Thổ Chương)', 'Tinh (Nhật Mã)', 'Trương (Nguyệt Lộc)', 'Dực (Hoả Xà)', 'Chẩn (Thuỷ Dẫn)'
+        ];
+        const HOANG_DAO_OFFSETS = [0, 1, 4, 5, 7, 10];
+
+        function evaluateDayForUser(dd, mm, yy, userYear, purpose) {
+            const lunar = convertSolar2Lunar(dd, mm, yy, 7);
+            const dayCanIdx = (lunar.jd + 9) % 10;
+            const dayChiIdx = (lunar.jd + 1) % 12;
+            const lunarYearCanIdx = (lunar.year - 4 + 6000) % 10;
+            const monthChiIdx = (lunar.month + 1) % 12;
+            const monthCanIdx = (((lunarYearCanIdx % 5) * 2 + 2) + (lunar.month - 1)) % 10;
+
+            const startThanhLong = ((lunar.month - 1) % 6) * 2;
+            const isHoangDao = HOANG_DAO_OFFSETS.includes((dayChiIdx - startThanhLong + 12) % 12);
+            const trucName = THAP_NHI_TRUC[(dayChiIdx - monthChiIdx + 12) % 12];
+            const tuName = NHI_THAP_BAT_TU[(lunar.jd + 11) % 28];
+
+            const userChiIdx = (userYear - 4 + 6000) % 12;
+            const userCanIdx = (userYear - 4 + 6000) % 10;
+            const isLucXung = ((dayChiIdx - userChiIdx + 12) % 12) === 6;
+            const isTamHop = [4, 8].includes((dayChiIdx - userChiIdx + 12) % 12);
+            const isLucHop = ((dayChiIdx + userChiIdx) % 12) === 1;
+
+            let score = isHoangDao ? 75 : 48;
+            const notes = [isHoangDao ? 'Ngày Hoàng Đạo cát lành' : 'Ngày Hắc Đạo, nên thận trọng'];
+
+            if (isLucXung) {
+                score -= 35;
+                notes.push(`Lục Xung với tuổi ${DIA_CHI[userChiIdx]} (Kỵ đại sự)`);
+            } else if (isTamHop || isLucHop) {
+                score += 20;
+                notes.push(isTamHop ? `Tam Hợp quý nhân với tuổi ${DIA_CHI[userChiIdx]}` : `Lục Hợp cát khánh với tuổi ${DIA_CHI[userChiIdx]}`);
+            }
+
+            const purposeGoodTruc = {
+                all: ['Kiến', 'Mãn', 'Định', 'Thành', 'Khai'],
+                cuoi: ['Định', 'Thành', 'Khai', 'Mãn'],
+                khaitruong: ['Mãn', 'Thành', 'Thu', 'Khai'],
+                xuathanh: ['Kiến', 'Trừ', 'Thành', 'Khai'],
+                dongtho: ['Kiến', 'Định', 'Thành', 'Khai'],
+                kyket: ['Định', 'Chấp', 'Thành', 'Khai']
+            };
+            if ((purposeGoodTruc[purpose] || purposeGoodTruc.all).includes(trucName)) {
+                score += 12;
+                notes.push(`Trực ${trucName} thuận lợi cho công việc`);
+            } else if (['Phá', 'Nguy', 'Bế'].includes(trucName)) {
+                score -= 12;
+                notes.push(`Trực ${trucName} không hợp khởi sự lớn`);
+            }
+
+            score = Math.max(10, Math.min(99, score));
+            let level = 'neutral';
+            if (score >= 80 && !isLucXung) level = 'great';
+            else if (score >= 65 && !isLucXung) level = 'good';
+            else if (score < 45 || isLucXung) level = 'bad';
+
+            const hourHdStart = (dayChiIdx % 6) * 2;
+            const gioHoangDao = HOANG_DAO_OFFSETS.map(off => DIA_CHI[(hourHdStart + off) % 12]);
+
+            return {
+                solar: { day: dd, month: mm, year: yy },
+                lunar,
+                canChiDay: `${THIEN_CAN[dayCanIdx]} ${DIA_CHI[dayChiIdx]}`,
+                canChiMonth: `${THIEN_CAN[monthCanIdx]} ${DIA_CHI[monthChiIdx]}`,
+                isHoangDao, trucName, tuName,
+                dayNapAm: getNapAm(dayCanIdx, dayChiIdx),
+                userCanChi: `${THIEN_CAN[userCanIdx]} ${DIA_CHI[userChiIdx]}`,
+                score, level, notes, gioHoangDao,
+                tuoiXung: `${THIEN_CAN[(dayCanIdx + 6) % 10]} ${DIA_CHI[(dayChiIdx + 6) % 12]}`
+            };
+        }
+
+        function changeCalendarMonth(delta) {
+            calViewMonth += delta;
+            if (calViewMonth > 12) { calViewMonth = 1; calViewYear++; }
+            else if (calViewMonth < 1) { calViewMonth = 12; calViewYear--; }
+            calSelectedDate = { year: calViewYear, month: calViewMonth, day: 1 };
+            renderCalendar();
+        }
+        function goToToday() {
+            const now = new Date();
+            calViewYear = now.getFullYear();
+            calViewMonth = now.getMonth() + 1;
+            calSelectedDate = { year: calViewYear, month: calViewMonth, day: now.getDate() };
+            renderCalendar();
+        }
+        function applySavedProfileToCalendar() {
+            const val = document.getElementById('cal-saved-profile').value;
+            if (val) { document.getElementById('cal-user-year').value = val; renderCalendar(); }
+        }
+        function selectCalendarDay(dd) {
+            calSelectedDate = { year: calViewYear, month: calViewMonth, day: dd };
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const userYear = parseInt(document.getElementById('cal-user-year').value) || 1994;
+            const purpose = document.getElementById('cal-purpose').value;
+            const uCan = THIEN_CAN[(userYear - 4 + 6000) % 10];
+            const uChi = DIA_CHI[(userYear - 4 + 6000) % 12];
+            const uNapAm = getNapAm((userYear - 4 + 6000) % 10, (userYear - 4 + 6000) % 12);
+            document.getElementById('cal-user-info-pill').textContent = `Tuổi: ${uCan} ${uChi} (${userYear}) • ${uNapAm}`;
+            document.getElementById('cal-month-year-label').textContent = `Tháng ${calViewMonth}, ${calViewYear}`;
+
+            const firstDay = new Date(calViewYear, calViewMonth - 1, 1);
+            const startWeekday = (firstDay.getDay() + 6) % 7;
+            const daysInMonth = new Date(calViewYear, calViewMonth, 0).getDate();
+
+            let cellsHtml = '';
+            for (let i = 0; i < startWeekday; i++) cellsHtml += `<div class="h-20 sm:h-24 rounded-xl bg-cream-100/50"></div>`;
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const info = evaluateDayForUser(d, calViewMonth, calViewYear, userYear, purpose);
+                const isSelected = calSelectedDate.year === calViewYear && calSelectedDate.month === calViewMonth && calSelectedDate.day === d;
+                const isToday = today.getFullYear() === calViewYear && (today.getMonth() + 1) === calViewMonth && today.getDate() === d;
+
+                let dotColor = 'bg-slate-300';
+                let cardStyle = 'bg-cream-50 border-cream-200 hover:border-gold-400';
+                if (info.level === 'great') { dotColor = 'bg-hanh-moc'; cardStyle = 'bg-emerald-50/45 border-emerald-200 hover:border-emerald-600'; }
+                else if (info.level === 'good') { dotColor = 'bg-gold-400'; cardStyle = 'bg-amber-50/35 border-gold-300 hover:border-gold-500'; }
+                else if (info.level === 'bad') { dotColor = 'bg-hanh-hoa'; cardStyle = 'bg-stone-100/70 border-cream-200 opacity-85 hover:opacity-100'; }
+
+                if (isSelected) cardStyle = 'bg-navy-900 text-white border-gold-400 ring-2 ring-gold-400/40 shadow-md';
+                const lunarLabel = info.lunar.day === 1 ? `${info.lunar.day}/${info.lunar.month}` : `${info.lunar.day}`;
+
+                cellsHtml += `
+                    <button onclick="selectCalendarDay(${d})" class="h-20 sm:h-24 p-1.5 sm:p-2 rounded-xl border text-left flex flex-col justify-between transition ${cardStyle}">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="text-sm sm:text-base font-bold ${isSelected ? 'text-gold-400' : (isToday ? 'text-hanh-thuy underline' : 'text-navy-900')}">${d}</span>
+                            <span class="w-2 h-2 rounded-full ${dotColor}"></span>
+                        </div>
+                        <div class="w-full">
+                            <div class="text-[10px] truncate ${isSelected ? 'text-cream-200' : 'text-navy-600'}">${info.canChiDay}</div>
+                            <div class="flex items-center justify-between mt-0.5">
+                                <span class="text-[11px] font-semibold ${info.lunar.day === 1 ? 'text-gold-600' : (isSelected ? 'text-gold-300' : 'text-navy-800')}">${lunarLabel}</span>
+                                <span class="text-[9px] hidden sm:inline ${isSelected ? 'text-gold-400' : 'text-navy-500'}">${info.score}đ</span>
+                            </div>
+                        </div>
+                    </button>
+                `;
+                if (isSelected) currentSelectedDayDetail = info;
+            }
+            document.getElementById('calendar-grid').innerHTML = cellsHtml;
+            renderSelectedDayDetailCard();
+        }
+
+        function renderSelectedDayDetailCard() {
+            const info = currentSelectedDayDetail;
+            if (!info) return;
+            let badgeHtml = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-cream-200 text-navy-800">Bình Hoà (${info.score}/100đ)</span>`;
+            if (info.level === 'great') badgeHtml = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">★ Đại Cát (${info.score}/100đ)</span>`;
+            else if (info.level === 'good') badgeHtml = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-gold-400/25 text-navy-900 border border-gold-500/40">Hoàng Đạo (${info.score}/100đ)</span>`;
+            else if (info.level === 'bad') badgeHtml = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">Thận Trọng (${info.score}/100đ)</span>`;
+
+            document.getElementById('selected-day-detail').innerHTML = `
+                <div class="flex items-start justify-between gap-2 pb-3 border-b border-cream-200">
+                    <div>
+                        <div class="text-xs font-semibold uppercase tracking-wider text-gold-600">Chi Tiết Trạch Nhật</div>
+                        <h3 class="font-display text-2xl font-bold text-navy-900 mt-0.5">Ngày ${info.solar.day}/${info.solar.month}/${info.solar.year}</h3>
+                        <p class="text-xs text-navy-700 font-medium mt-0.5">Âm lịch: <strong>${info.lunar.day}/${info.lunar.month}/${info.lunar.year}${info.lunar.leap ? ' (Nhuận)' : ''}</strong></p>
+                    </div>
+                    ${badgeHtml}
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                    <div class="p-2.5 rounded-xl bg-cream-50 border border-cream-200"><span class="text-navy-500 block">Can Chi Ngày / Tháng</span><strong class="text-navy-900 font-semibold">${info.canChiDay} • ${info.canChiMonth}</strong></div>
+                    <div class="p-2.5 rounded-xl bg-cream-50 border border-cream-200"><span class="text-navy-500 block">Nạp Âm Ngày</span><strong class="text-navy-900 font-semibold">${info.dayNapAm}</strong></div>
+                    <div class="p-2.5 rounded-xl bg-cream-50 border border-cream-200"><span class="text-navy-500 block">Kiến Trừ / Nhị Thập Tú</span><strong class="text-navy-900 font-semibold">Trực ${info.trucName} • ${info.tuName.split(' ')[0]}</strong></div>
+                    <div class="p-2.5 rounded-xl bg-cream-50 border border-cream-200"><span class="text-navy-500 block">Tuổi Xung Ngày</span><strong class="text-hanh-hoa font-semibold">${info.tuoiXung}</strong></div>
+                </div>
+                <div class="p-3 rounded-xl bg-navy-900 text-cream-100 border border-gold-500/35">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-gold-400 mb-1.5">Giờ Hoàng Đạo Trong Ngày</div>
+                    <div class="flex flex-wrap gap-1.5">${info.gioHoangDao.map(g => `<span class="px-2 py-0.5 rounded-md bg-navy-850 border border-gold-500/30 text-xs font-medium text-gold-300">Giờ ${g}</span>`).join('')}</div>
+                </div>
+                <div>
+                    <div class="text-xs font-bold text-navy-900 mb-1.5">Đánh Giá Với Tuổi ${info.userCanChi}:</div>
+                    <ul class="space-y-1 text-xs text-navy-700">${info.notes.map(n => `<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>${n}</li>`).join('')}</ul>
+                </div>
+            `;
+        }
+
+        function saveSelectedDay() {
+            if (!currentSelectedDayDetail) return;
+            const sel = document.getElementById('cal-purpose');
+            addSavedRecord({
+                type: 'day',
+                day: currentSelectedDayDetail.solar.day,
+                month: currentSelectedDayDetail.solar.month,
+                year: currentSelectedDayDetail.solar.year,
+                canChiDay: currentSelectedDayDetail.canChiDay,
+                lunarText: `${currentSelectedDayDetail.lunar.day}/${currentSelectedDayDetail.lunar.month}/${currentSelectedDayDetail.lunar.year}`,
+                purposeLabel: sel.options[sel.selectedIndex].text
+            });
+        }
+
+        // =========================================================================
+        // PHẦN 7: TUỔI CON GIÁP & PHONG THUỶ BÁT TRẠCH
+        // =========================================================================
+        const QUAI_INFO = {
+            1: { name: 'Khảm', hanh: 'Thuỷ', group: 'Đông Tứ Mệnh' },
+            2: { name: 'Khôn', hanh: 'Thổ', group: 'Tây Tứ Mệnh' },
+            3: { name: 'Chấn', hanh: 'Mộc', group: 'Đông Tứ Mệnh' },
+            4: { name: 'Tốn', hanh: 'Mộc', group: 'Đông Tứ Mệnh' },
+            6: { name: 'Càn', hanh: 'Kim', group: 'Tây Tứ Mệnh' },
+            7: { name: 'Đoài', hanh: 'Kim', group: 'Tây Tứ Mệnh' },
+            8: { name: 'Cấn', hanh: 'Thổ', group: 'Tây Tứ Mệnh' },
+            9: { name: 'Ly', hanh: 'Hoả', group: 'Đông Tứ Mệnh' }
+        };
+
+        const COMPASS_CELLS = [
+            { dir: 'Đông Nam', quai: 4 }, { dir: 'Nam', quai: 9 }, { dir: 'Tây Nam', quai: 2 },
+            { dir: 'Đông', quai: 3 }, { dir: 'TRUNG CUNG', quai: 0 }, { dir: 'Tây', quai: 7 },
+            { dir: 'Đông Bắc', quai: 8 }, { dir: 'Bắc', quai: 1 }, { dir: 'Tây Bắc', quai: 6 }
+        ];
+
+        const DU_NIEN_TABLE = {
+            1: { 4: 'Sinh Khí', 9: 'Diên Niên', 3: 'Thiên Y', 1: 'Phục Vị', 2: 'Tuyệt Mệnh', 8: 'Ngũ Quỷ', 7: 'Hoạ Hại', 6: 'Lục Sát' },
+            2: { 8: 'Sinh Khí', 6: 'Diên Niên', 7: 'Thiên Y', 2: 'Phục Vị', 1: 'Tuyệt Mệnh', 4: 'Ngũ Quỷ', 9: 'Lục Sát', 3: 'Hoạ Hại' },
+            3: { 9: 'Sinh Khí', 4: 'Diên Niên', 1: 'Thiên Y', 3: 'Phục Vị', 7: 'Tuyệt Mệnh', 6: 'Ngũ Quỷ', 8: 'Lục Sát', 2: 'Hoạ Hại' },
+            4: { 1: 'Sinh Khí', 9: 'Thiên Y', 3: 'Diên Niên', 4: 'Phục Vị', 8: 'Tuyệt Mệnh', 2: 'Ngũ Quỷ', 7: 'Lục Sát', 6: 'Hoạ Hại' },
+            6: { 7: 'Sinh Khí', 2: 'Diên Niên', 8: 'Thiên Y', 6: 'Phục Vị', 9: 'Tuyệt Mệnh', 3: 'Ngũ Quỷ', 1: 'Lục Sát', 4: 'Hoạ Hại' },
+            7: { 6: 'Sinh Khí', 8: 'Diên Niên', 2: 'Thiên Y', 7: 'Phục Vị', 3: 'Tuyệt Mệnh', 9: 'Ngũ Quỷ', 4: 'Lục Sát', 1: 'Hoạ Hại' },
+            8: { 2: 'Sinh Khí', 7: 'Diên Niên', 6: 'Thiên Y', 8: 'Phục Vị', 4: 'Tuyệt Mệnh', 1: 'Ngũ Quỷ', 3: 'Lục Sát', 9: 'Hoạ Hại' },
+            9: { 3: 'Sinh Khí', 1: 'Diên Niên', 4: 'Thiên Y', 9: 'Phục Vị', 6: 'Tuyệt Mệnh', 7: 'Ngũ Quỷ', 2: 'Lục Sát', 8: 'Hoạ Hại' }
+        };
+
+        const STAR_MEANING_SHORT = {
+            'Sinh Khí': { isGood: true }, 'Thiên Y': { isGood: true }, 'Diên Niên': { isGood: true }, 'Phục Vị': { isGood: true },
+            'Tuyệt Mệnh': { isGood: false }, 'Ngũ Quỷ': { isGood: false }, 'Lục Sát': { isGood: false }, 'Hoạ Hại': { isGood: false }
+        };
+
+        function calculateQuaiNumber(year, gender) {
+            let sum = year.toString().split('').reduce((a, b) => a + parseInt(b), 0);
+            while (sum >= 10) sum = sum.toString().split('').reduce((a, b) => a + parseInt(b), 0);
+            let q = gender === 'nam' ? (11 - sum) % 9 : (sum + 4) % 9;
+            if (q === 0) q = 9;
+            if (q === 5) q = gender === 'nam' ? 2 : 8;
+            return q;
+        }
+
+        function renderPhongThuy() {
+            const year = parseInt(document.getElementById('pt-year').value) || 1994;
+            const gender = document.getElementById('pt-gender').value;
+            const canIdx = (year - 4 + 6000) % 10;
+            const chiIdx = (year - 4 + 6000) % 12;
+            const napAm = getNapAm(canIdx, chiIdx);
+            const quaiNum = calculateQuaiNumber(year, gender);
+            const quaiInfo = QUAI_INFO[quaiNum];
+
+            document.getElementById('pt-zodiac-icon').textContent = CON_GIAP_EMOJI[chiIdx];
+            document.getElementById('pt-nhom-trach').textContent = quaiInfo.group;
+            document.getElementById('pt-can-chi-title').textContent = `${THIEN_CAN[canIdx]} ${DIA_CHI[chiIdx]} (${year})`;
+            document.getElementById('pt-cung-phi').textContent = `Cung ${quaiInfo.name} (${quaiInfo.hanh}) • Mệnh ${napAm}`;
+
+            const tamHopMap = ['Thân - Tý - Thìn', 'Tỵ - Dậu - Sửu', 'Dần - Ngọ - Tuất', 'Hợi - Mão - Mùi'];
+            const tuXungMap = ['Tý - Ngọ - Mão - Dậu', 'Thìn - Tuất - Sửu - Mùi', 'Dần - Thân - Tỵ - Hợi'];
+            document.getElementById('pt-tam-hop').textContent = tamHopMap[chiIdx % 4];
+            document.getElementById('pt-luc-hop').textContent = CON_GIAP[(13 - chiIdx) % 12];
+            document.getElementById('pt-tu-xung').textContent = tuXungMap[chiIdx % 3];
+
+            const napAmHanh = napAm.split(' ').pop();
+            const colorRecs = {
+                'Kim': { sinh: 'Vàng Kim, Nâu Đất, Trắng Kem, Bạc Ánh Thép', ky: 'Đỏ Đô, Cam Đồng Đậm' },
+                'Mộc': { sinh: 'Xanh Ngọc Lục Bảo, Xanh Lá Trầm, Xanh Lam, Đen Than', ky: 'Trắng Bạc, Ánh Kim' },
+                'Thuỷ': { sinh: 'Xanh Lam Trầm, Xanh Navy, Trắng Kem, Ánh Bạc', ky: 'Vàng Đất, Nâu Trầm' },
+                'Hoả': { sinh: 'Cam Đồng, Đỏ Đô Trầm, Xanh Ngọc Lục Bảo', ky: 'Xanh Navy Đậm, Đen Than' },
+                'Thổ': { sinh: 'Vàng Hoàng Thổ, Nâu Trầm, Cam Đồng Ấm', ky: 'Xanh Lá Cây Đậm' }
+            };
+            const rec = colorRecs[napAmHanh] || colorRecs['Kim'];
+            document.getElementById('pt-colors-guide').innerHTML = `
+                <div class="p-3 rounded-xl bg-emerald-50/75 border border-emerald-200"><span class="text-[11px] font-bold uppercase text-emerald-900 block">Màu Tương Sinh & Hoà Hợp</span><span class="text-xs text-navy-900 font-medium">${rec.sinh}</span></div>
+                <div class="p-3 rounded-xl bg-amber-50/75 border border-amber-200"><span class="text-[11px] font-bold uppercase text-amber-900 block">Màu Nên Tiết Chế</span><span class="text-xs text-navy-900 font-medium">${rec.ky}</span></div>
+            `;
+
+            const duNien = DU_NIEN_TABLE[quaiNum];
+            const goodDirs = [];
+            document.getElementById('bagua-grid').innerHTML = COMPASS_CELLS.map(cell => {
+                if (cell.quai === 0) {
+                    return `<div class="p-3 rounded-2xl bg-navy-900 text-gold-400 border-2 border-gold-400 flex flex-col items-center justify-center text-center shadow-inner"><span class="font-display text-xl font-bold">${quaiInfo.name}</span><span class="text-[10px] uppercase tracking-wider text-cream-200 mt-0.5">${quaiInfo.group}</span></div>`;
+                }
+                const starName = duNien[cell.quai];
+                const meta = STAR_MEANING_SHORT[starName];
+                if (meta.isGood) goodDirs.push({ dir: cell.dir, star: starName });
+                return `
+                    <div class="p-2.5 sm:p-3.5 rounded-2xl border ${meta.isGood ? 'bg-emerald-50/50 border-emerald-300' : 'bg-cream-100/85 border-cream-300'} flex flex-col justify-between text-center">
+                        <div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-navy-600">${cell.dir}</div>
+                            <div class="font-display font-bold text-sm sm:text-base mt-0.5 ${meta.isGood ? 'text-hanh-moc' : 'text-hanh-hoa'}">${starName}</div>
+                        </div>
+                        <div class="mt-1.5"><span class="inline-block px-2 py-0.5 rounded-full text-[9px] font-semibold ${meta.isGood ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}">${meta.isGood ? 'Cát Hướng' : 'Hung Hướng'}</span></div>
+                    </div>
+                `;
+            }).join('');
+
+            const sinhKhi = goodDirs.find(g => g.star === 'Sinh Khí') || goodDirs[0];
+            const thienY = goodDirs.find(g => g.star === 'Thiên Y') || goodDirs[1];
+            const dienNien = goodDirs.find(g => g.star === 'Diên Niên') || goodDirs[2];
+
+            document.getElementById('pt-layout-tips').innerHTML = `
+                <li>• <strong>Cửa Chính / Bàn Làm Việc:</strong> Quay về hướng <strong>${sinhKhi.dir} (Sinh Khí)</strong> để đón tài lộc và thăng tiến.</li>
+                <li>• <strong>Hướng Giường Ngủ:</strong> Nên toạ cát hướng <strong>${thienY.dir} (Thiên Y)</strong> hoặc <strong>${dienNien.dir} (Diên Niên)</strong> giúp an giấc, vượng gia đạo.</li>
+                <li>• <strong>Nguyên Tắc Toạ Hung Hướng Cát:</strong> Đặt bếp nấu tại phương vị xấu (Ngũ Quỷ / Hoạ Hại) và quay mặt bếp về hướng tốt.</li>
+            `;
+            document.getElementById('pt-direction-detail').innerHTML = `<strong class="text-navy-900">Tổng Kết 4 Phương Vị Cát Lành:</strong> ${goodDirs.map(g => `<span class="inline-block mr-3 mt-1 text-xs">• <strong>${g.dir}</strong> (${g.star})</span>`).join('')}`;
+        }
+
+        // =========================================================================
+        // PHẦN 8: THƯ VIỆN TRA CỨU Ý NGHĨA CÁC SAO (TỬ VI & BÁT TỰ)
+        // =========================================================================
+        const STARS_DATABASE = [
+            // 14 Chính Tinh Tử Vi
+            { name: 'Tử Vi (Đế Tinh)', cat: 'chinhtinh', hanh: 'Thổ', nature: 'Chí Tôn Cát Tinh', pos: 'Tử Vi Đẩu Số', meaning: 'Vua của các vì sao, chủ về uy nghi, bao dung, năng lực tổ chức lãnh đạo và khả năng chế hoá hung sát.', advice: 'Cần hội Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt để phát huy trọn vẹn khí chất đế vương.' },
+            { name: 'Thiên Cơ (Thiện Tinh)', cat: 'chinhtinh', hanh: 'Mộc', nature: 'Trí Tuệ Cát Tinh', pos: 'Tử Vi Đẩu Số', meaning: 'Chủ về trí tuệ mưu lược, linh hoạt, khéo léo, giỏi phân tích hoạch định và thích nghi nhanh với biến đổi.', advice: 'Phù hợp lĩnh vực tham mưu, công nghệ, kiến trúc, nghiên cứu chiến lược.' },
+            { name: 'Thái Dương (Quý Tinh)', cat: 'chinhtinh', hanh: 'Hoả', nature: 'Quang Minh Cát Tinh', pos: 'Tử Vi Đẩu Số', meaning: 'Tượng trưng cho ánh sáng mặt trời, sự chính trực, nhiệt huyết cống hiến và danh tiếng xã hội.', advice: 'Miếu Vượng (Dần đến Ngọ) càng rực rỡ; nên giữ tâm quang minh chính đại.' },
+            { name: 'Vũ Khúc (Tài Tinh)', cat: 'chinhtinh', hanh: 'Kim', nature: 'Tài Phú Cát Tinh', pos: 'Tử Vi Đẩu Số', meaning: 'Chủ về tài lộc thực tế, tính cách cương nghị, quyết đoán, có năng lực quản trị tài chính và kinh doanh.', advice: 'Rèn luyện sự mềm dẻo trong giao tiếp để cân bằng tính cương trực của sao.' },
+            { name: 'Thiên Đồng (Phúc Tinh)', cat: 'chinhtinh', hanh: 'Thuỷ', nature: 'Phúc Thọ Cát Tinh', pos: 'Tử Vi Đẩu Số', meaning: 'Chủ về phúc đức, tâm tính hiền hoà, lạc quan, giàu lòng nhân ái và có duyên với nghệ thuật, văn hoá.', advice: 'Chủ động rèn luyện tính kiên định để vượt qua sự an nhàn quá mức.' },
+            { name: 'Liêm Trinh', cat: 'chinhtinh', hanh: 'Hoả', nature: 'Kỷ Luật & Đào Hoa', pos: 'Tử Vi Đẩu Số', meaning: 'Mang tính nguyên tắc, thẳng thắn, mạnh mẽ và có sức hút riêng; đắc cách rất hợp quản lý, pháp chế, nghệ thuật.', advice: 'Giữ vững chuẩn mực đạo đức và tiết chế nóng nảy khi gặp sát tinh.' },
+            { name: 'Thiên Phủ (Lệnh Tinh)', cat: 'chinhtinh', hanh: 'Thổ', nature: 'Tài Khố Cát Tinh', pos: 'Tử Vi Đẩu Số', meaning: 'Kho lộc của trời đất, chủ về sự điềm đạm, chắc chắn, bảo toàn thành quả và khéo léo quản lý ngân khố.', advice: 'Phát huy thế mạnh quản trị rủi ro và xây dựng nền tảng bền vững.' },
+            { name: 'Thái Âm (Phú Tinh)', cat: 'chinhtinh', hanh: 'Thuỷ', nature: 'Điền Sản Cát Tinh', pos: 'Tử Vi Đẩu Số', meaning: 'Tượng trưng cho ánh trăng dịu dàng, tinh tế, giàu trực giác và có duyên tích luỹ điền sản, bất động sản.', advice: 'Miếu Vượng (Dậu đến Tý) cực tốt cho tích luỹ tài sản dài hạn.' },
+            { name: 'Tham Lang', cat: 'chinhtinh', hanh: 'Thuỷ', nature: 'Đào Hoa & Khát Vọng', pos: 'Tử Vi Đẩu Số', meaning: 'Chủ về tài năng đa dạng, khéo léo ngoại giao, năng động và nhạy bén nắm bắt cơ hội mới.', advice: 'Tập trung chuyên sâu vào mục tiêu cốt lõi để tránh phân tán năng lượng.' },
+            { name: 'Cự Môn', cat: 'chinhtinh', hanh: 'Thuỷ', nature: 'Ngôn Ngữ & Nghiên Cứu', pos: 'Tử Vi Đẩu Số', meaning: 'Chủ về tài ăn nói, tư duy phản biện, khả năng phân tích sâu sắc; đắc cách hợp sư phạm, luật, truyền thông.', advice: 'Lấy sự chân thành và cẩn trọng lời nói làm gốc để tránh thị phi.' },
+            { name: 'Thiên Tướng (Ấn Tinh)', cat: 'chinhtinh', hanh: 'Thuỷ', nature: 'Trung Hậu Cát Tinh', pos: 'Tử Vi Đẩu Số', meaning: 'Tượng trưng cho ấn tín, sự đĩnh đạc, trọng chữ tín, thích che chở và giúp đỡ người xung quanh.', advice: 'Hợp vai trò điều phối, quản trị nhân sự và các vị trí đòi hỏi sự tin cậy cao.' },
+            { name: 'Thiên Lương (Ấm Tinh)', cat: 'chinhtinh', hanh: 'Mộc', nature: 'Giải Ách Cát Tinh', pos: 'Tử Vi Đẩu Số', meaning: 'Sao của bậc trưởng thượng nhân từ, điềm tĩnh, có duyên với y dược, giáo dục, tư vấn và công tác thiện nguyện.', advice: 'Sống thiện lương, tránh tính toán thiệt hơn nhỏ nhặt.' },
+            { name: 'Thất Sát (Tướng Tinh)', cat: 'chinhtinh', hanh: 'Kim', nature: 'Uy Dũng & Độc Lập', pos: 'Tử Vi Đẩu Số', meaning: 'Bản lĩnh kiên cường, dám nghĩ dám làm, tiên phong mở đường và có khả năng bứt phá mạnh mẽ.', advice: 'Rèn luyện sự kiên nhẫn và tầm nhìn dài hạn để biến thử thách thành thành tựu.' },
+            { name: 'Phá Quân (Hao Tinh)', cat: 'chinhtinh', hanh: 'Thuỷ', nature: 'Cải Cách & Sáng Tạo', pos: 'Tử Vi Đẩu Số', meaning: 'Tiên phong đổi mới, giàu sáng tạo, không ngại phá bỏ khuôn mẫu cũ để kiến tạo giá trị đột phá.', advice: 'Lập kế hoạch tài chính chặt chẽ trước mỗi bước chuyển mình lớn.' },
+
+            // Tứ Hóa & Lục Cát
+            { name: 'Hóa Lộc', cat: 'tuhoa', hanh: 'Thổ', nature: 'Đệ Nhất Tài Lộc Tinh', pos: 'Tứ Hóa Tử Vi', meaning: 'Mang lại tài lộc hanh thông, nhân duyên vui vẻ, cơ hội kinh doanh thuận lợi và sự sung túc.', advice: 'Tận dụng vận hội để mở rộng hợp tác và chia sẻ phúc lộc.' },
+            { name: 'Hóa Quyền', cat: 'tuhoa', hanh: 'Mộc', nature: 'Uy Quyền & Thực Thi', pos: 'Tứ Hóa Tử Vi', meaning: 'Tăng cường bản lĩnh làm chủ, năng lực điều hành, sự quyết đoán và vị thế trong tổ chức.', advice: 'Kết hợp uy quyền với sự lắng nghe để thu phục nhân tâm.' },
+            { name: 'Hóa Khoa', cat: 'tuhoa', hanh: 'Thuỷ', nature: 'Danh Tiếng & Giải Ách', pos: 'Tứ Hóa Tử Vi', meaning: 'Chủ về học vấn, bằng cấp, danh tiếng thanh cao và khả năng hoá giải tai ách một cách êm đẹp.', advice: 'Phát huy uy tín cá nhân và chuyên môn học thuật.' },
+            { name: 'Tả Phù & Hữu Bật', cat: 'tuhoa', hanh: 'Thổ / Thuỷ', nature: 'Quý Nhân Phò Tá', pos: 'Lục Cát Tử Vi', meaning: 'Hai sao trợ lực đắc lực nhất trong Tử Vi, mang đến cộng sự giỏi, bạn bè tốt và sự nâng đỡ kịp thời.', advice: 'Xây dựng đội ngũ và mạng lưới cộng sự gắn kết.' },
+            { name: 'Văn Xương & Văn Khúc', cat: 'tuhoa', hanh: 'Kim / Thuỷ', nature: 'Văn Học & Nghệ Thuật', pos: 'Lục Cát Tử Vi', meaning: 'Chủ về trí tuệ thanh tú, năng khiếu văn chương, âm nhạc, ngoại ngữ và thi cử đỗ đạt.', advice: 'Không ngừng trau dồi tri thức và kỹ năng biểu đạt.' },
+            { name: 'Thiên Khôi & Thiên Việt', cat: 'tuhoa', hanh: 'Hoả', nature: 'Thiên Ất Quý Nhân', pos: 'Lục Cát Tử Vi', meaning: 'Quý nhân bậc trưởng thượng luôn xuất hiện chỉ lối và nâng đỡ vào những thời điểm bước ngoặt.', advice: 'Giữ thái độ khiêm cung, tôn trọng bậc tiền bối.' },
+
+            // Thần Sát Bát Tự
+            { name: 'Thiên Ất Quý Nhân', cat: 'quynhan', hanh: 'Thổ / Kim', nature: 'Đại Cát Thần', pos: 'Bát Tự Tứ Trụ', meaning: 'Vị thần tôn quý bậc nhất trong Thần Sát học, gặp nguy có người cứu giúp, hung hiểm hoá bình an.', advice: 'Làm việc thiện đức và mở rộng kết giao để kích hoạt quý nhân.' },
+            { name: 'Dịch Mã', cat: 'quynhan', hanh: 'Hoả', nature: 'Động Tinh Giao Thương', pos: 'Tử Vi & Bát Tự', meaning: 'Biểu tượng của sự dịch chuyển, xuất ngoại, công tác xa và phát triển sự nghiệp liên vùng.', advice: 'Rất hợp các ngành ngoại giao, thương mại, du lịch, logistics.' },
+            { name: 'Đào Hoa & Hồng Loan', cat: 'quynhan', hanh: 'Thuỷ / Mộc', nature: 'Nhân Duyên & Hỷ Sự', pos: 'Tử Vi & Bát Tự', meaning: 'Tăng sức hút giao tiếp, khiếu thẩm mỹ và mang lại tin vui tình cảm, cưới hỏi.', advice: 'Ứng dụng tốt trong nghệ thuật, truyền thông; giữ chuẩn mực trong hôn nhân.' },
+            { name: 'Thiên Đức & Nguyệt Đức', cat: 'quynhan', hanh: 'Hoả', nature: 'Phúc Đức Giải Ách', pos: 'Bát Tự Tứ Trụ', meaning: 'Âm dương phúc đức che chở, giúp tiêu trừ tai ách và mang lại bình an suốt đời.', advice: 'Duy trì tâm thái từ hoà, hành thiện tích đức.' },
+
+            // Sát Tinh & Hung Tinh
+            { name: 'Hóa Kỵ', cat: 'hung', hanh: 'Thuỷ', nature: 'Thị Phi & Nghi Kỵ', pos: 'Tứ Hóa Tử Vi', meaning: 'Chủ về sự trăn trở, cầu toàn quá mức, dễ vướng hiểu lầm hoặc trở ngại thủ tục; nhưng nếu đắc địa lại rất sâu sắc trong nghiên cứu.', advice: 'Minh bạch trong lời nói, giấy tờ và học cách buông xả lo âu.' },
+            { name: 'Kình Dương & Đà La', cat: 'hung', hanh: 'Kim', nature: 'Cương Sát & Trì Trệ', pos: 'Lục Sát Tử Vi', meaning: 'Kình Dương chủ sự quyết liệt, va chạm trực diện; Đà La chủ sự kéo dài, vướng mắc âm ỉ.', advice: 'Lấy nhu thắng cương, kiên nhẫn giải quyết từng bước.' },
+            { name: 'Địa Không & Địa Kiếp', cat: 'hung', hanh: 'Hoả', nature: 'Biến Động & Đột Phá', pos: 'Lục Sát Tử Vi', meaning: 'Chủ về tư duy táo bạo khác thường nhưng dễ gặp thăng trầm bất ngờ về tài chính và kế hoạch.', advice: 'Tránh đầu tư mạo hiểm theo cảm tính; rất hợp nghiên cứu triết học, sáng tạo.' },
+            { name: 'Hoả Tinh & Linh Tinh', cat: 'hung', hanh: 'Hoả', nature: 'Bộc Phát & Áp Lực', pos: 'Lục Sát Tử Vi', meaning: 'Hoả Tinh nóng nảy bộc phát nhanh; Linh Tinh dồn nén nội tâm; đắc địa cùng Tham Lang tạo cách bùng nổ thành công.', advice: 'Rèn luyện sự điềm tĩnh và cân bằng cảm xúc.' }
+        ];
+
+        let activeStarCategory = 'all';
+
+        function setStarCategory(cat) {
+            activeStarCategory = cat;
+            document.querySelectorAll('.star-cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.remove('bg-cream-200', 'text-navy-800');
+                    btn.classList.add('bg-navy-900', 'text-gold-400');
+                } else {
+                    btn.classList.add('bg-cream-200', 'text-navy-800');
+                    btn.classList.remove('bg-navy-900', 'text-gold-400');
+                }
+            });
+            filterStars();
+        }
+
+        function filterStars() {
+            const keyword = document.getElementById('star-search').value.trim().toLowerCase();
+            const filtered = STARS_DATABASE.filter(s => {
+                const matchCat = activeStarCategory === 'all' || s.cat === activeStarCategory;
+                const matchText = !keyword || s.name.toLowerCase().includes(keyword) || s.meaning.toLowerCase().includes(keyword);
+                return matchCat && matchText;
+            });
+
+            const grid = document.getElementById('stars-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full royal-card p-8 text-center text-sm text-navy-700">Không tìm thấy sao phù hợp với từ khoá tìm kiếm.</div>`;
+                return;
+            }
+            grid.innerHTML = filtered.map(s => {
+                const isHung = s.cat === 'hung';
+                const badgeCls = isHung
+                    ? 'bg-amber-100 text-amber-900 border-amber-200'
+                    : (s.cat === 'chinhtinh' ? 'bg-navy-900 text-gold-400 border-gold-500/40' : 'bg-emerald-50 text-emerald-900 border-emerald-200');
+                return `
+                    <div class="royal-card p-5 flex flex-col justify-between hover:border-gold-500 transition">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="font-display text-lg font-bold text-navy-900">${s.name}</h3>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeCls} flex-shrink-0">${s.nature}</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2 text-[11px] text-navy-600 mb-3">
+                                <span class="px-2 py-0.5 rounded bg-cream-100 border border-cream-200">Hành: <strong>${s.hanh}</strong></span>
+                                <span class="px-2 py-0.5 rounded bg-cream-100 border border-cream-200">Hệ thống: <strong>${s.pos}</strong></span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-navy-800 leading-relaxed mb-3">${s.meaning}</p>
+                        </div>
+                        <div class="pt-3 border-t border-cream-200 text-xs text-navy-700 bg-cream-100/80 -mx-5 -mb-5 p-4 rounded-b-2xl">
+                            <strong class="text-gold-600">Ứng dụng & Hoá giải:</strong> ${s.advice}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // PHẦN 9: ĐIỀU HƯỚNG TAB, DRAWER & TIỆN ÍCH CHUNG
+        // =========================================================================
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn, .mnav-btn').forEach(btn => btn.classList.remove('tab-active'));
+            const dBtn = document.getElementById(`nav-${tabName}`);
+            const mBtn = document.getElementById(`mnav-${tabName}`);
+            if (dBtn) dBtn.classList.add('tab-active');
+            if (mBtn) mBtn.classList.add('tab-active');
+
+            if (tabName === 'tuvi') calculateAndRenderTuvi();
+            if (tabName === 'battu') calculateAndRenderBattu();
+            if (tabName === 'lich') renderCalendar();
+            if (tabName === 'phongthuy') renderPhongThuy();
+            if (tabName === 'sao') filterStars();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openProfileDrawer() {
+            const drawer = document.getElementById('profile-drawer');
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+            renderSavedRecordsUI();
+        }
+        function closeProfileDrawer() {
+            const drawer = document.getElementById('profile-drawer');
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'bg-navy-900 text-gold-300 border-gold-400',
+                warn: 'bg-amber-900 text-amber-100 border-amber-400',
+                info: 'bg-navy-850 text-cream-100 border-gold-500/45'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all ${styles[type] || styles.info}`;
+            toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // Khởi chạy toàn bộ ứng dụng khi tải trang
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initAuthSession();
+            calculateAndRenderTuvi();
+            calculateAndRenderBattu();
+            renderCalendar();
+            renderPhongThuy();
+            filterStars();
+        });
+    </script>
+</body>
+</html>
