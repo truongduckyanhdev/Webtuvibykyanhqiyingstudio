@@ -110,6 +110,44 @@
       gap: 1.5px;
       width: 100%;
       box-sizing: border-box;
+      position: relative;
+    }
+
+    /* Nhãn TUẦN / TRIỆT vắt ngang ranh giới hai cung bị án ngữ */
+    .tuan-triet-marker {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+    .tuan-pill {
+      background-color: #0F1E36;
+      color: #E5C158;
+      border: 1.5px solid #D4AF37;
+      font-size: clamp(8.5px, 1.05vw, 10px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(9, 18, 33, 0.32);
+      line-height: 1.2;
+    }
+    .triet-pill {
+      background-color: #5B2C6F;
+      color: #FAF8F3;
+      border: 1.5px solid #D4AF37;
+      font-size: clamp(8.5px, 1.05vw, 10px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(91, 44, 111, 0.34);
+      line-height: 1.2;
     }
 
     .palace-cell {
@@ -365,10 +403,10 @@
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-navy-800 mb-1">Khởi Hỏa Tinh / Linh Tinh (Bảng 12)</label>
+              <label class="block text-[11px] font-semibold text-navy-800 mb-1">Khởi Hỏa Tinh (Tỵ Dậu Sửu)</label>
               <select id="inp-hoalinh-rule" class="w-full px-2 py-1.5 text-xs rounded bg-white border border-gold-600/40">
-                <option value="standard">Bản thông dụng (Tỵ Dậu Sửu: Mão/Tuất)</option>
-                <option value="song">Bản Tống (Tỵ Dậu Sửu: Tuất/Mão)</option>
+                <option value="standard">Chuẩn Nam Phái (Hỏa ở Mão / Linh ở Tuất)</option>
+                <option value="song">Biến thể Tống (Hỏa ở Tuất / Linh ở Tuất)</option>
               </select>
             </div>
           </div>
@@ -886,7 +924,7 @@
     const VUONG_DO_SAO = {
       'Tử Vi':      ['B', 'Đ', 'M', 'B', 'V', 'M', 'M', 'Đ', 'M', 'B', 'V', 'B'],
       'Thiên Cơ':   ['M', 'H', 'Đ', 'M', 'V', 'B', 'M', 'H', 'V', 'M', 'Đ', 'B'],
-      'Thái Dương': ['H', 'H', 'V', 'M', 'V', 'V', 'M', 'Đ', 'B', 'H', 'H', 'H'],
+      'Thái Dương': ['H', 'H', 'V', 'V', 'V', 'V', 'M', 'Đ', 'B', 'H', 'H', 'H'],
       'Vũ Khúc':    ['V', 'M', 'V', 'Đ', 'M', 'B', 'V', 'M', 'B', 'V', 'M', 'B'],
       'Thiên Đồng': ['V', 'H', 'M', 'Đ', 'B', 'Đ', 'H', 'H', 'V', 'H', 'H', 'M'],
       'Liêm Trinh': ['V', 'Đ', 'M', 'B', 'V', 'H', 'V', 'Đ', 'M', 'H', 'V', 'H'],
@@ -895,8 +933,8 @@
       'Tham Lang':  ['V', 'M', 'Đ', 'H', 'M', 'H', 'V', 'M', 'Đ', 'H', 'M', 'H'],
       'Cự Môn':     ['V', 'H', 'M', 'M', 'H', 'H', 'V', 'H', 'M', 'M', 'H', 'V'],
       'Thiên Tướng':['V', 'Đ', 'M', 'H', 'V', 'Đ', 'V', 'Đ', 'M', 'H', 'Đ', 'Đ'],
-      'Thiên Lương':['V', 'Đ', 'M', 'M', 'V', 'H', 'M', 'Đ', 'H', 'Đ', 'V', 'H'],
-      'Thất Sát':   ['M', 'Đ', 'M', 'H', 'Đ', 'B', 'M', 'Đ', 'M', 'H', 'Đ', 'B'],
+      'Thiên Lương':['V', 'Đ', 'M', 'V', 'V', 'H', 'M', 'Đ', 'H', 'Đ', 'V', 'H'],
+      'Thất Sát':   ['M', 'Đ', 'M', 'H', 'H', 'B', 'M', 'Đ', 'M', 'H', 'H', 'B'],
       'Phá Quân':   ['M', 'V', 'H', 'H', 'Đ', 'H', 'M', 'V', 'H', 'H', 'Đ', 'H'],
       'Văn Xương':  ['Đ', 'M', 'H', 'Đ', 'Đ', 'M', 'H', 'Đ', 'Đ', 'M', 'H', 'Đ'],
       'Văn Khúc':   ['Đ', 'M', 'H', 'Đ', 'Đ', 'M', 'H', 'Đ', 'Đ', 'M', 'H', 'Đ'],
@@ -942,7 +980,9 @@
       'Bác Sĩ': 'Thủy', 'Lực Sĩ': 'Hỏa', 'Thanh Long': 'Thủy', 'Tướng Quân': 'Mộc', 'Tấu Thư': 'Kim',
       'Hỉ Thần': 'Hỏa', 'Bệnh Phù': 'Thổ', 'Phục Binh': 'Hỏa', 'Quan Phủ': 'Hỏa',
       'Tướng Tinh': 'Mộc', 'Phan Án': 'Thổ', 'Tuế Dịch': 'Hỏa', 'Tức Thần': 'Hỏa',
-      'Tai Sát': 'Hỏa', 'Thiên Sát': 'Hỏa', 'Chỉ Bối': 'Thủy', 'Nguyệt Sát': 'Hỏa', 'Vong Thần': 'Hỏa'
+      'Tai Sát': 'Hỏa', 'Thiên Sát': 'Hỏa', 'Chỉ Bối': 'Thủy', 'Nguyệt Sát': 'Hỏa', 'Vong Thần': 'Hỏa',
+      'L.Thái Tuế': 'Hỏa', 'L.Tang Môn': 'Mộc', 'L.Bạch Hổ': 'Kim', 'L.Thiên Khốc': 'Thủy', 'L.Thiên Hư': 'Thủy',
+      'L.Lộc Tồn': 'Thổ', 'L.Kình Dương': 'Kim', 'L.Đà La': 'Kim', 'L.Thiên Mã': 'Hỏa'
     };
 
     /**
@@ -1132,7 +1172,10 @@
       addStar(daiPhuPos, 'Thai Phụ', 'cat');
       addStar(phongCaoPos, 'Phong Cáo', 'cat');
 
-      // Hỏa Tinh & Linh Tinh theo Tam Hợp Chi Năm (Bảng 12, Trang 17)
+      // Hỏa Tinh & Linh Tinh theo chuẩn Tử Vi Nam Phái
+      // Linh Tinh: Dần Ngọ Tuất -> Mão(3); Thân Tý Thìn -> Tuất(10); Tỵ Dậu Sửu -> Tuất(10); Hợi Mão Mùi -> Tuất(10)
+      // Quy tắc đếm giờ: Linh Tinh: Dương Nam/Âm Nữ nghịch (-), Âm Nam/Dương Nữ thuận (+) -> linhStart - hourChi * dir
+      // Hỏa Tinh: Dương Nam/Âm Nữ thuận (+), Âm Nam/Dương Nữ nghịch (-) -> hoaStart + hourChi * dir
       let yChi = yearCC.chiIdx;
       let hoaStart, linhStart;
       if ([2, 6, 10].includes(yChi)) { // Dần Ngọ Tuất
@@ -1140,16 +1183,13 @@
       } else if ([8, 0, 4].includes(yChi)) { // Thân Tý Thìn
         hoaStart = 2; linhStart = 10; // Dần, Tuất
       } else if ([5, 9, 1].includes(yChi)) { // Tỵ Dậu Sửu
-        if (hoaLinhRule === 'song') {
-          hoaStart = 10; linhStart = 3; // Bản Tống: Tuất, Mão
-        } else {
-          hoaStart = 3; linhStart = 10; // Thông dụng: Mão, Tuất
-        }
+        hoaStart = (hoaLinhRule === 'song') ? 10 : 3;
+        linhStart = 10; // Tuất
       } else { // Hợi Mão Mùi (11, 3, 7)
         hoaStart = 9; linhStart = 10; // Dậu, Tuất
       }
-      addStar(hoaStart + hourChi, 'Hỏa Tinh', 'sat');
-      addStar(linhStart + hourChi, 'Linh Tinh', 'sat');
+      addStar(hoaStart + hourChi * dir, 'Hỏa Tinh', 'sat');
+      addStar(linhStart - hourChi * dir, 'Linh Tinh', 'sat');
 
       // Bảng (13) Hệ Sao Theo Tháng Sinh (Trang 18)
       let mIdx = effectiveLunarMonth - 1; // 0..11
@@ -1160,9 +1200,9 @@
       addStar(9 + mIdx, 'Thiên Hình', 'sat'); // Dậu (9) thuận
       addStar(1 + mIdx, 'Thiên Diêu', 'sat'); // Sửu (1) thuận
 
-      // Thiên Mã theo tháng sinh (Bảng 13): Thân(8), Tỵ(5), Dần(2), Hợi(11) lặp 3 lần
-      const THIEN_MA_THANG = [8, 5, 2, 11, 8, 5, 2, 11, 8, 5, 2, 11];
-      addStar(THIEN_MA_THANG[mIdx], 'Thiên Mã', 'cat');
+      // Thiên Mã cố định theo Chi năm sinh (Thân-Tý-Thìn -> Dần; Dần-Ngọ-Tuất -> Thân; Tỵ-Dậu-Sửu -> Hợi; Hợi-Mão-Mùi -> Tỵ)
+      let thienMaPos = [2, 11, 8, 5][yChi % 4];
+      addStar(thienMaPos, 'Thiên Mã', 'cat');
 
       // Giải Thần theo tháng (Thân, Thân, Tuất, Tuất, Tý, Tý, Dần, Dần, Thìn, Thìn, Ngọ, Ngọ)
       const GIAI_THAN_THANG = [8, 8, 10, 10, 0, 0, 2, 2, 4, 4, 6, 6];
@@ -1199,15 +1239,18 @@
       addStar(locTonPos + 1, 'Kình Dương', 'sat');
       addStar(locTonPos - 1, 'Đà La', 'sat');
 
-      const KHOI_CAN = [1, 0, 11, 11, 1, 0, 1, 6, 3, 3]; // Sửu, Tý, Hợi, Hợi, Sửu, Tý, Sửu, Ngọ, Mão, Mão
-      const VIET_CAN = [7, 8, 9, 9, 7, 8, 7, 2, 5, 5];   // Mùi, Thân, Dậu, Dậu, Mùi, Thân, Mùi, Dần, Tỵ, Tỵ
+      // Thiên Khôi - Thiên Việt theo chuẩn Tử Vi Nam Phái ("Canh Tân phùng Mã Hổ")
+      // Giáp Mậu: Sửu(1)/Mùi(7); Ất Kỷ: Tý(0)/Thân(8); Bính Đinh: Hợi(11)/Dậu(9); Canh Tân: Dần(2)/Ngọ(6); Nhâm Quý: Mão(3)/Tỵ(5)
+      const KHOI_CAN = [1, 0, 11, 11, 1, 0, 2, 2, 3, 3];
+      const VIET_CAN = [7, 8, 9, 9, 7, 8, 6, 6, 5, 5];
       addStar(KHOI_CAN[yCan], 'Thiên Khôi', 'cat');
       addStar(VIET_CAN[yCan], 'Thiên Việt', 'cat');
 
       const THIEN_QUAN_CAN = [7, 4, 5, 2, 3, 9, 11, 9, 10, 6]; // Mùi, Thìn, Tỵ, Dần, Mão, Dậu, Hợi, Dậu, Tuất, Ngọ
       const THIEN_PHUC_CAN = [9, 8, 0, 11, 3, 2, 6, 5, 6, 5];  // Dậu, Thân, Tý, Hợi, Mão, Dần, Ngọ, Tỵ, Ngọ, Tỵ
       const THIEN_TRU_CAN  = [5, 6, 0, 5, 6, 8, 2, 6, 9, 10];  // Tỵ, Ngọ, Tý, Tỵ, Ngọ, Thân, Dần, Ngọ, Dậu, Tuất
-      const LUU_HA_CAN     = [9, 10, 7, 8, 5, 6, 8, 3, 11, 2]; // Dậu, Tuất, Mùi, Thân, Tỵ, Ngọ, Thân, Mão, Hợi, Dần
+      // Lưu Hà: Giáp-Dậu(9), Ất-Tuất(10), Bính-Mùi(7), Đinh-Thân(8), Mậu-Tỵ(5), Kỷ-Ngọ(6), Canh-Thìn(4), Tân-Mão(3), Nhâm-Hợi(11), Quý-Dần(2)
+      const LUU_HA_CAN     = [9, 10, 7, 8, 5, 6, 4, 3, 11, 2];
       addStar(THIEN_QUAN_CAN[yCan], 'Thiên Quan', 'cat');
       addStar(THIEN_PHUC_CAN[yCan], 'Thiên Phúc', 'cat');
       addStar(THIEN_TRU_CAN[yCan], 'Thiên Trù', 'cat');
@@ -1338,8 +1381,9 @@
       // Tuần: Từ chi năm sinh đếm thuận tới Quý -> 2 cung kế tiếp là Tuần
       let stepsToQuy = 9 - yCan;
       let quyChi = mod12(yChi + stepsToQuy);
-      palaces[mod12(quyChi + 1)].tuan = true;
-      palaces[mod12(quyChi + 2)].tuan = true;
+      let tuanPair = [mod12(quyChi + 1), mod12(quyChi + 2)];
+      palaces[tuanPair[0]].tuan = true;
+      palaces[tuanPair[1]].tuan = true;
 
       // Triệt: Giáp Kỷ (Thân Dậu 8,9), Ất Canh (Ngọ Mùi 6,7), Bính Tân (Thìn Tỵ 4,5), Đinh Nhâm (Dần Mão 2,3), Mậu Quý (Tý Sửu 0,1)
       const TRIET_MAP = [[8, 9], [6, 7], [4, 5], [2, 3], [0, 1]];
@@ -1379,22 +1423,32 @@
         palaces[pos].tieuHanChi = DIA_CHI[yearForThisPalace];
       }
 
-      // Lưu Niên cho Năm Xem Hạn (viewYear)
+      // Lưu Niên cho Năm Xem Hạn (viewYear): An đủ 9 sao vào 2 cột phụ tinh (catTinh / satTinh)
       let viewCC = getCanChiYear(viewYear);
       let tuoiMu = viewYear - lunarDate.year + 1;
       let tieuHanViewPos = mod12(tieuHanStart + (viewCC.chiIdx - yChi) * thDir);
-      // Lưu Thái Tuế, Lưu Lộc Tồn, Lưu Kình Dương, Lưu Đà La, Lưu Thiên Mã, Lưu Khốc Hư, Lưu Tang Hổ
+
+      function addLuuStar(chi, name, group) {
+        let idx = mod12(chi);
+        let p = palaces[idx];
+        let hanh = SAO_NGU_HANH[name] || 'Thổ';
+        let starObj = { name, hanh, vd: '', badge: '', isLuu: true };
+        if (group === 'cat') p.catTinh.push(starObj);
+        else p.satTinh.push(starObj);
+        p.luuNienStars.push(name);
+      }
+
       let luuLocPos = LOC_TON_CAN[viewCC.canIdx];
-      palaces[viewCC.chiIdx].luuNienStars.push('L.Thái Tuế');
-      palaces[luuLocPos].luuNienStars.push('L.Lộc Tồn');
-      palaces[mod12(luuLocPos + 1)].luuNienStars.push('L.Kình Dương');
-      palaces[mod12(luuLocPos - 1)].luuNienStars.push('L.Đà La');
       let luuMaPos = [2, 11, 8, 5][viewCC.chiIdx % 4];
-      palaces[luuMaPos].luuNienStars.push('L.Thiên Mã');
-      palaces[mod12(6 + viewCC.chiIdx)].luuNienStars.push('L.Thiên Khốc');
-      palaces[mod12(6 - viewCC.chiIdx)].luuNienStars.push('L.Thiên Hư');
-      palaces[mod12(viewCC.chiIdx + 2)].luuNienStars.push('L.Tang Môn');
-      palaces[mod12(viewCC.chiIdx + 8)].luuNienStars.push('L.Bạch Hổ');
+      addLuuStar(luuLocPos, 'L.Lộc Tồn', 'cat');
+      addLuuStar(luuMaPos, 'L.Thiên Mã', 'cat');
+      addLuuStar(viewCC.chiIdx, 'L.Thái Tuế', 'sat');
+      addLuuStar(viewCC.chiIdx + 2, 'L.Tang Môn', 'sat');
+      addLuuStar(viewCC.chiIdx + 8, 'L.Bạch Hổ', 'sat');
+      addLuuStar(6 + viewCC.chiIdx, 'L.Thiên Khốc', 'sat');
+      addLuuStar(6 - viewCC.chiIdx, 'L.Thiên Hư', 'sat');
+      addLuuStar(luuLocPos + 1, 'L.Kình Dương', 'sat');
+      addLuuStar(luuLocPos - 1, 'L.Đà La', 'sat');
       palaces[tieuHanViewPos].luuNienStars.push(`TH ${viewYear}`);
 
       // Lưu Nguyệt (Tháng Âm 1..12 trong năm xem hạn): Từ cung Tiểu Hạn nghịch tới tháng sinh, thuận tới giờ sinh -> Tháng 1, đi thuận 12 cung
@@ -1411,6 +1465,7 @@
           yearCC, monthCC, dayCC, hourCC,
           cucName, cucNum, cucHanh, banMenh: yearCC.napAm, menhCucRelation,
           menhPos, thanPos, menhChu, thanChu,
+          tuanPair, trietPair,
           viewYear, viewCC, tuoiMu, tieuHanViewPos
         },
         palaces
@@ -1723,12 +1778,12 @@
           `;
         }
 
-        // TẦNG 3 — TẦNG PHỤ TINH: Chia 2 cột rõ ràng, Cát tinh bên trái, Sát/Bại tinh bên phải
+        // TẦNG 3 — TẦNG PHỤ TINH: Chia 2 cột rõ ràng, Cát tinh bên trái, Sát/Bại tinh bên phải (gồm cả 9 sao Lưu Niên)
         const phuTinhHtml = `
           <div class="palace-phu-tinh palace-stars-scroll grid grid-cols-2 gap-x-1.5 py-1 flex-1 min-h-0 overflow-y-auto items-start">
             <div class="space-y-0.5 pr-1 border-r border-gold-600/15 min-w-0">
               ${p.catTinh.map(s => `
-                <div class="flex items-center flex-wrap gap-x-0.5 ${getHanhClass(s.hanh)} font-medium break-words">
+                <div class="flex items-center flex-wrap gap-x-0.5 ${s.isLuu ? 'italic text-amberdeep font-semibold' : `${getHanhClass(s.hanh)} font-medium`} break-words">
                   <span>${s.name}${s.vd ? `(${s.vd})` : ''}</span>
                   ${s.badge ? `<span class="text-[8px] px-0.5 rounded leading-tight ${getHoaBadgeClass(s.badge)}">${s.badge}</span>` : ''}
                 </div>
@@ -1736,7 +1791,7 @@
             </div>
             <div class="space-y-0.5 pl-0.5 text-right min-w-0">
               ${p.satTinh.map(s => `
-                <div class="sat-tinh font-medium break-words">
+                <div class="${s.isLuu ? 'italic text-amberdeep font-semibold' : 'sat-tinh font-medium'} break-words">
                   <span>${s.name}${s.vd ? `(${s.vd})` : ''}</span>
                 </div>
               `).join('')}
@@ -1744,20 +1799,8 @@
           </div>
         `;
 
-        // Dải phụ gọn: Tuần / Triệt / Sao Lưu Niên (không cắt chữ) ngay trên hàng đáy
-        const extraTags = [];
-        if (p.tuan) extraTags.push('<span class="px-1 py-[0.5px] rounded bg-navy-900 text-gold-400 font-bold">TUẦN</span>');
-        if (p.triet) extraTags.push('<span class="px-1 py-[0.5px] rounded bg-plum text-white font-bold">TRIỆT</span>');
-        p.luuNienStars.forEach(ls => {
-          extraTags.push(`<span class="px-1 py-[0.5px] rounded bg-amber-50 text-amberdeep border border-amberdeep/25 font-semibold">${ls}</span>`);
-        });
-        const extraRowHtml = extraTags.length ? `
-          <div class="flex items-center justify-center flex-wrap gap-0.5 py-0.5 text-[8px] sm:text-[8.5px] leading-tight shrink-0 border-t border-gold-600/15">
-            ${extraTags.join('')}
-          </div>
-        ` : '';
-
         // TẦNG 4 — HÀNG ĐÁY: Đại Hạn ở góc trái | Vòng Tràng Sinh ở giữa | Tiểu Hạn + Tháng Âm ở góc phải
+        const isCurrentTH = (slot.chi === chart.meta.tieuHanViewPos);
         const footerHtml = `
           <div class="palace-tier-bottom border-t border-gold-600/30 pt-1 grid grid-cols-[1fr_auto_1fr] items-center gap-1 shrink-0">
             <div class="font-bold text-navy-900 truncate" title="Đại Hạn ${p.daiHan} tuổi">
@@ -1766,14 +1809,48 @@
             <div class="font-bold text-navy-900 text-center whitespace-nowrap" title="Vòng Tràng Sinh: ${p.trangSinh} | ${p.thaiTueStar}">
               ${p.trangSinh}
             </div>
-            <div class="text-right font-semibold text-slateink truncate" title="Tiểu Hạn ${p.tieuHanChi} • Tháng ${p.thangAm} Âm lịch">
+            <div class="text-right font-semibold ${isCurrentTH ? 'text-amberdeep font-bold' : 'text-slateink'} truncate" title="${isCurrentTH ? `Tiểu Hạn năm ${chart.meta.viewYear} (${p.tieuHanChi})` : `Tiểu Hạn ${p.tieuHanChi}`} • Tháng ${p.thangAm} Âm lịch">
               TH:${p.tieuHanChi}·T${p.thangAm}
             </div>
           </div>
         `;
 
-        cell.innerHTML = headerHtml + chinhHtml + phuTinhHtml + extraRowHtml + footerHtml;
+        cell.innerHTML = headerHtml + chinhHtml + phuTinhHtml + footerHtml;
         gridEl.appendChild(cell);
+      });
+
+      // Hiển thị nhãn TUẦN và TRIỆT nổi bật vắt ngang đường ranh giới giữa hai cung bị án ngữ
+      const BORDER_MARKERS_POS = {
+        '0-1':   { left: '50%',   top: '87.5%' }, // Tý - Sửu
+        '2-3':   { left: '12.5%', top: '75%'   }, // Dần - Mão
+        '4-5':   { left: '12.5%', top: '25%'   }, // Thìn - Tỵ
+        '6-7':   { left: '50%',   top: '12.5%' }, // Ngọ - Mùi
+        '8-9':   { left: '87.5%', top: '25%'   }, // Thân - Dậu
+        '10-11': { left: '87.5%', top: '75%'   }  // Tuất - Hợi
+      };
+      const borderGroups = {};
+      const registerMarker = (pair, type) => {
+        if (!pair || pair.length !== 2) return;
+        const key = `${Math.min(pair[0], pair[1])}-${Math.max(pair[0], pair[1])}`;
+        if (!BORDER_MARKERS_POS[key]) return;
+        if (!borderGroups[key]) borderGroups[key] = [];
+        borderGroups[key].push(type);
+      };
+      registerMarker(chart.meta.tuanPair, 'TUẦN');
+      registerMarker(chart.meta.trietPair, 'TRIỆT');
+
+      Object.entries(borderGroups).forEach(([key, types]) => {
+        const coords = BORDER_MARKERS_POS[key];
+        const marker = document.createElement('div');
+        marker.className = 'tuan-triet-marker';
+        marker.style.left = coords.left;
+        marker.style.top = coords.top;
+        marker.innerHTML = types.map(t =>
+          t === 'TUẦN'
+            ? '<span class="tuan-pill">TUẦN</span>'
+            : '<span class="triet-pill">TRIỆT</span>'
+        ).join('');
+        gridEl.appendChild(marker);
       });
 
       renderLuanGiaiPanel(chart, selectedPalaceChi);
@@ -1876,8 +1953,10 @@
         tuanTrietText += `<p class="text-xs text-slateink">• <strong>Tại đối cung (${doiCung.cungName} - ${doiCung.chiName}):</strong> Có ${doiCung.tuan ? '<strong>Tuần</strong>' : ''}${doiCung.tuan && doiCung.triet ? ' &amp; ' : ''}${doiCung.triet ? '<strong>Triệt</strong>' : ''} làm giảm bớt lực xung chiếu trực tiếp sang bản cung.</p>`;
       }
 
-      const catDesc = p.catTinh.length ? p.catTinh.map(s => `${s.name}${s.vd ? `(${s.vd})` : ''}${s.badge ? ` [${s.badge}]` : ''}`).join(', ') : 'Không có cát tinh nổi bật tọa thủ';
-      const satDesc = p.satTinh.length ? p.satTinh.map(s => `${s.name}${s.vd ? `(${s.vd})` : ''}`).join(', ') : 'Cung thanh tịnh, ít sát tinh xâm phạm';
+      const natalCats = p.catTinh.filter(s => !s.isLuu);
+      const natalSats = p.satTinh.filter(s => !s.isLuu);
+      const catDesc = natalCats.length ? natalCats.map(s => `${s.name}${s.vd ? `(${s.vd})` : ''}${s.badge ? ` [${s.badge}]` : ''}`).join(', ') : 'Không có cát tinh nổi bật tọa thủ';
+      const satDesc = natalSats.length ? natalSats.map(s => `${s.name}${s.vd ? `(${s.vd})` : ''}`).join(', ') : 'Cung thanh tịnh, ít sát tinh xâm phạm';
 
       document.getElementById('lg-content').innerHTML = `
         <div class="bg-ivory p-4 rounded-lg border border-gold-600/30 space-y-2.5">
@@ -2591,6 +2670,7 @@
           #png-export-host .palace-phu-tinh { font-size: 11px !important; line-height: 1.28 !important; }
           #png-export-host .palace-tier-bottom { font-size: 10.5px !important; }
           #png-export-host .thien-ban-center { font-size: 13px !important; padding: 18px !important; }
+          #png-export-host .tuan-pill, #png-export-host .triet-pill { font-size: 10px !important; padding: 2px 7px !important; }
         `;
         exportHost.id = 'png-export-host';
         exportHost.appendChild(exportStyle);
