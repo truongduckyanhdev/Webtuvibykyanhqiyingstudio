@@ -1056,22 +1056,22 @@
     };
 
     // Bảng Vượng Độ Miếu (M), Vượng (V), Đắc (Đ), Bình (B), Hãm (H) chuẩn Tử Vi Nam Phái (Mệnh Lý Thiên Cơ / tuvinamphai.vn)
-    // Mảng 12 phần tử theo Địa Chi: [Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi]
+    // 14 Chính Tinh ánh xạ trực tiếp theo tên Địa Chi (Tý..Hợi); Phụ tinh dùng mảng 12 Địa Chi chuẩn
     const VUONG_DO_SAO = {
-      'Tử Vi':      ['B', 'Đ', 'M', 'B', 'V', 'V', 'M', 'Đ', 'M', 'B', 'V', 'V'],
-      'Thiên Cơ':   ['Đ', 'H', 'Đ', 'V', 'M', 'V', 'M', 'H', 'Đ', 'V', 'M', 'B'],
-      'Thái Dương': ['H', 'H', 'V', 'V', 'V', 'V', 'M', 'Đ', 'B', 'H', 'H', 'H'],
-      'Vũ Khúc':    ['V', 'M', 'V', 'B', 'M', 'B', 'V', 'M', 'V', 'B', 'M', 'B'],
-      'Thiên Đồng': ['V', 'H', 'M', 'Đ', 'B', 'M', 'H', 'H', 'V', 'B', 'B', 'M'],
-      'Liêm Trinh': ['V', 'Đ', 'M', 'H', 'M', 'H', 'V', 'Đ', 'M', 'H', 'M', 'H'],
-      'Thiên Phủ':  ['M', 'M', 'M', 'B', 'V', 'Đ', 'M', 'Đ', 'M', 'B', 'V', 'Đ'],
-      'Thái Âm':    ['M', 'M', 'H', 'H', 'H', 'H', 'H', 'B', 'Đ', 'V', 'V', 'M'],
-      'Tham Lang':  ['H', 'M', 'Đ', 'H', 'V', 'H', 'H', 'M', 'Đ', 'H', 'V', 'H'],
-      'Cự Môn':     ['V', 'H', 'M', 'M', 'H', 'H', 'V', 'H', 'M', 'M', 'H', 'V'],
-      'Thiên Tướng':['V', 'Đ', 'M', 'H', 'V', 'Đ', 'V', 'Đ', 'M', 'H', 'V', 'Đ'],
-      'Thiên Lương':['V', 'Đ', 'V', 'V', 'M', 'H', 'M', 'Đ', 'V', 'H', 'M', 'H'],
-      'Thất Sát':   ['V', 'M', 'M', 'H', 'H', 'B', 'V', 'M', 'M', 'H', 'H', 'B'],
-      'Phá Quân':   ['M', 'V', 'H', 'H', 'Đ', 'H', 'M', 'V', 'H', 'H', 'Đ', 'H'],
+      'Tử Vi':      { Tý:'B', Sửu:'Đ', Dần:'M', Mão:'B', Thìn:'V', Tỵ:'V', Ngọ:'M', Mùi:'Đ', Thân:'M', Dậu:'B', Tuất:'V', Hợi:'V' },
+      'Thiên Cơ':   { Tý:'Đ', Sửu:'H', Dần:'Đ', Mão:'V', Thìn:'M', Tỵ:'V', Ngọ:'M', Mùi:'H', Thân:'Đ', Dậu:'V', Tuất:'M', Hợi:'B' },
+      'Thái Dương': { Tý:'H', Sửu:'H', Dần:'V', Mão:'V', Thìn:'V', Tỵ:'V', Ngọ:'M', Mùi:'Đ', Thân:'B', Dậu:'H', Tuất:'H', Hợi:'H' },
+      'Vũ Khúc':    { Tý:'V', Sửu:'M', Dần:'V', Mão:'B', Thìn:'M', Tỵ:'B', Ngọ:'V', Mùi:'M', Thân:'V', Dậu:'B', Tuất:'M', Hợi:'B' },
+      'Thiên Đồng': { Tý:'V', Sửu:'H', Dần:'M', Mão:'Đ', Thìn:'B', Tỵ:'M', Ngọ:'H', Mùi:'H', Thân:'V', Dậu:'B', Tuất:'B', Hợi:'M' },
+      'Liêm Trinh': { Tý:'V', Sửu:'Đ', Dần:'M', Mão:'H', Thìn:'M', Tỵ:'H', Ngọ:'V', Mùi:'Đ', Thân:'M', Dậu:'H', Tuất:'M', Hợi:'H' },
+      'Thiên Phủ':  { Tý:'M', Sửu:'M', Dần:'M', Mão:'B', Thìn:'V', Tỵ:'Đ', Ngọ:'M', Mùi:'Đ', Thân:'M', Dậu:'B', Tuất:'V', Hợi:'Đ' },
+      'Thái Âm':    { Tý:'M', Sửu:'M', Dần:'H', Mão:'H', Thìn:'H', Tỵ:'H', Ngọ:'H', Mùi:'B', Thân:'Đ', Dậu:'V', Tuất:'V', Hợi:'M' },
+      'Tham Lang':  { Tý:'H', Sửu:'M', Dần:'Đ', Mão:'H', Thìn:'V', Tỵ:'H', Ngọ:'H', Mùi:'M', Thân:'Đ', Dậu:'H', Tuất:'V', Hợi:'H' },
+      'Cự Môn':     { Tý:'V', Sửu:'H', Dần:'M', Mão:'M', Thìn:'H', Tỵ:'H', Ngọ:'V', Mùi:'H', Thân:'M', Dậu:'M', Tuất:'H', Hợi:'V' },
+      'Thiên Tướng':{ Tý:'V', Sửu:'Đ', Dần:'M', Mão:'H', Thìn:'V', Tỵ:'Đ', Ngọ:'V', Mùi:'Đ', Thân:'M', Dậu:'H', Tuất:'V', Hợi:'Đ' },
+      'Thiên Lương':{ Tý:'V', Sửu:'Đ', Dần:'V', Mão:'V', Thìn:'M', Tỵ:'H', Ngọ:'M', Mùi:'Đ', Thân:'V', Dậu:'H', Tuất:'M', Hợi:'H' },
+      'Thất Sát':   { Tý:'V', Sửu:'M', Dần:'M', Mão:'H', Thìn:'H', Tỵ:'B', Ngọ:'V', Mùi:'M', Thân:'M', Dậu:'H', Tuất:'H', Hợi:'B' },
+      'Phá Quân':   { Tý:'M', Sửu:'V', Dần:'H', Mão:'H', Thìn:'Đ', Tỵ:'H', Ngọ:'M', Mùi:'V', Thân:'H', Dậu:'H', Tuất:'Đ', Hợi:'H' },
       'Văn Xương':  ['Đ', 'M', 'H', 'Đ', 'Đ', 'M', 'H', 'Đ', 'Đ', 'M', 'H', 'Đ'],
       'Văn Khúc':   ['Đ', 'M', 'H', 'Đ', 'Đ', 'M', 'H', 'Đ', 'Đ', 'M', 'H', 'Đ'],
       'Tả Phù':     ['V', 'M', 'V', 'Đ', 'M', 'Đ', 'V', 'M', 'Đ', 'Đ', 'M', 'Đ'],
@@ -1282,7 +1282,8 @@
       function addStar(chi, name, group, badge = '') {
         let p = palaces[mod12(chi)];
         let hanh = SAO_NGU_HANH[name] || 'Thổ';
-        let vd = VUONG_DO_SAO[name] ? VUONG_DO_SAO[name][mod12(chi)] : '';
+        let vdTable = VUONG_DO_SAO[name];
+        let vd = vdTable ? (Array.isArray(vdTable) ? vdTable[mod12(chi)] : (vdTable[p.chiName] || '')) : '';
         let starObj = { name, hanh, vd, badge };
         if (group === 'chinh') p.chinhTinh.push(starObj);
         else if (group === 'cat') p.catTinh.push(starObj);
