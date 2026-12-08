@@ -543,23 +543,23 @@
         </div>
       </div>
 
-      <!-- BẢNG LUẬN GIẢI CHUYÊN SÂU THEO MỆNH LÝ THIÊN CƠ (4 PHẦN) -->
+      <!-- BẢNG LUẬN GIẢI CHUYÊN SÂU THEO MỆNH LÝ THIÊN CƠ (5 PHẦN) -->
       <div id="luan-giai-panel" class="bg-cream border-2 border-gold-600/50 rounded-xl p-4 sm:p-6 shadow-md space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-gold-600/35 pb-4">
           <div>
-            <span class="text-xs uppercase tracking-widest text-gold-700 font-bold">Mệnh Lý Thiên Cơ — Pháp Luận Chuyên Sâu Nam Phái</span>
-            <h3 id="lg-title" class="font-serif-title text-lg sm:text-xl font-bold text-navy-900 mt-0.5">Luận Giải Cung Mệnh</h3>
+            <span class="text-xs uppercase tracking-widest text-amberdeep font-bold">Mệnh Lý Thiên Cơ — Pháp Luận Chuyên Sâu Nam Phái</span>
+            <h3 id="lg-title" class="font-serif-title text-lg sm:text-xl font-bold text-[#0f172a] mt-0.5">Luận Giải Cung Mệnh</h3>
             <div id="lg-tamphuong-badges" class="flex flex-wrap gap-1.5 text-xs mt-2"></div>
           </div>
           <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
-            <button type="button" id="btn-full-report" class="px-3.5 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-gold-400 border border-gold-500 text-xs font-serif-title font-bold tracking-wide shadow transition cursor-pointer">
-              Xuất Bản Luận Giải Đầy Đủ (12 Cung + Vận Hạn)
+            <button type="button" id="btn-full-report" class="px-3.5 py-2 rounded-lg bg-[#0f172a] hover:bg-navy-800 text-gold-400 border border-gold-500 text-xs font-serif-title font-bold tracking-wide shadow transition cursor-pointer">
+              Xem Luận Giải Toàn Bộ 12 Cung
             </button>
           </div>
         </div>
 
         <!-- Thanh Trượt Tra Cứu Nhanh Năm Xem Hạn (1 → 100 Tuổi) -->
-        <div class="bg-navy-900 text-ivory rounded-xl border border-gold-600/60 p-3.5 sm:p-4 space-y-2.5 no-print">
+        <div class="bg-[#0f172a] text-ivory rounded-xl border border-gold-600/60 p-3.5 sm:p-4 space-y-2.5 no-print">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-serif-title font-bold text-xs sm:text-sm text-gold-400 tracking-wide">TRA CỨU NHANH VẬN HẠN (1 – 100 TUỔI)</span>
@@ -583,10 +583,13 @@
         </div>
 
         <!-- Nhận diện Nhanh Cách Cục Lớn -->
-        <div id="lg-cachcuc" class="bg-ivory border border-gold-600/40 rounded-xl p-4"></div>
+        <div id="lg-cachcuc" class="bg-[#faf8f5] border border-gold-600/40 rounded-xl p-4"></div>
 
-        <!-- 4 Thẻ Luận Giải Chuyên Sâu -->
+        <!-- 5 Thẻ Luận Giải Chuyên Sâu Cung Vị -->
         <div id="lg-content" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-sm leading-relaxed"></div>
+
+        <!-- Khối Dự Báo Vận Hạn Đại Hạn & Tiểu Hạn / Lưu Niên -->
+        <div id="lg-vanhan"></div>
       </div>
 
       <!-- MODAL BÁO CÁO LUẬN GIẢI ĐẦY ĐỦ (12 CUNG + ĐẠI HẠN + LƯU NIÊN) -->
@@ -1742,19 +1745,24 @@
         });
       }
 
-      // Nhật Nguyệt Tịnh Minh / Nhật Nguyệt Hội Chiếu
+      // Nhật Nguyệt Tịnh Minh / Phản Bối / Hội Chiếu
       let sunPalace = [p, doiCung, th1, th2].find(item => item.chinhTinh.some(s => s.name === 'Thái Dương'));
       let moonPalace = [p, doiCung, th1, th2].find(item => item.chinhTinh.some(s => s.name === 'Thái Âm'));
       if (sunPalace && moonPalace) {
         let sunStar = sunPalace.chinhTinh.find(s => s.name === 'Thái Dương');
         let moonStar = moonPalace.chinhTinh.find(s => s.name === 'Thái Âm');
         let bothBright = ['M', 'V', 'Đ'].includes(sunStar.vd) && ['M', 'V', 'Đ'].includes(moonStar.vd);
+        let bothDim = sunStar.vd === 'H' && moonStar.vd === 'H';
         cachCucs.push({
-          title: bothBright ? 'Cách Cục: Nhật Nguyệt Tịnh Minh (Âm Dương Thuận Sáng)' : 'Cách Cục: Nhật Nguyệt Hội Chiếu',
-          type: bothBright ? 'good' : 'special',
+          title: bothBright
+            ? 'Cách Cục: Nhật Nguyệt Tịnh Minh (Âm Dương Thuận Sáng)'
+            : (bothDim ? 'Cách Cục: Nhật Nguyệt Phản Bối (Âm Dương Lạc Hãm)' : 'Cách Cục: Nhật Nguyệt Hội Chiếu'),
+          type: bothBright ? 'good' : (bothDim ? 'warn' : 'special'),
           desc: bothBright
             ? `Thái Dương (${sunStar.vd} tại ${sunPalace.chiName}) và Thái Âm (${moonStar.vd} tại ${moonPalace.chiName}) đều sáng sủa hội chiếu Tam Phương. Chủ về thông minh mẫn tiệp, quang minh lỗi lạc, phúc lộc và danh vọng song toàn.`
-            : `Thái Dương (${sunStar.vd} tại ${sunPalace.chiName}) và Thái Âm (${moonStar.vd} tại ${moonPalace.chiName}) cùng hội chiếu Tam Phương. Khi một hoặc hai sao ở thế Hãm/Bình, cần Tứ Hóa tốt (Khoa/Quyền/Lộc) hoặc Tuần/Triệt trợ sáng để phát huy tài năng.`
+            : bothDim
+              ? `Thái Dương (${sunStar.vd} tại ${sunPalace.chiName}) và Thái Âm (${moonStar.vd} tại ${moonPalace.chiName}) cùng rơi vào thế Hãm (Nhật Nguyệt Phản Bối). Dễ vất vả, duyên cha mẹ/tình cảm hoặc công danh hay trắc trở buổi đầu; rất cần Tuần/Triệt hoặc Khoa Quyền Lộc soi sáng để phản vi kỳ cách.`
+              : `Thái Dương (${sunStar.vd} tại ${sunPalace.chiName}) và Thái Âm (${moonStar.vd} tại ${moonPalace.chiName}) cùng hội chiếu Tam Phương. Khi một sao chưa đắc vượng, cần Tứ Hóa tốt (Khoa/Quyền/Lộc) hoặc Tuần/Triệt trợ sáng để phát huy tài năng.`
         });
       }
 
@@ -2171,43 +2179,306 @@
     }
 
     const VD_LABELS = {
-      'M': { label: 'Miếu Địa (M)', tone: 'bg-jade/15 text-jade border-jade/30', note: 'Sáng rực rỡ, phát huy trọn vẹn cát tính và năng lực sở trường.' },
-      'V': { label: 'Vượng Địa (V)', tone: 'bg-jade/10 text-jade border-jade/25', note: 'Khí lực dồi dào, vững vàng và nhiều thuận lợi phát triển.' },
-      'Đ': { label: 'Đắc Địa (Đ)', tone: 'bg-gold-500/15 text-gold-700 border-gold-600/35', note: 'Ổn định, đủ lực hoàn thành tốt vai trò của tinh đẩu.' },
-      'B': { label: 'Bình Hòa (B)', tone: 'bg-navy-900/5 text-navy-900 border-navy-900/20', note: 'Trung tính, tốt hay xấu phụ thuộc lớn vào phụ tinh và Tứ Hóa.' },
-      'H': { label: 'Hãm Địa (H)', tone: 'bg-plum/10 text-plum border-plum/30', note: 'Suy yếu, dễ gặp trở ngại hoặc biến động; cần cát tinh hay Tuần/Triệt chế hóa.' }
+      'M': { label: 'Miếu Địa (M)', tone: 'bg-jade/15 text-jade border-jade/30', note: 'Sáng rực rỡ, phát huy trọn vẹn cát tính, uy lực và sở trường chuyên biệt của tinh đẩu.' },
+      'V': { label: 'Vượng Địa (V)', tone: 'bg-jade/10 text-jade border-jade/25', note: 'Khí lực dồi dào, vững vàng, dễ thu hút cơ hội và tạo dựng thành quả thực tế.' },
+      'Đ': { label: 'Đắc Địa (Đ)', tone: 'bg-gold-500/15 text-[#b45309] border-gold-600/35', note: 'Ổn định, đủ lực hoàn thành vai trò tốt đẹp của tinh đẩu nếu biết kiên trì bồi đắp.' },
+      'B': { label: 'Bình Hòa (B)', tone: 'bg-[#0f172a]/5 text-[#0f172a] border-[#0f172a]/20', note: 'Trung tính, cát hay hung tùy thuộc lớn vào phụ tinh hội hợp, Tứ Hóa và Tuần/Triệt.' },
+      'H': { label: 'Hãm Địa (H)', tone: 'bg-plum/10 text-plum border-plum/30', note: 'Khí lực suy giảm, dễ phát sinh trở ngại hoặc biến động; cần cát tinh hay Tuần/Triệt chế hóa.' }
     };
 
     const PALACE_TOPICS = {
-      'MỆNH': 'Chủ về bản tính, khí chất bẩm sinh, năng lực tự thân, tư duy cốt lõi và tổng quan vận mệnh trọn đời.',
+      'MỆNH': 'Chủ về bản tính, khí chất bẩm sinh, năng lực tự thân, tư duy cốt lõi, diện mạo và tổng quan đường đời.',
       'PHỤ MẪU': 'Chủ về cha mẹ, bậc trưởng thượng, cấp trên trực tiếp, nếp gia phong và sự che chở từ gia đình.',
-      'PHÚC ĐỨC': 'Chủ về phúc phần dòng họ, đời sống tinh thần, tâm linh, âm phần tổ tiên và sự an lạc hậu vận.',
+      'PHÚC ĐỨC': 'Chủ về phúc phần dòng họ, đời sống tinh thần, tâm linh, âm phần tổ tiên, thọ yểu và sự an lạc hậu vận.',
       'ĐIỀN TRẠCH': 'Chủ về nhà cửa, đất đai, bất động sản, môi trường cư trú, gia sản tích lũy và nơi làm việc ổn định.',
-      'QUAN LỘC': 'Chủ về công danh, sự nghiệp, chức vị, định hướng nghề nghiệp và khả năng thăng tiến chuyên môn.',
+      'QUAN LỘC': 'Chủ về công danh, sự nghiệp, chức vị, định hướng nghề nghiệp, phương thức làm việc và khả năng thăng tiến.',
       'BỘC DỊCH': 'Chủ về bạn bè, đồng nghiệp, cộng sự, nhân viên cấp dưới, học trò và mạng lưới nhân duyên hỗ trợ.',
-      'THIÊN DI': 'Chủ về xuất ngoại, đi lại, môi trường giao tiếp xã hội bên ngoài, cơ hội lập nghiệp phương xa.',
-      'TẬT ÁCH': 'Chủ về thể trạng sức khỏe, cơ quan dễ suy yếu, tai ách tiềm ẩn và khả năng hóa giải bệnh tật.',
-      'TÀI BẠCH': 'Chủ về tiền bạc, nguồn thu nhập, phương thức kiếm tiền, khả năng tích lũy và quản trị tài chính.',
+      'THIÊN DI': 'Chủ về xuất ngoại, đi lại, môi trường giao tiếp xã hội bên ngoài, quý nhân phương xa và cơ hội phát triển.',
+      'TẬT ÁCH': 'Chủ về thể trạng sức khỏe, cơ quan dễ suy yếu, tai ách tiềm ẩn và khả năng phòng tránh, giải trừ bệnh tật.',
+      'TÀI BẠCH': 'Chủ về tiền bạc, nguồn thu nhập, phương thức kiếm tiền, khả năng tích lũy và bản lĩnh quản trị tài chính.',
       'TỬ NỮ': 'Chủ về con cái, duyên sinh nở, mối quan hệ giữa cha mẹ với con cái, học trò thân cận và hậu duệ.',
-      'PHU THÊ': 'Chủ về hôn nhân, nhân duyên tình cảm, đặc điểm người phối ngẫu và mức độ hòa hợp gia đạo.',
+      'PHU THÊ': 'Chủ về hôn nhân, nhân duyên tình cảm, đặc điểm người phối ngẫu, mức độ hòa hợp và duyên nợ vợ chồng.',
       'HUYNH ĐỆ': 'Chủ về anh chị em ruột thịt, bạn hữu tâm giao đồng trang lứa và sự tương trợ ngang hàng.'
     };
 
+    const TRANG_SINH_12_INFO = {
+      'Tràng Sinh': {
+        group: 'Vượng Phát',
+        tone: 'bg-jade/15 text-jade border-jade/30',
+        desc: 'Khí lực sinh sôi nảy nở như mầm non vươn lên. Chủ sự khởi sắc, sức sống bền bỉ, dễ mở mang cơ hội mới và được phúc ấm nâng đỡ.'
+      },
+      'Quan Đới': {
+        group: 'Vượng Phát',
+        tone: 'bg-jade/15 text-jade border-jade/30',
+        desc: 'Khí lực đang trưởng thành mạnh mẽ, tượng trưng cho việc đội mũ mặc áo vào đời. Chủ ý chí cầu tiến, ưa danh vị, dễ tạo dấu ấn học vấn và nghề nghiệp.'
+      },
+      'Lâm Quan': {
+        group: 'Vượng Phát',
+        tone: 'bg-jade/15 text-jade border-jade/30',
+        desc: 'Khí lực sung mãn, tự chủ và vững vàng. Chủ năng lực gánh vác trọng trách, làm việc bài bản, dễ nắm quyền hành hoặc tự lập thành công.'
+      },
+      'Đế Vượng': {
+        group: 'Vượng Phát',
+        tone: 'bg-jade/15 text-jade border-jade/30',
+        desc: 'Đỉnh cao cực thịnh của Vòng Tràng Sinh. Chủ khí phách lớn, năng lượng dồi dào và khả năng gặt hái thành tựu rực rỡ (chỉ cần giữ sự khiêm nhường tránh thái quá).'
+      },
+      'Mộc Dục': {
+        group: 'Biến Động',
+        tone: 'bg-gold-500/15 text-[#b45309] border-gold-600/35',
+        desc: 'Tượng trưng cho sự tắm gội, làm mới nhưng dễ dao động. Chủ tính cách nhạy cảm, có duyên đào hoa hoặc thẩm mỹ, song hoàn cảnh thường hay thay đổi, khó ổn định sớm.'
+      },
+      'Thai': {
+        group: 'Ấp Ủ',
+        tone: 'bg-gold-500/15 text-[#b45309] border-gold-600/35',
+        desc: 'Khí lực ở trạng thái phôi thai, ấp ủ ý tưởng và tiềm năng mới. Dễ nảy sinh dự định hoặc nhân duyên bất ngờ, nhưng nền tảng còn non, cần thời gian nuôi dưỡng.'
+      },
+      'Dưỡng': {
+        group: 'Ấp Ủ',
+        tone: 'bg-gold-500/15 text-[#b45309] border-gold-600/35',
+        desc: 'Khí lực tích tụ và nuôi dưỡng âm thầm. Chủ sự cẩn trọng, biết chăm chút bồi đắp thực lực, càng kiên nhẫn tích lũy lâu dài càng thu kết quả vững chắc.'
+      },
+      'Suy': {
+        group: 'Thu Liễm',
+        tone: 'bg-plum/10 text-plum border-plum/30',
+        desc: 'Khí lực bắt đầu thu liễm, giảm độ bốc đồng bên ngoài. Thích hợp giữ thế thủ an toàn, làm việc theo chiều sâu hơn là phô trương mở rộng ồ ạt.'
+      },
+      'Bệnh': {
+        group: 'Thu Liễm',
+        tone: 'bg-plum/10 text-plum border-plum/30',
+        desc: 'Khí lực suy yếu bề mặt, dễ hao tổn tâm sức, lo nghĩ hoặc nhạy cảm về thể chất. Cần chú ý điều độ nhịp sống và tránh ôm đồm quá sức.'
+      },
+      'Tử': {
+        group: 'Thu Liễm',
+        tone: 'bg-plum/10 text-plum border-plum/30',
+        desc: 'Khí lực trầm lắng, hướng nội sâu sắc và nặng về suy tư. Bề nổi thiếu sự linh hoạt bứt phá, nhưng lại thuận cho nghiên cứu, chiêm nghiệm và giữ chữ tín.'
+      },
+      'Mộ': {
+        group: 'Thu Liễm / Tích Tụ',
+        tone: 'bg-gold-500/15 text-[#b45309] border-gold-600/35',
+        desc: 'Khí lực thu tàng vào kho cất giữ. Thường biểu hiện sự kín đáo, chắt chiu nội lực; riêng khi đóng tại Tài Bạch hoặc Điền Trạch lại là cách Nhập Mộ Khố rất tốt cho tích sản.'
+      },
+      'Tuyệt': {
+        group: 'Thu Liễm / Chuyển Hóa',
+        tone: 'bg-plum/10 text-plum border-plum/30',
+        desc: 'Khí lực cạn ở chu kỳ cũ để chuẩn bị chuyển sang chu kỳ mới. Dễ có sự dứt khoát, đổi hướng hoặc gián đoạn nếu gặp thêm Chính tinh Hãm hay Không Kiếp.'
+      }
+    };
+
     const CHINH_TINH_BRIEF = {
-      'Tử Vi': 'Đế tinh chủ quyền uy, bao dung, định hướng lãnh đạo và khả năng chế hóa hung tinh.',
-      'Thiên Cơ': 'Thiện tinh chủ trí tuệ, mưu lược, sự khéo léo, khả năng phân tích và xoay chuyển tình thế.',
-      'Thái Dương': 'Quý tinh chủ quang minh, danh vọng, sự cống hiến, cha/nam giới và uy tín xã hội.',
-      'Vũ Khúc': 'Tài tinh chủ quyết đoán, hành động thực tế, quản lý tiền bạc và tính kỷ luật cao.',
-      'Thiên Đồng': 'Phúc tinh chủ ôn hòa, nghệ thuật, nhân hậu, sự hưởng thụ và khả năng đổi mới nhẹ nhàng.',
+      'Tử Vi': 'Đế tinh chủ quyền uy, bao dung, định hướng lãnh đạo và năng lực chế hóa hung tinh.',
+      'Thiên Cơ': 'Thiện tinh chủ trí tuệ, mưu lược, sự khéo léo, phân tích nhanh và khả năng xoay chuyển tình thế.',
+      'Thái Dương': 'Quý tinh chủ quang minh, danh vọng, sự cống hiến, hình tượng cha/nam giới và uy tín xã hội.',
+      'Vũ Khúc': 'Tài tinh chủ quyết đoán, hành động thực tế, quản trị tiền bạc và kỷ luật thép.',
+      'Thiên Đồng': 'Phúc tinh chủ ôn hòa, nghệ thuật, nhân hậu, sự hưởng thụ và đổi mới mềm mại.',
       'Liêm Trinh': 'Tù tinh kiêm thứ đào hoa, chủ nguyên tắc, chính trị, giao tế và sự thanh liêm (kỵ hãm).',
-      'Thiên Phủ': 'Lệnh tinh kho tàng, chủ tích lũy bền vững, sự điềm tĩnh, bảo toàn tài lộc và uy tín.',
+      'Thiên Phủ': 'Lệnh tinh kho tàng, chủ tích lũy bền vững, điềm tĩnh, bảo toàn tài lộc và chữ tín.',
       'Thái Âm': 'Phú tinh chủ điền sản, tài phú tích lũy, nội tâm tinh tế, mẹ/nữ giới và nghệ thuật.',
-      'Tham Lang': 'Đào hoa chính tinh chủ khát vọng, đa tài, ngoại giao rộng và duyên với huyền học.',
+      'Tham Lang': 'Đào hoa chính tinh chủ khát vọng, đa tài, ngoại giao rộng và duyên sâu với huyền học.',
       'Cự Môn': 'Ám tinh chủ ngôn luận, biện bác, nghiên cứu chuyên sâu (sáng thì hùng biện, tối dễ thị phi).',
-      'Thiên Tướng': 'Ấn tinh chủ phò tá, trung hậu, giữ chữ tín, diện mạo đoan trang và công bằng.',
+      'Thiên Tướng': 'Ấn tinh chủ phò tá, trung hậu, trọng chữ tín, diện mạo đoan trang và công bằng.',
       'Thiên Lương': 'Ấm tinh kiêm thọ tinh, chủ che chở, y dược, giáo dục, thanh cao và giải ách cứu nguy.',
-      'Thất Sát': 'Tướng tinh chủ uy dũng, độc lập, khai phá táo bạo, nghị lực kiên cường vượt sóng gió.',
-      'Phá Quân': 'Hao tinh chủ tiên phong phá cũ lập mới, cải cách mạnh mẽ và bước ngoặt lớn.'
+      'Thất Sát': 'Tướng tinh chủ uy dũng, độc lập, khai phá táo bạo, nghị lực vượt sóng gió.',
+      'Phá Quân': 'Hao tinh chủ tiên phong phá cũ lập mới, cải cách mạnh mẽ và tạo bước ngoặt lớn.'
+    };
+
+    // Bảng luận giải chuyên biệt 14 Chính Tinh x 12 Cung Vị theo chuẩn Tử Vi Nam Phái
+    const STAR_PALACE_INSIGHT = {
+      'Tử Vi': {
+        'MỆNH': 'Chủ khí chất tôn quý, tự trọng cao, có tố chất thủ lĩnh, thích tự chủ và biết bao dung nâng đỡ người khác.',
+        'PHỤ MẪU': 'Cha mẹ có uy tín, nề nếp gia phong vững vàng; dễ nhận được sự chỉ dẫn hoặc che chở từ bậc trưởng thượng có vị thế.',
+        'PHÚC ĐỨC': 'Dòng họ có truyền thống danh giá, tinh thần hướng thiện, tâm tính đĩnh đạc và hậu vận an nhàn.',
+        'ĐIỀN TRẠCH': 'Dễ sở hữu nhà cửa khang trang, vị trí đẹp hoặc đất đai có giá trị bền vững theo thời gian.',
+        'QUAN LỘC': 'Rất hợp giữ cương vị quản lý, lãnh đạo, điều hành hệ thống lớn hoặc làm việc trong cơ quan uy tín.',
+        'BỘC DỊCH': 'Bạn bè, cấp dưới thường là người có năng lực hoặc địa vị, nhưng bản thân nên tránh quá gia trưởng khi giao việc.',
+        'THIÊN DI': 'Ra ngoài dễ được kính trọng, hay gặp quý nhân có chức quyền và thuận lợi trong môi trường đẳng cấp.',
+        'TẬT ÁCH': 'Tử Vi có khả năng giải ách mạnh mẽ; khi mắc bệnh dễ gặp thầy hay thuốc tốt, chủ yếu lưu ý tỳ vị hoặc huyết áp.',
+        'TÀI BẠCH': 'Tài chính vững vàng, kiếm tiền bằng uy tín, chức vị hoặc điều phối nguồn lực lớn hơn là lao động tay chân.',
+        'TỬ NỮ': 'Con cái có chí khí, hiếu thảo và dễ thành đạt; gia đạo chú trọng dạy con theo nề nếp, kỷ cương.',
+        'PHU THÊ': 'Bạn đời thường chín chắn, có bản lĩnh hoặc địa vị nhất định; hôn nhân cần tôn trọng cái tôi của nhau.',
+        'HUYNH ĐỆ': 'Anh chị em có người thành đạt, chững chạc, tuy nhiên mỗi người thường có cá tính độc lập riêng.'
+      },
+      'Thiên Cơ': {
+        'MỆNH': 'Tư duy nhanh nhạy, giàu mưu lược, giỏi lập kế hoạch, thích học hỏi nhưng tâm trí hay suy tính nhiều.',
+        'PHỤ MẪU': 'Cha mẹ thông minh, khéo léo, cởi mở về tư tưởng; quan hệ gia đình dựa nhiều vào sự thấu hiểu và trao đổi.',
+        'PHÚC ĐỨC': 'Đầu óc tinh anh, ưa tìm tòi triết lý hoặc huyền học; dòng họ có nhiều người làm chuyên môn, trí thức.',
+        'ĐIỀN TRẠCH': 'Nơi ở thường có sự thay đổi, sửa sang hoặc liên quan đến yếu tố cơ khí, công nghệ, không gian làm việc trí óc.',
+        'QUAN LỘC': 'Thế mạnh về tham mưu, chiến lược, công nghệ, giáo dục, truyền thông hoặc các nghề đòi hỏi biến hóa linh hoạt.',
+        'BỘC DỊCH': 'Dễ kết giao với người thông minh, giỏi chuyên môn nhưng nhân sự cộng tác có xu hướng hay thay đổi.',
+        'THIÊN DI': 'Ra ngoài thích ứng nhanh, xoay xở khéo léo, hợp đi xa giao lưu học thuật hoặc công tác lưu động.',
+        'TẬT ÁCH': 'Cần chú ý hệ thần kinh, mất ngủ do suy nghĩ nhiều, gan mật hoặc các khớp tay chân.',
+        'TÀI BẠCH': 'Kiếm tiền bằng chất xám, sự nhạy bén và luân chuyển linh hoạt; thu nhập đến từ nhiều ý tưởng hoặc nguồn phụ.',
+        'TỬ NỮ': 'Con cái thông minh, lanh lợi, hiếu động; dễ sinh con muộn hoặc nuôi dạy theo hướng hiện đại.',
+        'PHU THÊ': 'Người phối ngẫu khéo léo, nhanh nhẹn, thường trẻ trung hơn tuổi hoặc có sự chênh lệch tuổi tác/tư duy linh hoạt.',
+        'HUYNH ĐỆ': 'Anh chị em thông minh, giỏi xoay xở, nhưng mỗi người hay bận rộn hoặc lập nghiệp ở nơi khác nhau.'
+      },
+      'Thái Dương': {
+        'MỆNH': 'Tính cách thẳng thắn, nhiệt thành, giàu tinh thần cống hiến; sáng địa thì danh vọng rạng rỡ, hãm địa thì hay lao tâm.',
+        'PHỤ MẪU': 'Ảnh hưởng lớn từ người cha; nếu Thái Dương sáng thì cha khỏe mạnh có danh, nếu hãm cần quan tâm sức khỏe của cha.',
+        'PHÚC ĐỨC': 'Tâm hồn phóng khoáng, hay nghĩ cho đại cuộc; khi sáng địa dòng họ rạng danh, khi hãm dễ vất vả lo toan cho họ hàng.',
+        'ĐIỀN TRẠCH': 'Thích nhà cửa thoáng đãng, nhiều ánh sáng tự nhiên; sáng địa dễ có bất động sản tốt và giá trị thanh khoản cao.',
+        'QUAN LỘC': 'Rất thuận lợi cho công danh, ngoại giao, chính trị, truyền thông, giáo dục và các vị trí đại diện công chúng.',
+        'BỘC DỊCH': 'Dễ kết giao rộng rãi, hay giúp đỡ bạn bè nhưng cần tránh ôm đồm chịu thiệt vì nể nang.',
+        'THIÊN DI': 'Xuất ngoại hoặc làm việc với môi trường quốc tế, cộng đồng lớn càng dễ tỏa sáng và tạo dựng uy tín.',
+        'TẬT ÁCH': 'Cần lưu ý thị lực (mắt), tim mạch, huyết áp và tình trạng hao tổn khí lực do làm việc quá sức.',
+        'TÀI BẠCH': 'Tiền bạc gắn liền với danh tiếng và uy tín; thích tiêu tiền rộng rãi cho quan hệ xã hội hơn là tích cóp kín kẽ.',
+        'TỬ NỮ': 'Dễ có duyên với con trai hoặc con cái tính cách quang minh, năng động, có chí hướng xã hội.',
+        'PHU THÊ': 'Bạn đời năng động, ngay thẳng, có tinh thần trách nhiệm (đặc biệt tốt cho nữ mệnh nếu Thái Dương sáng).',
+        'HUYNH ĐỆ': 'Anh chị em sống bộc trực, hay giúp đỡ lẫn nhau, nếu Thái Dương sáng thì anh em có người hiển đạt.'
+      },
+      'Vũ Khúc': {
+        'MỆNH': 'Chủ tính cách cương nghị, thực tế, quyết đoán, trọng chữ tín và có năng lực hành động, quản lý tài chính sắc bén.',
+        'PHỤ MẪU': 'Cha mẹ nghiêm khắc, thực tế, tự lực cánh sinh cao; tình cảm gia đình ít lời ngọt ngào nhưng vững chắc.',
+        'PHÚC ĐỨC': 'Tư duy thực dụng, mạnh mẽ; dòng họ trọng kỷ cương, người trong họ thường tự lập bươn chải làm kinh tế.',
+        'ĐIỀN TRẠCH': 'Rất có duyên tích lũy nhà đất, kho bãi hoặc bất động sản thương mại bằng thực lực tài chính tự thân.',
+        'QUAN LỘC': 'Hợp tài chính, ngân hàng, đầu tư, kỹ thuật chính xác, quân đội/an ninh hoặc tự điều hành doanh nghiệp.',
+        'BỘC DỊCH': 'Làm việc rõ ràng sòng phẳng với cộng sự; ít bạn tâm giao thân thiết nhưng trọng chất lượng và hiệu quả.',
+        'THIÊN DI': 'Ra ngoài lăn xả, chủ động tìm kiếm cơ hội kinh doanh và dễ tạo dựng chỗ đứng bằng thực lực.',
+        'TẬT ÁCH': 'Lưu ý hệ hô hấp (phổi), xương khớp, răng miệng hoặc chấn thương kim khí nếu gặp Kình/Đà/Hình.',
+        'TÀI BẠCH': 'Chính tinh đắc cách nhất tại cung Tài: tài vận mạnh, dám quyết đoán đầu tư và biết cách sinh lời thực tế.',
+        'TỬ NỮ': 'Con cái cứng cỏi, độc lập sớm; thường ít con hoặc khoảng cách thế hệ hơi nghiêm khắc, cần tăng sự mềm mỏng.',
+        'PHU THÊ': 'Dễ kết hôn muộn hoặc bạn đời có cá tính mạnh, độc lập tài chính; nên tiết chế sự cứng nhắc để giữ hòa khí.',
+        'HUYNH ĐỆ': 'Anh chị em tính khí thẳng thắn, tự lập riêng rẽ, ít phụ thuộc kinh tế vào nhau.'
+      },
+      'Thiên Đồng': {
+        'MỆNH': 'Tâm tính hiền hòa, nhân hậu, giàu cảm xúc nghệ thuật, thích cuộc sống an yên và dễ được phúc tinh che chở.',
+        'PHỤ MẪU': 'Cha mẹ hiền lành, thương con, gia đình ấm áp; thường ít áp lực khắt khe từ bậc sinh thành.',
+        'PHÚC ĐỨC': 'Phúc khí dồi dào, tinh thần lạc quan, biết hưởng thụ giá trị tinh thần và hay gặp may mắn hóa giải rủi ro.',
+        'ĐIỀN TRẠCH': 'Nhà cửa dễ thay đổi từ nhỏ tới lớn dần, không gian sống thiên về tiện nghi, gần cây xanh hoặc sông nước.',
+        'QUAN LỘC': 'Hợp nghề sáng tạo, dịch vụ, giáo dục, y tế cộng đồng, du lịch, nghệ thuật hoặc công việc ít cạnh tranh khốc liệt.',
+        'BỘC DỊCH': 'Bạn bè hòa nhã, dễ gần, thích giao lưu vui vẻ nhưng đôi khi thiếu sự sàng lọc khắt khe.',
+        'THIÊN DI': 'Ra ngoài được nhiều người quý mến, dễ gặp may mắn tự nhiên và có cơ hội chuyển đổi môi trường sống tốt hơn.',
+        'TẬT ÁCH': 'Phúc tinh giải ách khá tốt; chủ yếu lưu tâm tiêu hóa, tăng cân hoặc sự uể oải thiếu vận động.',
+        'TÀI BẠCH': 'Kiếm tiền từ nghề dịch vụ, nghệ thuật, phúc lợi hoặc thu nhập đều đặn nhẹ nhàng; không thích tranh đoạt gắt gao.',
+        'TỬ NỮ': 'Có duyên sinh con dễ thương, hiếu thuận, gần gũi với cha mẹ; không khí gia đình nhiều tiếng cười.',
+        'PHU THÊ': 'Bạn đời hiền hòa, tình cảm, trọng đời sống tinh thần; nếu hãm địa cần tránh tâm lý cả thèm chóng chán.',
+        'HUYNH ĐỆ': 'Anh chị em hòa thuận, giàu tình cảm, thường quan tâm chia sẻ với nhau trong đời sống.'
+      },
+      'Liêm Trinh': {
+        'MỆNH': 'Khí chất sắc sảo, nguyên tắc, tự tôn mạnh, giỏi tổ chức và giao tế; sáng thì liêm chính quyền uy, hãm dễ vướng thị phi.',
+        'PHỤ MẪU': 'Cha mẹ nghiêm minh, có cá tính mạnh; dễ có khoảng cách quan điểm nếu thiếu sao hòa giải.',
+        'PHÚC ĐỨC': 'Nội tâm sâu sắc nhưng hay tự đặt tiêu chuẩn cao cho bản thân; cần giữ tâm bình an tránh cố chấp.',
+        'ĐIỀN TRẠCH': 'Nhà cửa thường gần nơi làm việc, cơ quan hành chính hoặc có nhiều thiết bị điện/kim loại; dễ đổi chỗ ở trước khi an cư.',
+        'QUAN LỘC': 'Rất hợp quản trị, pháp lý, thanh tra, chính trị, công nghệ hoặc thiết kế mỹ thuật (nhờ tính thứ đào hoa).',
+        'BỘC DỊCH': 'Quan hệ xã giao rộng, nhiều đối tác quyền lực hoặc sắc sảo nhưng cần giữ ranh giới minh bạch để tránh thị phi.',
+        'THIÊN DI': 'Ra ngoài linh hoạt ngoại giao, dễ thu hút sự chú ý; cần tuân thủ chặt chẽ quy tắc pháp lý khi giao dịch.',
+        'TẬT ÁCH': 'Lưu ý huyết áp, tim mạch, máu huyết, viêm nhiễm hoặc các bệnh mãn tính khó chẩn đoán nếu hãm địa.',
+        'TÀI BẠCH': 'Kiếm tiền nhanh nhạy qua đấu thầu, cạnh tranh, ngoại giao hoặc pháp chế; cần tránh đầu tư mạo hiểm thiếu minh bạch.',
+        'TỬ NỮ': 'Con cái thông minh, cá tính mạnh, có tố chất nghệ thuật hoặc lãnh đạo; cần dạy con sự mềm dẻo.',
+        'PHU THÊ': 'Tình cảm nồng nhiệt nhưng nhiều thử thách do cái tôi cao và tính đào hoa ngầm; rất hợp muộn lập gia đình.',
+        'HUYNH ĐỆ': 'Anh chị em có cá tính riêng rõ rệt, dễ bất đồng nhỏ nếu làm ăn chung nên cần phân định rành mạch.'
+      },
+      'Thiên Phủ': {
+        'MỆNH': 'Phong thái đĩnh đạc, điềm tĩnh, trọng chữ tín, giỏi giữ gìn và quản lý tài sản, có năng lực ổn định đại cục.',
+        'PHỤ MẪU': 'Cha mẹ khá giả, đôn hậu, có nền tảng tích lũy tốt và tạo chỗ dựa vật chất lẫn tinh thần vững vàng.',
+        'PHÚC ĐỨC': 'Phúc đức dày dặn, dòng họ yên ổn, tâm tính khoan dung và hậu vận được hưởng sự sung túc bình an.',
+        'ĐIỀN TRẠCH': 'Cực kỳ có duyên với điền sản, nhà cửa rộng rãi bền vững và dễ sở hữu nhiều bất động sản tích trữ.',
+        'QUAN LỘC': 'Hợp quản lý ngân khố, tài chính, bảo hiểm, bất động sản, hành chính cấp cao hoặc giữ vai trò trụ cột hậu cần.',
+        'BỘC DỊCH': 'Cộng sự và bạn bè đáng tin cậy, thực tế; bản thân giữ được uy tín làm chỗ dựa cho đội ngũ.',
+        'THIÊN DI': 'Ra ngoài chững chạc, được trọng vọng và ít gặp rủi ro lớn nhờ tính cẩn trọng, biết lượng sức mình.',
+        'TẬT ÁCH': 'Giải ách khá tốt; chủ yếu lưu tâm tỳ vị (dạ dày, tiêu hóa) hoặc các bệnh do ít vận động, dư thừa dinh dưỡng.',
+        'TÀI BẠCH': 'Chủ kho tàng tài lộc vững chắc, giỏi giữ tiền và tích lũy dài hạn hơn là đầu cơ chớp nhoáng.',
+        'TỬ NỮ': 'Con cái hiếu thuận, chín chắn, biết lo toan kinh tế và nối giữ gia phong tốt.',
+        'PHU THÊ': 'Bạn đời điềm đạm, chung thủy, biết vun vén kinh tế gia đình; hôn nhân hướng đến sự ổn định bền lâu.',
+        'HUYNH ĐỆ': 'Anh chị em đông hoặc có người khá giả, biết đùm bọc hỗ trợ nhau lúc khó khăn.'
+      },
+      'Thái Âm': {
+        'MỆNH': 'Tâm hồn tinh tế, giàu trực giác, chu đáo, giỏi tích lũy và yêu cái đẹp; sáng địa chủ phú quý thanh nhã.',
+        'PHỤ MẪU': 'Duyên sâu với mẹ; nếu Thái Âm sáng thì mẹ hiền hậu, phúc thọ và mang lại nhiều sự nâng đỡ.',
+        'PHÚC ĐỨC': 'Đời sống nội tâm phong phú, thiên về bình yên, nghệ thuật và tâm linh; sáng địa thì phúc phần hậu vận rất dày.',
+        'ĐIỀN TRẠCH': 'Sao chủ Điền Trạch rất đẹp: dễ mua sắm nhà cửa yên tĩnh, gần sông hồ hoặc tích lũy bất động sản sinh lời.',
+        'QUAN LỘC': 'Hợp tài chính kế toán, bất động sản, nghệ thuật, thiết kế, giáo dục, chăm sóc sức khỏe hoặc quản trị hậu cần.',
+        'BỘC DỊCH': 'Nhiều bạn bè hoặc cộng sự nữ giới, giao tiếp nhẹ nhàng, khéo léo nhưng đôi khi dễ cả nghĩ.',
+        'THIÊN DI': 'Ra ngoài được lòng người nhờ sự nhã nhặn, dễ gặp quý nhân nữ hoặc phát triển tốt ở vùng đất gần nước.',
+        'TẬT ÁCH': 'Lưu ý thị lực (nhất là mắt), nội tiết tố, thận thủy hoặc tâm trạng dễ suy tư u uất nếu hãm địa.',
+        'TÀI BẠCH': 'Tài phú tinh chủ tích lũy âm thầm mà bền vững, giỏi tiết kiệm, đầu tư bất động sản hoặc thu nhập ổn định.',
+        'TỬ NỮ': 'Thường có duyên với con gái ngoan hiền, tinh tế, giàu tình cảm và gần gũi với cha mẹ.',
+        'PHU THÊ': 'Bạn đời dịu dàng, chu đáo, biết vun vén tổ ấm (đặc biệt cát lợi cho nam mệnh khi Thái Âm sáng).',
+        'HUYNH ĐỆ': 'Anh chị em giàu tình cảm, thường có chị em gái thân thiết và hay chia sẻ tâm sự.'
+      },
+      'Tham Lang': {
+        'MỆNH': 'Khát vọng lớn, đa tài, giao tế khéo léo, ham học hỏi nhiều lĩnh vực và có duyên với nghệ thuật, huyền học.',
+        'PHỤ MẪU': 'Cha mẹ năng động, thích giao du hoặc có tài lẻ; quan hệ gia đình sống động nhưng ít theo khuôn mẫu cứng.',
+        'PHÚC ĐỨC': 'Tâm trí đa dạng ước mơ, dễ bén duyên với tu tập, triết lý Đông phương hoặc các thú vui nghệ thuật tinh tế.',
+        'ĐIỀN TRẠCH': 'Nhà cửa thường có tính thẩm mỹ, gần khu sôi động thương mại hoặc có sự thay đổi mở rộng theo tham vọng.',
+        'QUAN LỘC': 'Rất hợp kinh doanh, ngoại giao, giải trí, truyền thông, thẩm mỹ, dịch vụ cao cấp hoặc nghiên cứu huyền học.',
+        'BỘC DỊCH': 'Giao thiệp cực rộng, nhiều bạn bè đa ngành nghề nhưng cần sàng lọc tránh bạn bè ăn chơi vụ lợi.',
+        'THIÊN DI': 'Ra ngoài hoạt bát, dễ thu hút cơ hội và nhân duyên xã hội; càng đi nhiều càng mở mang tầm nhìn.',
+        'TẬT ÁCH': 'Lưu ý gan mật, thận, thói quen ăn uống hưởng thụ quá mức hoặc các vấn đề phát sinh từ giao tế.',
+        'TÀI BẠCH': 'Giỏi kiếm tiền từ cơ hội bất ngờ, ngoại giao và dịch vụ; gặp Hỏa/Linh dễ bạo phát nhưng cần biết giữ lộc.',
+        'TỬ NỮ': 'Con cái lanh lợi, đa tài, thích tự do sáng tạo; có thể sinh con muộn hoặc nuôi dạy theo hướng cởi mở.',
+        'PHU THÊ': 'Nhân duyên phong phú, thu hút; cần giữ sự chung thủy và minh bạch để tránh sóng gió đào hoa (nhất là khi hãm).',
+        'HUYNH ĐỆ': 'Anh chị em mỗi người một tài năng và chí hướng riêng, quan hệ xã giao rộng rãi.'
+      },
+      'Cự Môn': {
+        'MỆNH': 'Tư duy phản biện sắc sảo, khả năng quan sát chi tiết và ngôn luận mạnh; sáng địa thành chuyên gia, tối dễ vướng thị phi.',
+        'PHỤ MẪU': 'Dễ có sự khác biệt quan điểm hoặc hay tranh luận với cha mẹ thuở trẻ, càng trưởng thành càng thấu hiểu hơn.',
+        'PHÚC ĐỨC': 'Hay suy ngẫm, đa nghi hoặc lo xa; cần tu dưỡng sự bao dung để tâm trí được thư thái nhẹ nhàng.',
+        'ĐIỀN TRẠCH': 'Khi chọn mua nhà đất cần kiểm tra kỹ pháp lý, giấy tờ ranh giới hoặc quan hệ hàng xóm để tránh tranh chấp.',
+        'QUAN LỘC': 'Rất hợp luật pháp, giảng dạy, tư vấn, truyền thông, nghiên cứu, phân tích dữ liệu hoặc ngoại giao đàm phán.',
+        'BỘC DỊCH': 'Dễ phát sinh hiểu lầm lời ăn tiếng nói với đồng nghiệp nếu thiếu Hóa Khoa/Thái Dương hóa giải.',
+        'THIÊN DI': 'Ra ngoài dựa vào tài ăn nói và chuyên môn để lập thân, nhưng cần thận trọng phát ngôn nơi đông người.',
+        'TẬT ÁCH': 'Lưu tâm đường tiêu hóa, họng/hô hấp trên và tâm lý dễ căng thẳng lo âu.',
+        'TÀI BẠCH': 'Kiếm tiền bằng lời nói, tư vấn, hợp đồng và trí tuệ phân tích chuyên sâu; cần minh bạch sổ sách.',
+        'TỬ NỮ': 'Con cái lý luận sắc sảo, cá tính; cha mẹ nên lắng nghe và đối thoại nhẹ nhàng thay vì áp đặt.',
+        'PHU THÊ': 'Vợ chồng dễ khắc khẩu hoặc hay tranh luận vặt vãnh; nên chọn người phối ngẫu chín chắn và tôn trọng đối thoại.',
+        'HUYNH ĐỆ': 'Anh chị em dễ có khoảng cách hoặc ít hợp tính nói chuyện nếu gặp thêm sát tinh, Kỵ tinh.'
+      },
+      'Thiên Tướng': {
+        'MỆNH': 'Hình tượng đoan chính, trọng nghĩa khí, trung hậu, giỏi điều phối phò tá và biết giữ cân bằng trong tập thể.',
+        'PHỤ MẪU': 'Cha mẹ đàng hoàng, có uy tín xã hội, dạy dỗ con cái theo chuẩn mực đạo đức và lễ nghĩa.',
+        'PHÚC ĐỨC': 'Tâm tính thiện lương, thích giúp người, dòng họ có người làm công việc phục vụ cộng đồng hoặc quản lý.',
+        'ĐIỀN TRẠCH': 'Nhà cửa khang trang, ngay ngắn, nằm ở khu vực có trật tự văn minh và môi trường sống ổn định.',
+        'QUAN LỘC': 'Hợp làm quản lý điều hành, trợ lý cấp cao, ngoại giao, pháp chế, nhân sự hoặc công tác tổ chức.',
+        'BỘC DỊCH': 'Bạn bè và cộng sự phần nhiều là người đàng hoàng, trọng tình nghĩa, hợp tác lâu dài.',
+        'THIÊN DI': 'Ra ngoài lịch thiệp, dễ gây thiện cảm và được tin tưởng giao phó việc quan trọng.',
+        'TẬT ÁCH': 'Lưu ý vùng mặt/da liễu, hệ bài tiết (thận, bàng quang) hoặc bệnh từ thói quen sinh hoạt thiếu cân bằng.',
+        'TÀI BẠCH': 'Tiền bạc gắn liền với chức vụ, uy tín và các nguồn thu chính đáng, ổn định lâu dài.',
+        'TỬ NỮ': 'Con cái ngoan ngoãn, lễ phép, dung mạo sáng sủa và biết giữ thể diện gia đình.',
+        'PHU THÊ': 'Bạn đời đoan trang, trọng lễ nghĩa, biết quan tâm chăm sóc và đồng hành xây dựng gia đạo.',
+        'HUYNH ĐỆ': 'Anh chị em hòa nhã, tôn trọng lẫn nhau và giữ tình cảm gắn bó.'
+      },
+      'Thiên Lương': {
+        'MỆNH': 'Khí chất thanh cao, điềm đạm, giàu lòng trắc ẩn, thích làm thầy/cố vấn và có năng lực hóa giải tai ách rất mạnh.',
+        'PHỤ MẪU': 'Cha mẹ nhân hậu, thọ trường, giữ nếp gia phong truyền thống và che chở con cái chu đáo.',
+        'PHÚC ĐỨC': 'Phúc tinh lớn chiếu mệnh: tổ tiên có đức dày, bản thân thích việc thiện, tâm an định và sống thọ.',
+        'ĐIỀN TRẠCH': 'Thường được thừa hưởng đất tổ hoặc ở nơi yên tĩnh, văn hóa tốt, có lộc nhà cửa từ gia đình.',
+        'QUAN LỘC': 'Rất hợp giáo dục, y dược, thanh tra, cố vấn chiến lược, công tác xã hội, bảo hiểm hoặc nghiên cứu học thuật.',
+        'BỘC DỊCH': 'Hay thu hút bạn bè lớn tuổi hơn hoặc người tìm đến xin lời khuyên; dễ đóng vai trò người dẫn dắt.',
+        'THIÊN DI': 'Ra ngoài được quý nhân lớn tuổi che chở, gặp dữ hóa lành, càng giữ tâm chính trực càng thuận lợi.',
+        'TẬT ÁCH': 'Ấm tinh giải ách bậc nhất: gặp bệnh thường qua khỏi nhanh hoặc tìm đúng thầy thuốc; chỉ lưu ý dạ dày và gan.',
+        'TÀI BẠCH': 'Không quá đặt nặng tranh đua vật chất; tài lộc đến từ uy tín chuyên môn, giảng dạy, y tế hoặc tư vấn.',
+        'TỬ NỮ': 'Con cái hiền lành, có hiếu, ham học hỏi và sống có đạo đức.',
+        'PHU THÊ': 'Bạn đời chững chạc, bao dung, thường lớn tuổi hơn hoặc có tâm tính chín chắn như người tri kỷ.',
+        'HUYNH ĐỆ': 'Anh chị em biết nhường nhịn, trọng tình nghĩa và hay che chở cho nhau.'
+      },
+      'Thất Sát': {
+        'MỆNH': 'Bản lĩnh thép, độc lập tuyệt đối, dám nghĩ dám làm, chịu áp lực giỏi nhưng đường đời thường nhiều bước ngoặt lớn.',
+        'PHỤ MẪU': 'Quan hệ với cha mẹ có sự nghiêm khắc hoặc sớm xa gia đình tự lập; nên giữ sự mềm dẻo khi giao tiếp.',
+        'PHÚC ĐỨC': 'Tính khí quyết liệt, ít chịu an phận, tâm trí hay hướng về mục tiêu chinh phục thử thách.',
+        'ĐIỀN TRẠCH': 'Nhà cửa dễ thay đổi nhiều lần trong đời trước khi ổn định, hoặc nơi ở gần khu công nghiệp/nút giao lớn.',
+        'QUAN LỘC': 'Rất hợp lực lượng vũ trang, kỹ thuật nặng, phẫu thuật, kinh doanh mở thị trường mới hoặc quản trị khủng hoảng.',
+        'BỘC DỊCH': 'Cộng sự thường là người mạnh mẽ, cạnh tranh cao; cần quản lý bằng kỷ luật rõ ràng.',
+        'THIÊN DI': 'Ra ngoài bôn ba tự lực cánh sinh, càng dấn thân thử thách càng tôi luyện thành công lớn.',
+        'TẬT ÁCH': 'Lưu ý chấn thương, phẫu thuật, kim khí va chạm, hô hấp hoặc bệnh cấp tính do làm việc quá sức.',
+        'TÀI BẠCH': 'Kiếm tiền bằng quyết đoán và hành động táo bạo, dễ có khoản thu lớn đột biến nhưng cũng cần kiểm soát rủi ro.',
+        'TỬ NỮ': 'Con cái mạnh mẽ, cá tính độc lập cao; thường ít con hoặc con sớm tự lập xa nhà.',
+        'PHU THÊ': 'Hôn nhân dễ trải qua thử thách hoặc chậm muộn mới bền; cần học cách lắng nghe và nhường nhịn nhau.',
+        'HUYNH ĐỆ': 'Anh chị em tính cách mạnh, tự lập riêng, khó sống chung lâu dài dưới một mái nhà.'
+      },
+      'Phá Quân': {
+        'MỆNH': 'Tinh thần tiên phong cải cách, ghét lối mòn, dám phá bỏ cái cũ để xây dựng cái mới; cuộc đời biến động mạnh rồi mới an.',
+        'PHỤ MẪU': 'Sớm tự lập hoặc quan điểm sống khác biệt với thế hệ cha mẹ; dễ có giai đoạn xa cách gia đình.',
+        'PHÚC ĐỨC': 'Tâm tính ưa đổi mới, không chịu ngồi yên; hậu vận ổn định khi biết tiết chế sự bốc đồng.',
+        'ĐIỀN TRẠCH': 'Nhà cửa hay đập sửa, mua bán thay đổi nhiều lần; dễ phá tổ nghiệp cũ rồi tự tay gây dựng cơ ngơi mới.',
+        'QUAN LỘC': 'Hợp khởi nghiệp, tái cấu trúc doanh nghiệp, kỹ thuật sáng tạo, hàng hải, xuất nhập khẩu hoặc nghề biến động cao.',
+        'BỘC DỊCH': 'Nhân sự và bạn bè thay đổi theo từng giai đoạn; dễ vướng thị phi nếu tin người quá nhanh.',
+        'THIÊN DI': 'Ra ngoài bôn ba khắp nơi, thích khám phá vùng đất mới và thay đổi môi trường làm việc liên tục.',
+        'TẬT ÁCH': 'Lưu ý tiêu hóa, phẫu thuật, tai nạn va chạm hoặc suy nhược do thay đổi nhịp sinh hoạt thất thường.',
+        'TÀI BẠCH': 'Tiền bạc vào ra rất lớn ("tiên hao hậu tụ"), dễ chi mạnh tay để mở đường làm ăn mới trước khi thu hồi vốn.',
+        'TỬ NỮ': 'Con cái cá tính rất mạnh, hiếu động, có xu hướng đi xa hoặc chọn lối đi riêng khác cha mẹ.',
+        'PHU THÊ': 'Tình duyên nhiều sóng gió hoặc dễ muộn màng trắc trở nếu kết hôn sớm; hợp bạn đời cá tính độc lập.',
+        'HUYNH ĐỆ': 'Anh chị em ít gắn bó gần gũi thường xuyên, mỗi người lập nghiệp một phương.'
+      }
     };
 
     const TU_HOA_CONTEXT = {
@@ -2222,84 +2493,164 @@
       const tptcSet = new Set([chi, doiCung.chiIdx, th1.chiIdx, th2.chiIdx]);
       const dhPalace = chart.palaces[selectedDaiHanChi ?? chart.meta.defaultDaiHanChi];
 
-      // 1. CHỦ ĐỀ CỐT LÕI & THẾ ĐỨNG CỦA CUNG
+      const selfCatNatal = p.catTinh.filter(s => !s.isLuu).map(s => s.name);
+      const selfSatNatal = p.satTinh.filter(s => !s.isLuu).map(s => s.name);
+      const allSatSet = new Set(allStarsTPTC);
+
+      // =========================================================================
+      // PHẦN 1: TỔNG QUAN CUNG VỊ & VÒNG TRÀNG SINH
+      // =========================================================================
       const topicDesc = PALACE_TOPICS[p.cungName] || '';
-      let stanceHtml = '';
+      const tsInfo = TRANG_SINH_12_INFO[p.trangSinh] || {
+        group: 'Trung Hòa',
+        tone: 'bg-cream text-[#0f172a] border-gold-600/30',
+        desc: 'Khí lực vận hành theo chu kỳ tự nhiên của bản cung.'
+      };
+      const hasHamSelf = p.chinhTinh.some(s => s.vd === 'H');
+      const hasKhongKiepSelf = selfSatNatal.includes('Địa Không') || selfSatNatal.includes('Địa Kiếp');
+      let tsExtraNote = '';
+      if (p.trangSinh === 'Mộ' && (p.cungName === 'TÀI BẠCH' || p.cungName === 'ĐIỀN TRẠCH')) {
+        tsExtraNote = ' <strong class="text-jade">(Đặc cách Nhập Mộ Khố: rất lợi cho việc giữ gìn, tích lũy tài sản và điền sản lâu bền!)</strong>';
+      } else if (p.trangSinh === 'Tuyệt' && (hasHamSelf || hasKhongKiepSelf)) {
+        tsExtraNote = ' <strong class="text-plum">(Lưu ý Tuyệt gặp Chính tinh Hãm / Không Kiếp: dễ xảy ra bước ngoặt đứt gãy hoặc thay đổi đột ngột!)</strong>';
+      }
+
+      const part1Html = `
+        <div class="p-3 rounded-lg bg-cream/80 border border-gold-600/25 space-y-1.5">
+          <div class="text-xs font-bold text-[#0f172a]">Chức năng cung ${p.cungName} (${p.canName} ${p.chiName})</div>
+          <p class="text-xs text-[#0f172a] leading-relaxed">${topicDesc}</p>
+          ${p.isThan ? `
+            <div class="mt-1.5 p-2 rounded bg-amberdeep/10 border border-amberdeep/40 text-xs text-[#0f172a]">
+              <strong class="text-[#b45309]">★ ĐỒNG THỜI LÀ CUNG THÂN (Hậu Vận):</strong> Từ khoảng sau 30 tuổi trở đi, trọng tâm đời sống, sự chuyển hóa vận mệnh và kết quả thành bại của đương số sẽ tập trung mạnh mẽ vào phương diện <strong>${p.cungName}</strong> này.
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="p-3 rounded-lg bg-cream/80 border border-gold-600/25 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="text-xs font-bold text-[#0f172a]">Vòng Tràng Sinh: ${p.trangSinh}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded border font-semibold ${tsInfo.tone}">${tsInfo.group}</span>
+          </div>
+          <p class="text-xs text-slateink leading-relaxed">${tsInfo.desc}${tsExtraNote}</p>
+        </div>
+
+        <div class="text-xs text-slateink pt-1.5 border-t border-gold-600/20 flex flex-wrap gap-x-3 gap-y-1">
+          <span>• <strong>Thái Tuế:</strong> ${p.thaiTueStar}</span>
+          <span>• <strong>Tướng Tinh:</strong> ${p.tuongTinhStar}</span>
+          <span>• <strong>Ngũ Hành Chi:</strong> ${CHI_HANH[p.chiIdx]}</span>
+          <span>• <strong>Lưu Nguyệt:</strong> Tháng ${p.thangAm} Âm</span>
+        </div>
+      `;
+
+      // =========================================================================
+      // PHẦN 2: PHÂN TÍCH CHÍNH TINH & THẾ ĐỨNG TẠI CUNG
+      // =========================================================================
+      const palaceChiHanh = CHI_HANH[p.chiIdx];
+      const SINH_H = { 'Kim': 'Thủy', 'Thủy': 'Mộc', 'Mộc': 'Hỏa', 'Hỏa': 'Thổ', 'Thổ': 'Kim' };
+      const KHAC_H = { 'Kim': 'Mộc', 'Mộc': 'Thổ', 'Thổ': 'Thủy', 'Thủy': 'Hỏa', 'Hỏa': 'Kim' };
+      function getStarChiHanhNote(starHanh) {
+        if (starHanh === palaceChiHanh) return `Đồng hành ${starHanh} với cung ${p.chiName} (tăng lực bản chất).`;
+        if (SINH_H[palaceChiHanh] === starHanh) return `Cung ${p.chiName} (${palaceChiHanh}) sinh xuất cho sao (${starHanh}), được đất nuôi dưỡng.`;
+        if (SINH_H[starHanh] === palaceChiHanh) return `Sao (${starHanh}) sinh cho cung ${p.chiName} (${palaceChiHanh}), cần hao tâm lực vun đắp.`;
+        if (KHAC_H[starHanh] === palaceChiHanh) return `Sao (${starHanh}) chế khắc cung ${p.chiName} (${palaceChiHanh}), chủ sự chủ động áp đặt.`;
+        return `Cung ${p.chiName} (${palaceChiHanh}) khắc chế sao (${starHanh}), đòi hỏi bản lĩnh rèn luyện.`;
+      }
+
+      let part2Html = '';
+      const borrowedSunMoonBright = [doiCung, th1, th2].some(pl =>
+        pl.chinhTinh.some(st => (st.name === 'Thái Dương' || st.name === 'Thái Âm') && ['M', 'V', 'Đ'].includes(st.vd))
+      );
+
       if (p.chinhTinh.length > 0) {
-        stanceHtml = p.chinhTinh.map(s => {
-          const vdInfo = VD_LABELS[s.vd] || { label: s.vd || 'Trung Hòa', tone: 'bg-cream text-navy-900 border-gold-600/30', note: '' };
+        part2Html = p.chinhTinh.map(s => {
+          const vdInfo = VD_LABELS[s.vd] || { label: s.vd || 'Trung Hòa', tone: 'bg-cream text-[#0f172a] border-gold-600/30', note: '' };
+          const palaceInsight = (STAR_PALACE_INSIGHT[s.name] && STAR_PALACE_INSIGHT[s.name][p.cungName]) || CHINH_TINH_BRIEF[s.name] || '';
           return `
-            <div class="p-2.5 rounded-lg bg-cream/80 border border-gold-600/25 space-y-1">
+            <div class="p-3 rounded-lg bg-cream/80 border border-gold-600/25 space-y-1.5">
               <div class="flex items-center justify-between flex-wrap gap-1">
                 <span class="font-bold text-xs sm:text-sm ${getHanhClass(s.hanh)}">${s.name} (${s.hanh})${s.badge ? ` • ${s.badge}` : ''}</span>
                 <span class="text-[10px] px-2 py-0.5 rounded border font-semibold ${vdInfo.tone}">${vdInfo.label}</span>
               </div>
-              <p class="text-[11px] text-navy-900">${CHINH_TINH_BRIEF[s.name] || ''}</p>
-              <p class="text-[11px] text-slateink italic">${vdInfo.note}</p>
+              <p class="text-xs text-[#0f172a] leading-relaxed"><strong>Tại cung ${p.cungName}:</strong> ${palaceInsight}</p>
+              <p class="text-[11px] text-slateink leading-relaxed">${vdInfo.note} <em>(${getStarChiHanhNote(s.hanh)})</em></p>
             </div>
           `;
         }).join('');
       } else {
+        const hasKhongKiepOrThienKhong = hasKhongKiepSelf || selfCatNatal.includes('Thiên Không') || allSatSet.has('Địa Không') || allSatSet.has('Địa Kiếp');
         const borrowedHtml = doiCung.chinhTinh.length
           ? doiCung.chinhTinh.map(s => {
-              const vdInfo = VD_LABELS[s.vd] || { label: s.vd || 'Bình', tone: 'bg-cream text-navy-900 border-gold-600/30' };
-              return `<div class="p-2 rounded bg-cream/70 border border-gold-600/20 flex items-center justify-between gap-2 text-[11px]"><span class="font-bold ${getHanhClass(s.hanh)}">${s.name} (${s.hanh}) — xung chiếu</span><span class="px-1.5 py-0.5 rounded border font-semibold ${vdInfo.tone}">${vdInfo.label}</span></div>`;
+              const vdInfo = VD_LABELS[s.vd] || { label: s.vd || 'Bình', tone: 'bg-cream text-[#0f172a] border-gold-600/30' };
+              const palaceInsight = (STAR_PALACE_INSIGHT[s.name] && STAR_PALACE_INSIGHT[s.name][p.cungName]) || CHINH_TINH_BRIEF[s.name] || '';
+              return `
+                <div class="p-2.5 rounded bg-[#faf8f5] border border-gold-600/25 space-y-1">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="font-bold ${getHanhClass(s.hanh)}">${s.name} (${s.hanh}) — xung chiếu từ ${doiCung.cungName}</span>
+                    <span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold ${vdInfo.tone}">${vdInfo.label}</span>
+                  </div>
+                  <p class="text-[11px] text-[#0f172a] leading-relaxed">${palaceInsight}</p>
+                </div>
+              `;
             }).join('')
-          : '<div class="text-xs italic text-slateink">Đối cung cũng Vô Chính Diệu, cần xét kỹ phụ tinh Tam Phương và Tuần/Triệt.</div>';
-        stanceHtml = `
-          <div class="p-2.5 rounded-lg bg-cream/80 border border-gold-600/30 space-y-2">
-            <div class="text-xs font-bold text-navy-900">Thế Đứng: Cung Vô Chính Diệu (Mượn sao đối cung ${doiCung.cungName} · ${doiCung.chiName})</div>
-            <div class="space-y-1.5">${borrowedHtml}</div>
-            <p class="text-[11px] text-slateink">
-              ${hasTamKhong
-                ? '• <strong>Đắc Tam Không:</strong> Có Tuần/Triệt phối hợp Không Kiếp/Thiên Không trấn giữ, tạo thế "Phi không tắc minh", chuyển nguy thành an và nhạy bén thời cuộc.'
-                : (p.tuan || p.triet)
-                  ? '• <strong>Đắc Tuần/Triệt:</strong> Có Tuần/Triệt che chắn, giảm bớt lực xung sát và giúp cung ổn định, linh hoạt thích ứng.'
-                  : '• <strong>Chưa có Tuần/Triệt:</strong> Nên nương tựa vào cát tinh hội hợp và ánh sáng từ đối cung để tránh dao động trước hoàn cảnh.'}
-            </p>
+          : '<div class="text-xs italic text-slateink">Đối cung cũng Vô Chính Diệu, cần xét trọng tâm vào phụ tinh Tam Phương, Tứ Hóa và Tuần/Triệt.</div>';
+
+        const vcdChecks = [];
+        if (hasTamKhong) {
+          vcdChecks.push('• <strong>Đắc Tam Không (Cách Phiêu Bồng / Phi Không Tắc Minh):</strong> Tuần/Triệt phối hợp cùng Không Kiếp hoặc Thiên Không trấn giữ giúp chuyển hung thành cát, tư duy đột phá sắc bén.');
+        } else if (p.tuan || p.triet) {
+          vcdChecks.push(`• <strong>Đắc ${p.tuan ? 'Tuần Không' : ''}${p.tuan && p.triet ? ' & ' : ''}${p.triet ? 'Triệt Lộ' : ''} trấn giữ:</strong> Tạo vỏ bọc che chắn ngăn sát tinh xâm phạm, giúp cung Vô Chính Diệu ổn định và biết nương thời thế.`);
+        } else {
+          vcdChecks.push('• <strong>Không có Tuần/Triệt che chắn:</strong> Cung dễ dao động theo môi trường xung quanh, cần dựa vào cát tinh hội hợp và chủ động giữ lập trường.');
+        }
+        if (borrowedSunMoonBright) {
+          vcdChecks.push('• <strong>Được Nhật – Nguyệt sáng chiếu:</strong> Thái Dương / Thái Âm Miếu Vượng Đắc hội chiếu giúp bù đắp ánh sáng, mang lại sự sáng suốt và quý nhân dẫn đường.');
+        }
+
+        part2Html = `
+          <div class="p-3 rounded-lg bg-cream/80 border border-gold-600/30 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="text-xs font-bold text-[#0f172a]">Thế Đứng: Cung VÔ CHÍNH DIỆU</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-[#0f172a] text-gold-400 font-semibold">Mượn sao đối cung ${doiCung.cungName} · ${doiCung.chiName}</span>
+            </div>
+            <div class="space-y-2">${borrowedHtml}</div>
+            <div class="space-y-1 text-[11px] text-slateink pt-1 border-t border-gold-600/20">${vcdChecks.map(x => `<p>${x}</p>`).join('')}</div>
           </div>
         `;
       }
 
-      // 2. PHÂN TÍCH TỔ HỢP SAO & TAM PHƯƠNG TỨ CHÍNH
-      let comboBullets = [];
-      if (lucCatFound.length > 0) {
-        const catNotes = [];
-        if (lucCatFound.includes('Tả Phù') || lucCatFound.includes('Hữu Bật')) catNotes.push('Tả Phù/Hữu Bật tăng trợ thủ, bạn bè đồng hành');
-        if (lucCatFound.includes('Thiên Khôi') || lucCatFound.includes('Thiên Việt')) catNotes.push('Khôi/Việt mang lại quý nhân nâng đỡ đúng lúc');
-        if (lucCatFound.includes('Văn Xương') || lucCatFound.includes('Văn Khúc')) catNotes.push('Xương/Khúc nâng cao học thuật, văn chương, tài hoa');
-        comboBullets.push(`• <strong>Cát tinh trợ lực (${lucCatFound.join(', ')}):</strong> ${catNotes.join('; ')}.`);
-      } else {
-        comboBullets.push('• <strong>Lục Cát tinh:</strong> Trong Tam Phương ít Lục Cát hội tụ, thành quả chủ yếu dựa vào nỗ lực tự thân và thực lực chính tinh.');
+      // =========================================================================
+      // PHẦN 3: TƯƠNG TÁC PHỤ TINH & TAM PHƯƠNG TỨ CHÍNH
+      // =========================================================================
+      // 3A. Cách cục Nam Phái
+      const cachCucSummaryHtml = cachCucs.map(c =>
+        `<div class="text-xs p-2 rounded border ${c.type === 'warn' ? 'bg-plum/10 border-plum/30 text-[#0f172a]' : 'bg-[#faf8f5] border-gold-600/25 text-[#0f172a]'}"><strong class="${c.type === 'warn' ? 'text-plum' : 'text-[#b45309]'}">${c.title}:</strong> ${c.desc}</div>`
+      ).join('');
+
+      // 3B. Tác động Cát tinh & Tứ Hóa (Bản Mệnh + Đại Hạn + Lưu Niên)
+      const catDetails = [];
+      if (lucCatFound.includes('Tả Phù') || lucCatFound.includes('Hữu Bật')) {
+        catDetails.push(`<strong>Tả Phù – Hữu Bật:</strong> Mang lại cộng sự đắc lực, quý nhân đồng hành và gia tăng quy mô cho cung ${p.cungName}.`);
+      }
+      if (lucCatFound.includes('Văn Xương') || lucCatFound.includes('Văn Khúc')) {
+        catDetails.push('<strong>Văn Xương – Văn Khúc:</strong> Bồi đắp trí tuệ, văn chương, khả năng diễn đạt tinh tế và duyên bằng cấp/nghệ thuật.');
+      }
+      if (lucCatFound.includes('Thiên Khôi') || lucCatFound.includes('Thiên Việt')) {
+        catDetails.push('<strong>Thiên Khôi – Thiên Việt:</strong> Quý nhân xuất hiện đúng thời điểm then chốt, dễ nhận cơ hội đứng đầu hoặc nâng đỡ từ cấp trên.');
+      }
+      if (allSatSet.has('Lộc Tồn') || allSatSet.has('Thiên Mã')) {
+        catDetails.push(
+          allSatSet.has('Lộc Tồn') && allSatSet.has('Thiên Mã')
+            ? '<strong>Lộc Tồn – Thiên Mã (Lộc Mã Giao Trì):</strong> Tài lộc sinh sôi qua sự dịch chuyển, giao thương và nắm bắt thời cơ nhanh.'
+            : allSatSet.has('Lộc Tồn')
+              ? '<strong>Lộc Tồn:</strong> Thiên lộc bảo toàn và giải ách, giúp tích tụ tài nguyên vững vàng.'
+              : '<strong>Thiên Mã:</strong> Chủ sự năng động, bôn ba lập nghiệp hoặc mở rộng phạm vi hoạt động phương xa.'
+        );
+      }
+      const otherCatStars = ['Ân Quang', 'Thiên Quý', 'Tam Thai', 'Bát Tọa', 'Thai Phụ', 'Phong Cáo', 'Đào Hoa', 'Hồng Loan', 'Thiên Hỷ', 'Hoa Cái'].filter(st => allSatSet.has(st));
+      if (otherCatStars.length) {
+        catDetails.push(`<strong>Quý/Phúc tinh hội tụ (${otherCatStars.join(', ')}):</strong> Bổ sung duyên lành, danh dự, uy tín và khả năng cứu giải khi gặp trắc trở.`);
       }
 
-      if (allStarsTPTC.includes('Lộc Tồn') || allStarsTPTC.includes('Thiên Mã')) {
-        comboBullets.push(`• <strong>Tài – Dịch tinh hội chiếu:</strong> ${allStarsTPTC.includes('Lộc Tồn') && allStarsTPTC.includes('Thiên Mã') ? 'Song hành Lộc Tồn & Thiên Mã (Lộc Mã Giao Trì), phát đạt nhờ giao thương, di chuyển và nắm bắt cơ hội.' : allStarsTPTC.includes('Lộc Tồn') ? 'Có Lộc Tồn chiếu giúp tích lũy tài lộc vững chắc và giải ách.' : 'Có Thiên Mã chiếu chủ sự năng động, bôn ba lập nghiệp phương xa.'}`);
-      }
-
-      const hinhRieuKyHao = ['Thiên Hình', 'Thiên Diêu', 'Đại Hao', 'Tiểu Hao'].filter(st => allStarsTPTC.includes(st));
-      if (lucSatFound.length > 0 || hinhRieuKyHao.length > 0) {
-        const allChallenges = [...lucSatFound, ...hinhRieuKyHao];
-        const hasSPT = ['Thất Sát', 'Phá Quân', 'Tham Lang'].some(st => p.chinhTinh.some(c => c.name === st));
-        const hasHam = p.chinhTinh.some(c => c.vd === 'H');
-        comboBullets.push(`• <strong>Sát tinh &amp; Hình – Riêu – Hao (${allChallenges.join(', ')}):</strong> ${hasSPT && !hasHam ? 'Đi cùng bộ Sát Phá Tham sáng sủa giúp tăng quyết đoán, dám bứt phá và có thể biến sát vi quyền (nhưng vẫn cần tránh nóng vội).' : 'Dễ phát sinh áp lực cạnh tranh, trắc trở bất ngờ, hao tốn hoặc thị phi tình cảm/giấy tờ nếu thiếu Hóa Khoa và cát tinh chế hóa.'}`);
-      } else {
-        comboBullets.push('• <strong>Sát tinh:</strong> Tam Phương thanh tịnh, ít bị Lục Sát hay Hình Riêu xâm phạm nặng.');
-      }
-
-      let tuanTrietLines = [];
-      if (p.tuan || p.triet) {
-        const hasHam = p.chinhTinh.some(s => s.vd === 'H');
-        const hasMV = p.chinhTinh.some(s => ['M', 'V'].includes(s.vd));
-        tuanTrietLines.push(`• <strong>Bản cung án ngữ ${p.tuan ? 'TUẦN KHÔNG' : ''}${p.tuan && p.triet ? ' &amp; ' : ''}${p.triet ? 'TRIỆT LỘ' : ''}:</strong> ${p.chinhTinh.length === 0 ? 'Giúp bảo hộ cung Vô Chính Diệu, ngăn sát tinh xung phá.' : hasHam ? 'Như bộ phanh hãm cái xấu, tháo gỡ bớt thế Hãm địa của chính tinh.' : hasMV ? 'Khiến chính tinh Miếu/Vượng chậm phát huy thời tiền vận (Triệt mạnh trước 30 tuổi, Tuần giảm dần về hậu vận).' : 'Tiết chế sát tinh đồng cung nhưng làm chậm nhịp khởi sự ban đầu.'}`);
-      } else {
-        tuanTrietLines.push('• <strong>Tuần / Triệt bản cung:</strong> Không bị án ngữ, khí lực sao lưu thông trực tiếp.');
-      }
-      if (doiCung.tuan || doiCung.triet) {
-        tuanTrietLines.push(`• <strong>Đối cung (${doiCung.cungName}):</strong> Có ${doiCung.tuan ? 'Tuần' : ''}${doiCung.tuan && doiCung.triet ? ' &amp; ' : ''}${doiCung.triet ? 'Triệt' : ''} giảm bớt xung lực chiếu sang bản cung.`);
-      }
-
-      // 3. TÁC ĐỘNG CỦA TỨ HÓA (BẢN MỆNH + ĐẠI HẠN + LƯU NIÊN)
       const allHoaEntries = [
         ...hoaListTPTC.map(h => ({ ...h, layer: 'Bản Mệnh', cls: getHoaBadgeClass(h.hoa) })),
         ...dhTuHoaList.filter(h => tptcSet.has(h.chiIdx)).map(h => ({
@@ -2320,39 +2671,173 @@
         }))
       ];
 
-      const hoaGrouped = ['Hóa Lộc', 'Hóa Quyền', 'Hóa Khoa', 'Hóa Kỵ'].map(hoaType => {
-        const items = allHoaEntries.filter(x => x.hoa === hoaType);
-        return { hoaType, items };
-      });
+      const goodHoaItems = allHoaEntries.filter(x => x.hoa !== 'Hóa Kỵ');
+      const kyHoaItems = allHoaEntries.filter(x => x.hoa === 'Hóa Kỵ');
+      const goodHoaHtml = goodHoaItems.length
+        ? `<div class="flex flex-wrap gap-1 mt-1">${goodHoaItems.map(it => `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold ${it.cls}">${it.layer}: ${it.hoa} (${it.star} · ${it.where})</span>`).join('')}</div>`
+        : '<div class="text-[11px] text-slateink italic">Chưa có Khoa – Quyền – Lộc hội chiếu trực tiếp ở 3 tầng Tứ Hóa.</div>';
 
-      const hoaHtml = hoaGrouped.map(({ hoaType, items }) => {
-        if (items.length === 0) {
-          return `<div class="text-[11px] text-slateink/80">• <strong>${hoaType}:</strong> Chưa kích hoạt trực tiếp tại bản cung và Tam Phương.</div>`;
+      // 3C. Tác động Sát/Bại tinh & Hóa Kỵ
+      const baiSatList = ['Kình Dương', 'Đà La', 'Địa Không', 'Địa Kiếp', 'Hỏa Tinh', 'Linh Tinh', 'Thiên Hình', 'Thiên Diêu', 'Cô Thần', 'Quả Tú', 'Tang Môn', 'Bạch Hổ', 'Thiên Khốc', 'Thiên Hư', 'Đại Hao', 'Tiểu Hao', 'Thiên Thương', 'Thiên Sứ'].filter(st => allSatSet.has(st));
+      const hasSPTBright = ['Thất Sát', 'Phá Quân', 'Tham Lang'].some(st => p.chinhTinh.some(c => c.name === st && ['M', 'V', 'Đ'].includes(c.vd)));
+      const satNotes = [];
+      if (baiSatList.length > 0) {
+        const satPairs = [];
+        if (baiSatList.includes('Kình Dương') || baiSatList.includes('Đà La')) satPairs.push('Kình/Đà gây cạnh tranh, cản trở hoặc chậm trễ');
+        if (baiSatList.includes('Địa Không') || baiSatList.includes('Địa Kiếp')) satPairs.push('Không/Kiếp tạo biến động bất ngờ, dễ được nhanh mất nhanh');
+        if (baiSatList.includes('Hỏa Tinh') || baiSatList.includes('Linh Tinh')) satPairs.push('Hỏa/Linh chủ nóng vội, bùng phát áp lực (nhưng hội Tham Lang lại thành cách bạo phát)');
+        if (baiSatList.includes('Thiên Hình') || baiSatList.includes('Thiên Diêu')) satPairs.push('Hình/Riêu liên quan kỷ luật, giấy tờ pháp lý hoặc thị phi tình cảm');
+        if (baiSatList.some(s => ['Cô Thần', 'Quả Tú', 'Tang Môn', 'Bạch Hổ', 'Thiên Khốc', 'Thiên Hư'].includes(s))) satPairs.push('Cô Quả / Tang Hổ / Khốc Hư dễ mang lại nỗi cô độc, áp lực tâm lý hoặc lo âu nội tâm');
+        if (baiSatList.includes('Đại Hao') || baiSatList.includes('Tiểu Hao')) satPairs.push('Song Hao gây hao tán tiền bạc hoặc luân chuyển thay đổi nhanh');
+        satNotes.push(`• <strong>Sát &amp; Bại tinh hội (${baiSatList.join(', ')}):</strong> ${satPairs.join('; ')}.${hasSPTBright ? ' Riêng bản cung có Sát Phá Tham sáng nên vẫn có khả năng <em>"biến sát vi quyền"</em> để tạo đột phá quyết liệt nếu giữ vững kỷ luật.' : ''}`);
+      } else {
+        satNotes.push('• <strong>Sát/Bại tinh:</strong> Tam Phương thanh tịnh, không có các bộ Sát/Bại tinh lớn xâm phạm nặng.');
+      }
+
+      if (kyHoaItems.length > 0) {
+        const kyBadges = kyHoaItems.map(it => `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold ${it.cls}">${it.layer}: Hóa Kỵ (${it.star} · ${it.where})</span>`).join(' ');
+        const kyDirect = kyHoaItems.some(it => it.where === 'Bản cung' || it.where === 'Đối cung');
+        satNotes.push(`• <strong>Hóa Kỵ tác động:</strong> ${kyBadges} — ${kyDirect ? 'Đóng/xung trực tiếp bản cung nên dễ phát sinh hiểu lầm, điểm nghẽn tâm lý hoặc tranh cãi tại cung ' + p.cungName + '.' : 'Hội từ Tam Hợp tạo áp lực gián tiếp đòi hỏi sự cẩn trọng và minh bạch.'}`);
+      } else {
+        satNotes.push('• <strong>Hóa Kỵ:</strong> Không kích hoạt trực tiếp trong Tam Phương Tứ Chính ở năm xem hiện tại.');
+      }
+
+      // 3D. Tác động Tuần Không & Triệt Lộ
+      const tuanTrietLines = [];
+      if (p.tuan || p.triet) {
+        const ttLabel = `${p.tuan ? 'TUẦN KHÔNG' : ''}${p.tuan && p.triet ? ' &amp; ' : ''}${p.triet ? 'TRIỆT LỘ' : ''}`;
+        const hasMV = p.chinhTinh.some(s => ['M', 'V'].includes(s.vd));
+        const hasHam = p.chinhTinh.some(s => s.vd === 'H');
+        if (p.chinhTinh.length === 0) {
+          tuanTrietLines.push(`• <strong>Bản cung đắc ${ttLabel}:</strong> Đóng vai trò lá chắn bảo hộ cung Vô Chính Diệu, ngăn sát tinh xung phá và giúp chuyển hóa thế yếu thành linh hoạt.`);
+        } else if (hasHam) {
+          tuanTrietLines.push(`• <strong>Bản cung án ngữ ${ttLabel}:</strong> Rất có lợi trong thế Chính tinh Hãm địa — giúp "đóng băng" bớt tác hại của sao hãm và chế ngự sát tinh đi kèm.`);
+        } else if (hasMV) {
+          tuanTrietLines.push(`• <strong>Bản cung án ngữ ${ttLabel}:</strong> Kìm hãm bớt độ tỏa sáng của Chính tinh Miếu/Vượng ở giai đoạn đầu (Triệt mạnh tiền vận trước 30 tuổi, Tuần giảm dần về hậu vận), đòi hỏi kiên trì vượt thử thách ban đầu.`);
+        } else {
+          tuanTrietLines.push(`• <strong>Bản cung án ngữ ${ttLabel}:</strong> Tiết chế bớt xung sát đồng cung nhưng làm nhịp khởi sự ban đầu chậm và kín đáo hơn.`);
         }
-        const badges = items.map(it =>
-          `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold ${it.cls}">${it.layer}: ${it.star} (${it.where} · ${it.chi})</span>`
-        ).join(' ');
-        const kyWarning = (hoaType === 'Hóa Kỵ' && items.some(it => it.where === 'Bản cung' || it.where === 'Đối cung'))
-          ? ' <span class="font-semibold text-plum">(Lưu ý trực chiếu/tọa thủ: dễ vướng điểm nghẽn, hiểu lầm hoặc áp lực tinh thần cần hóa giải bằng sự minh bạch.)</span>'
-          : '';
-        return `
-          <div class="p-2 rounded bg-cream/70 border border-gold-600/20 space-y-1">
-            <div class="flex flex-wrap items-center gap-1">${badges}</div>
-            <p class="text-[11px] text-slateink">${TU_HOA_CONTEXT[hoaType]}${kyWarning}</p>
-          </div>
-        `;
-      }).join('');
+      } else {
+        tuanTrietLines.push('• <strong>Tuần / Triệt bản cung:</strong> Không án ngữ trực tiếp, khí lực cát hung của các sao thể hiện thẳng thắn và trực diện.');
+      }
+      if (doiCung.tuan || doiCung.triet) {
+        tuanTrietLines.push(`• <strong>Đối cung (${doiCung.cungName}):</strong> Có ${doiCung.tuan ? 'Tuần' : ''}${doiCung.tuan && doiCung.triet ? ' &amp; ' : ''}${doiCung.triet ? 'Triệt' : ''} làm giảm bớt một phần xung lực từ đối cung chiếu sang.`);
+      }
 
-      return { p, doiCung, th1, th2, cachCucs, topicDesc, stanceHtml, comboBullets, tuanTrietLines, hoaHtml };
+      const part3Html = `
+        <div class="space-y-3 text-xs">
+          <div class="space-y-1.5">
+            <div class="font-bold text-[#0f172a] uppercase tracking-wide text-[11px]">A. Nhận diện Cách Cục Nam Phái</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${cachCucSummaryHtml}</div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3 rounded-lg bg-cream/80 border border-jade/30 space-y-1.5">
+              <div class="font-bold text-jade uppercase tracking-wide text-[11px]">B. Cát Tinh &amp; Cát Hóa (Lộc – Quyền – Khoa)</div>
+              ${catDetails.length ? catDetails.map(d => `<p class="text-[11px] text-[#0f172a] leading-relaxed">• ${d}</p>`).join('') : '<p class="text-[11px] text-slateink">• Tam Phương ít Lục Cát hội tụ, thành quả chủ yếu đến từ thực lực tự thân của Chính tinh.</p>'}
+              ${goodHoaHtml}
+            </div>
+
+            <div class="p-3 rounded-lg bg-cream/80 border border-plum/30 space-y-1.5">
+              <div class="font-bold text-plum uppercase tracking-wide text-[11px]">C. Sát / Bại Tinh &amp; Hóa Kỵ</div>
+              ${satNotes.map(n => `<p class="text-[11px] text-[#0f172a] leading-relaxed">${n}</p>`).join('')}
+            </div>
+          </div>
+
+          <div class="p-3 rounded-lg bg-cream/80 border border-gold-600/30 space-y-1">
+            <div class="font-bold text-[#b45309] uppercase tracking-wide text-[11px]">D. Tác Động Của Tuần Không &amp; Triệt Lộ</div>
+            ${tuanTrietLines.map(l => `<p class="text-[11px] text-[#0f172a] leading-relaxed">${l}</p>`).join('')}
+          </div>
+        </div>
+      `;
+
+      // =========================================================================
+      // PHẦN 4: CHỦ MẠNH VỀ ĐIỂM GÌ (ƯU THẾ & CÁT CÁCH)
+      // =========================================================================
+      const strengths = [];
+      const brightSelf = p.chinhTinh.filter(s => ['M', 'V', 'Đ'].includes(s.vd));
+      if (brightSelf.length > 0) {
+        strengths.push(`<strong>Chính tinh vững sáng (${brightSelf.map(s => `${s.name} ${s.vd}`).join(', ')}):</strong> Tạo nền tảng cốt lõi chắc chắn và phát huy rõ sở trường tại cung ${p.cungName}.`);
+      } else if (p.chinhTinh.length === 0 && (hasTamKhong || p.tuan || p.triet || borrowedSunMoonBright)) {
+        strengths.push(`<strong>Cung Vô Chính Diệu linh hoạt đắc trợ:</strong> ${hasTamKhong ? 'Đắc Tam Không phản vi kỳ cách' : (p.tuan || p.triet) ? 'Có Tuần/Triệt bảo hộ' : 'Có Nhật Nguyệt sáng chiếu'} giúp thích ứng nhanh nhạy với thời cuộc.`);
+      }
+
+      const goodCachCucs = cachCucs.filter(c => c.type === 'good');
+      if (goodCachCucs.length > 0) {
+        strengths.push(`<strong>Hội đại cách tốt (${goodCachCucs.map(c => c.title.replace(/^Cách Cục:\s*|^Đại Quý Cách:\s*|^Quý Cách:\s*/i, '')).join('; ')}):</strong> Nâng tầm cục diện và khả năng đạt thành tựu vượt trội trong Tam Phương.`);
+      }
+      if (lucCatFound.length > 0) {
+        strengths.push(`<strong>Quý nhân &amp; trợ lực (${lucCatFound.join(', ')}):</strong> Có bạn đồng hành, người nâng đỡ hoặc tài năng học thuật/nghệ thuật bổ trợ đúng lúc.`);
+      }
+      if (goodHoaItems.length > 0) {
+        const hoaNames = [...new Set(goodHoaItems.map(h => h.hoa))];
+        strengths.push(`<strong>Cát hóa kích hoạt (${hoaNames.join(', ')}):</strong> Mang lại dòng chảy cơ hội, uy tín danh tiếng hoặc lợi thế tài lộc tại phương diện ${p.cungName}.`);
+      }
+      if (allSatSet.has('Lộc Tồn') || allSatSet.has('Thiên Mã')) {
+        strengths.push(`<strong>Tài – Dịch tinh (${[allSatSet.has('Lộc Tồn') ? 'Lộc Tồn' : '', allSatSet.has('Thiên Mã') ? 'Thiên Mã' : ''].filter(Boolean).join(' & ')}):</strong> Gia tăng khả năng tích lũy giá trị và xoay chuyển cơ hội thực tế.`);
+      }
+      if (['Tràng Sinh', 'Quan Đới', 'Lâm Quan', 'Đế Vượng'].includes(p.trangSinh) || (p.trangSinh === 'Mộ' && (p.cungName === 'TÀI BẠCH' || p.cungName === 'ĐIỀN TRẠCH'))) {
+        strengths.push(`<strong>Khí lực Vòng Tràng Sinh (${p.trangSinh}):</strong> ${p.trangSinh === 'Mộ' ? 'Đóng thế Nhập Mộ Khố cực kỳ lợi cho giữ gìn, tích sản.' : 'Sinh khí dồi dào giúp mọi kế hoạch tại cung dễ triển khai và thu kết quả.'}`);
+      }
+      if ((p.tuan || p.triet) && hasHamSelf) {
+        strengths.push('<strong>Tuần/Triệt giải Hãm:</strong> Giúp tiết chế mặt tiêu cực của Chính tinh Hãm địa, giảm bớt hung họa.');
+      }
+      if (p.isThan) {
+        strengths.push('<strong>Thế đứng Cung Thân:</strong> Hậu vận sau 30 tuổi có xu hướng tụ khí và tập trung phát triển rõ nét tại cung vị này.');
+      }
+      if (strengths.length === 0) {
+        const protectiveMinor = ['Thiên Đức', 'Nguyệt Đức', 'Long Đức', 'Phúc Đức', 'Giải Thần', 'Bác Sĩ', 'Ân Quang', 'Thiên Quý'].filter(st => selfCatNatal.includes(st) || allSatSet.has(st));
+        strengths.push(
+          protectiveMinor.length
+            ? `<strong>Phúc tinh trợ giải (${protectiveMinor.join(', ')}):</strong> Tuy bố cục không phô trương nhưng có cát khí âm thầm hóa giải biến cố, giữ được sự bình an.`
+            : `<strong>Tính tự lực &amp; ổn định:</strong> Thành quả tại cung ${p.cungName} không phụ thuộc may rủi bên ngoài mà đến từ sự bền bỉ rèn giũa của chính bản thân.`
+        );
+      }
+
+      const part4Html = `<ul class="space-y-2 text-xs text-[#0f172a]">${strengths.map(st => `<li class="flex items-start gap-2"><span class="text-jade font-bold mt-0.5">&#10003;</span><span class="leading-relaxed">${st}</span></li>`).join('')}</ul>`;
+
+      // =========================================================================
+      // PHẦN 5: CHỦ KHUYẾT VỀ ĐIỂM GÌ (HẠN CHẾ, RỦI RO & HÓA GIẢI)
+      // =========================================================================
+      const weaknesses = [];
+      const hamSelf = p.chinhTinh.filter(s => s.vd === 'H');
+      if (hamSelf.length > 0) {
+        weaknesses.push(`<strong>Chính tinh Hãm địa (${hamSelf.map(s => s.name).join(', ')}):</strong> Dễ phát sinh trắc trở, thiếu lực hoặc đi đường vòng trong chuyện ${p.cungName.toLowerCase()}. <em>Hóa giải:</em> Kiên nhẫn tích lũy thực lực, tránh vội vàng đốt cháy giai đoạn và nương theo cát tinh hội chiếu.`);
+      } else if (p.chinhTinh.length === 0 && !p.tuan && !p.triet && !borrowedSunMoonBright) {
+        weaknesses.push(`<strong>Cung Vô Chính Diệu thiếu che chắn:</strong> Tâm lý và hoàn cảnh dễ bị tác động bởi ngoại cảnh hoặc đối cung ${doiCung.cungName}. <em>Hóa giải:</em> Rèn lập trường vững, chọn môi trường/đối tác lành mạnh làm chỗ dựa.`);
+      }
+
+      if (lucSatFound.length > 0) {
+        weaknesses.push(`<strong>Áp lực từ Lục Sát tinh (${lucSatFound.join(', ')}):</strong> Dễ gây cạnh tranh gay gắt, quyết định nóng vội hoặc biến cố bất ngờ. <em>Hóa giải:</em> Giữ cái đầu lạnh, tuân thủ kỷ luật và kiểm soát rủi ro kỹ trước khi hành động.`);
+      }
+      const otherBaiStars = ['Thiên Hình', 'Thiên Diêu', 'Cô Thần', 'Quả Tú', 'Tang Môn', 'Bạch Hổ', 'Thiên Khốc', 'Thiên Hư', 'Đại Hao', 'Tiểu Hao'].filter(st => allSatSet.has(st));
+      if (otherBaiStars.length > 0) {
+        weaknesses.push(`<strong>Ảnh hưởng Bại/Hình tinh (${otherBaiStars.join(', ')}):</strong> Cần đề phòng hao tán, nỗi buồn nội tâm, cô đơn hoặc rắc rối giấy tờ/tình cảm. <em>Hóa giải:</em> Minh bạch tài chính &amp; hợp đồng, mở lòng chia sẻ và chăm sóc đời sống tinh thần.`);
+      }
+      if (kyHoaItems.length > 0) {
+        weaknesses.push(`<strong>Tác động của Hóa Kỵ (${kyHoaItems.map(k => `${k.layer} tại ${k.where}`).join(', ')}):</strong> Điểm nghẽn về lời ăn tiếng nói, hiểu lầm hoặc áp lực tinh thần. <em>Hóa giải:</em> Giao tiếp từ tốn, rõ ràng văn bản và tránh phản ứng cảm tính lúc nóng giận.`);
+      }
+      if ((p.tuan || p.triet) && p.chinhTinh.some(s => ['M', 'V'].includes(s.vd))) {
+        weaknesses.push(`<strong>Tuần/Triệt kìm hãm sao Miếu Vượng:</strong> Khiến công danh hoặc thành quả tại cung ${p.cungName} thường đến chậm, phải trải qua rèn luyện buổi đầu. <em>Hóa giải:</em> Coi giai đoạn đầu là thời gian tích lũy; kiên trì qua mốc 30 tuổi (khi Triệt giảm dần) thế vận sẽ hanh thông.`);
+      }
+      if (['Suy', 'Bệnh', 'Tử', 'Tuyệt'].includes(p.trangSinh) || p.trangSinh === 'Mộc Dục') {
+        weaknesses.push(`<strong>Trạng thái Vòng Tràng Sinh (${p.trangSinh}):</strong> ${p.trangSinh === 'Mộc Dục' ? 'Dễ dao động, thay đổi cảm xúc và thiếu ổn định.' : 'Khí lực thu liễm hoặc hao mòn bề mặt, không hợp đánh nhanh thắng nhanh.'} <em>Hóa giải:</em> Làm việc chắc từng bước, ưu tiên chiều sâu và giữ cân bằng sức khỏe.`);
+      }
+      if (weaknesses.length === 0) {
+        weaknesses.push(`<strong>Cân bằng khi ở thế thuận:</strong> Tuy ít hung sát lớn xâm phạm, vẫn cần tránh tâm lý chủ quan khi đang ở vận thuận (hoặc áp lực cạnh tranh ngầm nếu có Hóa Quyền). <em>Hóa giải:</em> Giữ sự khiêm nhường, dự phòng phương án an toàn và tu dưỡng phúc đức bền lâu.`);
+      }
+
+      const part5Html = `<ul class="space-y-2 text-xs text-[#0f172a]">${weaknesses.map(w => `<li class="flex items-start gap-2"><span class="text-[#b45309] font-bold mt-0.5">&#9888;</span><span class="leading-relaxed">${w}</span></li>`).join('')}</ul>`;
+
+      return { p, doiCung, th1, th2, cachCucs, part1Html, part2Html, part3Html, part4Html, part5Html };
     }
 
-    // 4. PHÂN TÍCH DỰ BÁO ĐẠI HẠN 10 NĂM & TIỂU HẠN / LƯU NIÊN TỪNG NĂM
+    // PHÂN TÍCH DỰ BÁO ĐẠI HẠN 10 NĂM & TIỂU HẠN / LƯU NIÊN TỪNG NĂM
     function analyzeAnnualForecast(chart, dhPalace) {
       const m = chart.meta;
       const thPalace = chart.palaces[m.tieuHanViewPos];
       const lttPalace = chart.palaces[m.viewCC.chiIdx];
 
-      // Đánh giá Đại Hạn 10 năm
       const dhAnalysis = analyzePalaceTamHop(chart, dhPalace.chiIdx);
       const dhBrightStars = dhPalace.chinhTinh.filter(s => ['M', 'V', 'Đ'].includes(s.vd));
       const dhHamStars = dhPalace.chinhTinh.filter(s => s.vd === 'H');
@@ -2361,7 +2846,6 @@
       else if (dhHamStars.length > 0 || dhAnalysis.lucSatFound.length >= 3) dhTone = 'nhiều thử thách và biến động, cần kiên trì và cẩn trọng trong các quyết định lớn';
       else if (dhPalace.chinhTinh.length === 0) dhTone = `Vô Chính Diệu${dhPalace.tuan || dhPalace.triet ? ' đắc Tuần/Triệt, linh hoạt chuyển biến' : ', cần nương tựa vào thời thế và đối cung'}`;
 
-      // Thu thập 9 sao Lưu Niên + Lưu Tứ Hóa trong Tam Phương của cung Tiểu Hạn năm xem hạn
       const thDoi = chart.palaces[mod12(thPalace.chiIdx + 6)];
       const th1 = chart.palaces[mod12(thPalace.chiIdx + 4)];
       const th2 = chart.palaces[mod12(thPalace.chiIdx + 8)];
@@ -2376,7 +2860,6 @@
       const luuNamesSet = new Set(luuStarsInTH.map(x => x.name));
       const lnHoaInTH = (m.luuNienTuHoa || []).filter(h => thTptcSet.has(h.chiIdx));
 
-      // Kết luận cụ thể 3 phương diện
       const hasLuuLoc = luuNamesSet.has('L.Lộc Tồn') || lnHoaInTH.some(h => h.short === 'L.Lộc');
       const hasLuuQuyenKhoa = lnHoaInTH.some(h => h.short === 'L.Quyền' || h.short === 'L.Khoa');
       const hasLuuMa = luuNamesSet.has('L.Thiên Mã');
@@ -2449,17 +2932,17 @@
       document.getElementById('lg-title').textContent = `Luận Giải Cung ${p.cungName} (${p.canName} ${p.chiName})${p.isThan ? ' <Cung Thân>' : ''} — Đại Hạn ${p.daiHan}–${p.daiHan + 9} Tuổi`;
 
       document.getElementById('lg-tamphuong-badges').innerHTML = `
-        <span class="px-2.5 py-1 rounded-full bg-navy-900 text-gold-400 font-semibold">Bản Cung: ${p.cungName} (${p.chiName})</span>
+        <span class="px-2.5 py-1 rounded-full bg-[#0f172a] text-gold-400 font-semibold">Bản Cung: ${p.cungName} (${p.chiName})</span>
         <span class="px-2.5 py-1 rounded-full bg-plum/15 text-plum border border-plum/40 font-semibold">Xung Chiếu: ${doiCung.cungName} (${doiCung.chiName})</span>
         <span class="px-2.5 py-1 rounded-full bg-jade/15 text-jade border border-jade/40 font-semibold">Tam Hợp: ${th1.cungName} (${th1.chiName}) &amp; ${th2.cungName} (${th2.chiName})</span>
       `;
 
       document.getElementById('lg-cachcuc').innerHTML = `
-        <h4 class="font-serif-title text-sm font-bold text-navy-900 mb-2">NHẬN DIỆN CÁCH CỤC NAM PHÁI (TAM PHƯƠNG TỨ CHÍNH)</h4>
+        <h4 class="font-serif-title text-sm font-bold text-[#0f172a] mb-2">NHẬN DIỆN CÁCH CỤC NAM PHÁI (TAM PHƯƠNG TỨ CHÍNH)</h4>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
           ${cachCucs.map(cc => `
             <div class="p-3 rounded-lg border ${cc.type === 'warn' ? 'bg-plum/10 border-plum/40' : 'bg-cream border-gold-600/30'}">
-              <div class="font-bold text-xs sm:text-sm ${cc.type === 'warn' ? 'text-plum' : 'text-navy-900'}">${cc.title}</div>
+              <div class="font-bold text-xs sm:text-sm ${cc.type === 'warn' ? 'text-plum' : 'text-[#0f172a]'}">${cc.title}</div>
               <p class="text-xs text-slateink mt-1 leading-relaxed">${cc.desc}</p>
             </div>
           `).join('')}
@@ -2467,67 +2950,86 @@
       `;
 
       document.getElementById('lg-content').innerHTML = `
-        <!-- CARD 1: CHỦ ĐỀ CỐT LÕI CỦA CUNG VỊ -->
-        <div class="bg-ivory rounded-xl border-2 border-gold-600/40 shadow-sm overflow-hidden flex flex-col">
-          <div class="bg-navy-900 px-4 py-2.5 border-b border-gold-500/60">
-            <h4 class="font-serif-title text-xs sm:text-sm font-bold text-gold-400 tracking-wide">1. CHỦ ĐỀ CỐT LÕI CỦA CUNG ${p.cungName.toUpperCase()}</h4>
+        <!-- CARD 1: TỔNG QUAN CUNG VỊ & VÒNG TRÀNG SINH -->
+        <div class="lg-section-card bg-[#faf8f5] rounded-xl border-2 border-gold-600/40 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-[#0f172a] px-4 py-2.5 border-b border-gold-500/60 flex items-center justify-between gap-2">
+            <h4 class="font-serif-title text-xs sm:text-sm font-bold text-gold-400 tracking-wide">1. TỔNG QUAN CUNG VỊ &amp; VÒNG TRÀNG SINH</h4>
+            <span class="text-[11px] font-semibold text-[#e5c158]">${p.trangSinh}</span>
           </div>
-          <div class="p-4 space-y-3 flex-1">
-            <p class="text-xs text-navy-900 bg-cream/80 p-2.5 rounded-lg border border-gold-600/20"><strong>Ý nghĩa cung vị:</strong> ${sec.topicDesc}</p>
-            <div class="space-y-2">${sec.stanceHtml}</div>
-            <p class="text-xs text-slateink pt-1 border-t border-gold-600/20">• <strong>Vòng Tràng Sinh:</strong> ${p.trangSinh} • <strong>Thái Tuế:</strong> ${p.thaiTueStar} • <strong>Tướng Tinh:</strong> ${p.tuongTinhStar} • <strong>Lưu Nguyệt:</strong> Tháng ${p.thangAm} Âm.</p>
-          </div>
-        </div>
-
-        <!-- CARD 2: PHÂN TÍCH TỔ HỢP SAO & TAM PHƯƠNG TỨ CHÍNH -->
-        <div class="bg-ivory rounded-xl border-2 border-gold-600/40 shadow-sm overflow-hidden flex flex-col">
-          <div class="bg-navy-900 px-4 py-2.5 border-b border-gold-500/60">
-            <h4 class="font-serif-title text-xs sm:text-sm font-bold text-gold-400 tracking-wide">2. TỔ HỢP SAO &amp; TAM PHƯƠNG TỨ CHÍNH</h4>
-          </div>
-          <div class="p-4 space-y-2.5 flex-1 text-xs text-navy-900">
-            <div class="space-y-2">${sec.comboBullets.map(b => `<p>${b}</p>`).join('')}</div>
-            <div class="pt-2 border-t border-gold-600/20 space-y-1.5 text-slateink">
-              ${sec.tuanTrietLines.map(l => `<p>${l}</p>`).join('')}
-            </div>
+          <div class="p-4 space-y-2.5 flex-1">
+            ${sec.part1Html}
           </div>
         </div>
 
-        <!-- CARD 3: TÁC ĐỘNG CỦA TỨ HÓA (LỘC - QUYỀN - KHOA - KỴ) -->
-        <div class="bg-ivory rounded-xl border-2 border-gold-600/40 shadow-sm overflow-hidden flex flex-col">
-          <div class="bg-navy-900 px-4 py-2.5 border-b border-gold-500/60">
-            <h4 class="font-serif-title text-xs sm:text-sm font-bold text-gold-400 tracking-wide">3. TÁC ĐỘNG TỨ HÓA (LỘC – QUYỀN – KHOA – KỴ)</h4>
+        <!-- CARD 2: PHÂN TÍCH CHÍNH TINH & THẾ ĐỨNG TẠI CUNG -->
+        <div class="lg-section-card bg-[#faf8f5] rounded-xl border-2 border-gold-600/40 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-[#0f172a] px-4 py-2.5 border-b border-gold-500/60 flex items-center justify-between gap-2">
+            <h4 class="font-serif-title text-xs sm:text-sm font-bold text-gold-400 tracking-wide">2. PHÂN TÍCH CHÍNH TINH &amp; THẾ ĐỨNG TẠI CUNG</h4>
+            <span class="text-[11px] font-semibold text-[#e5c158]">${p.chinhTinh.length ? p.chinhTinh.map(s => `${s.name}(${s.vd})`).join(' · ') : 'Vô Chính Diệu'}</span>
           </div>
-          <div class="p-4 space-y-2 flex-1">
-            ${sec.hoaHtml}
+          <div class="p-4 space-y-2.5 flex-1">
+            ${sec.part2Html}
           </div>
         </div>
 
-        <!-- CARD 4: DỰ BÁO VẬN HẠN: ĐẠI HẠN 10 NĂM & TIỂU HẠN / LƯU NIÊN -->
-        <div class="bg-ivory rounded-xl border-2 border-gold-600/40 shadow-sm overflow-hidden flex flex-col">
-          <div class="bg-navy-900 px-4 py-2.5 border-b border-gold-500/60">
-            <h4 class="font-serif-title text-xs sm:text-sm font-bold text-gold-400 tracking-wide">4. DỰ BÁO VẬN HẠN: ĐẠI HẠN &amp; NĂM ${chart.meta.viewYear} (${chart.meta.tuoiMu} TUỔI)</h4>
+        <!-- CARD 3: TƯƠNG TÁC PHỤ TINH & TAM PHƯƠNG TỨ CHÍNH -->
+        <div class="lg-section-card lg:col-span-2 bg-[#faf8f5] rounded-xl border-2 border-gold-600/40 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-[#0f172a] px-4 py-2.5 border-b border-gold-500/60 flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-serif-title text-xs sm:text-sm font-bold text-gold-400 tracking-wide">3. TƯƠNG TÁC PHỤ TINH &amp; TAM PHƯƠNG TỨ CHÍNH</h4>
+            <span class="text-[11px] font-semibold text-parchment">${th1.chiName} – ${p.chiName} – ${th2.chiName} | Đối ${doiCung.chiName}</span>
           </div>
-          <div class="p-4 space-y-2.5 flex-1 text-xs">
-            <div class="p-2.5 rounded-lg bg-cream/80 border border-gold-600/25 space-y-1">
-              <div class="font-bold text-navy-900">• Đại Hạn 10 Năm: ĐH ${forecast.dhPalace.daiHan}–${forecast.dhPalace.daiHan + 9} tuổi tại cung ${forecast.dhPalace.cungName} (${forecast.dhPalace.canName} ${forecast.dhPalace.chiName})</div>
-              <p class="text-slateink">Chính tinh cung ĐH: <strong>${forecast.dhPalace.chinhTinh.map(s => `${s.name}(${s.vd})`).join(', ') || 'Vô Chính Diệu'}</strong>. Tổng quan 10 năm: ${forecast.dhTone}.</p>
-            </div>
+          <div class="p-4 flex-1">
+            ${sec.part3Html}
+          </div>
+        </div>
 
-            <div class="p-2.5 rounded-lg bg-cream/80 border border-gold-600/25 space-y-1">
-              <div class="font-bold text-amberdeep">• Tiểu Hạn &amp; Lưu Thái Tuế năm ${chart.meta.viewYear} (${chart.meta.viewCC.text})</div>
-              <p class="text-slateink">Tiểu Hạn đóng tại <strong>${forecast.thPalace.cungName} (${forecast.thPalace.chiName})</strong> • Lưu Thái Tuế đóng tại <strong>${forecast.lttPalace.cungName} (${forecast.lttPalace.chiName})</strong>.</p>
-              <p class="text-slateink">9 Sao Lưu Niên tại Tam Phương Tiểu Hạn: <strong class="text-navy-900">${forecast.luuStarsInTH.map(x => `${x.name} (${x.chiName})`).join(', ') || 'Không có'}</strong>.</p>
-              <p class="text-slateink">Lưu Tứ Hóa kích hoạt Tiểu Hạn: <strong class="text-navy-900">${forecast.lnHoaInTH.map(h => `${h.short}: ${h.star}`).join(', ') || 'Không kích hoạt trực tiếp'}</strong>.</p>
-            </div>
+        <!-- CARD 4: CHỦ MẠNH VỀ ĐIỂM GÌ (ƯU THẾ & CÁT CÁCH) -->
+        <div class="lg-section-card bg-[#faf8f5] rounded-xl border-2 border-jade/45 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-[#0f172a] px-4 py-2.5 border-b border-gold-500/60">
+            <h4 class="font-serif-title text-xs sm:text-sm font-bold text-gold-400 tracking-wide">4. CHỦ MẠNH VỀ ĐIỂM GÌ (ƯU THẾ &amp; CÁT CÁCH)</h4>
+          </div>
+          <div class="p-4 flex-1">
+            ${sec.part4Html}
+          </div>
+        </div>
 
-            <div class="space-y-1.5 pt-1 text-navy-900">
-              <p>• <strong class="text-jade">Công việc &amp; Tài lộc:</strong> ${forecast.workConclusion}</p>
-              <p>• <strong class="text-gold-700">Tình cảm &amp; Gia đạo:</strong> ${forecast.loveConclusion}</p>
-              <p>• <strong class="text-plum">Sức khỏe, Đi lại &amp; Giấy tờ:</strong> ${forecast.healthConclusion}</p>
-            </div>
+        <!-- CARD 5: CHỦ KHUYẾT VỀ ĐIỂM GÌ (HẠN CHẾ, RỦI RO & HÓA GIẢI) -->
+        <div class="lg-section-card bg-[#faf8f5] rounded-xl border-2 border-[#b45309]/45 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-[#0f172a] px-4 py-2.5 border-b border-gold-500/60">
+            <h4 class="font-serif-title text-xs sm:text-sm font-bold text-gold-400 tracking-wide">5. CHỦ KHUYẾT VỀ ĐIỂM GÌ (HẠN CHẾ, RỦI RO &amp; HÓA GIẢI)</h4>
+          </div>
+          <div class="p-4 flex-1">
+            ${sec.part5Html}
           </div>
         </div>
       `;
+
+      const vanHanEl = document.getElementById('lg-vanhan');
+      if (vanHanEl) {
+        vanHanEl.innerHTML = `
+          <div class="bg-[#faf8f5] rounded-xl border-2 border-gold-600/40 shadow-sm overflow-hidden">
+            <div class="bg-[#0f172a] px-4 py-2.5 border-b border-gold-500/60 flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-serif-title text-xs sm:text-sm font-bold text-gold-400 tracking-wide">DỰ BÁO VẬN HẠN: ĐẠI HẠN 10 NĂM &amp; LƯU NIÊN NĂM ${chart.meta.viewYear} (${chart.meta.tuoiMu} TUỔI)</h4>
+              <span class="text-[11px] font-semibold text-parchment">${chart.meta.viewCC.text}</span>
+            </div>
+            <div class="p-4 grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-cream/80 border border-gold-600/25 space-y-1.5">
+                <div class="font-bold text-[#0f172a]">• Đại Hạn 10 Năm: ĐH ${forecast.dhPalace.daiHan}–${forecast.dhPalace.daiHan + 9} tuổi tại cung ${forecast.dhPalace.cungName} (${forecast.dhPalace.canName} ${forecast.dhPalace.chiName})</div>
+                <p class="text-slateink">Chính tinh cung ĐH: <strong>${forecast.dhPalace.chinhTinh.map(s => `${s.name}(${s.vd})`).join(', ') || 'Vô Chính Diệu'}</strong>. Tổng quan 10 năm: ${forecast.dhTone}.</p>
+                <div class="font-bold text-[#b45309] pt-1">• Tiểu Hạn &amp; Lưu Thái Tuế năm ${chart.meta.viewYear} (${chart.meta.viewCC.text})</div>
+                <p class="text-slateink">Tiểu Hạn đóng tại <strong>${forecast.thPalace.cungName} (${forecast.thPalace.chiName})</strong> • Lưu Thái Tuế đóng tại <strong>${forecast.lttPalace.cungName} (${forecast.lttPalace.chiName})</strong>.</p>
+                <p class="text-slateink">9 Sao Lưu Niên tại Tam Phương Tiểu Hạn: <strong class="text-[#0f172a]">${forecast.luuStarsInTH.map(x => `${x.name} (${x.chiName})`).join(', ') || 'Không có'}</strong>.</p>
+                <p class="text-slateink">Lưu Tứ Hóa kích hoạt Tiểu Hạn: <strong class="text-[#0f172a]">${forecast.lnHoaInTH.map(h => `${h.short}: ${h.star}`).join(', ') || 'Không kích hoạt trực tiếp'}</strong>.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-cream/80 border border-gold-600/25 space-y-2 text-[#0f172a]">
+                <p>• <strong class="text-jade">Công việc &amp; Tài lộc:</strong> ${forecast.workConclusion}</p>
+                <p>• <strong class="text-[#b45309]">Tình cảm &amp; Gia đạo:</strong> ${forecast.loveConclusion}</p>
+                <p>• <strong class="text-plum">Sức khỏe, Đi lại &amp; Giấy tờ:</strong> ${forecast.healthConclusion}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
     }
 
     function openFullReportModal() {
@@ -2538,12 +3040,12 @@
       const dhTuHoaList = computeDaiHanTuHoa(currentChart, activeDhChi);
       const forecast = analyzeAnnualForecast(currentChart, currentChart.palaces[activeDhChi]);
 
-      // Sắp xếp 12 cung theo thứ tự chuẩn: Mệnh (0) -> Phụ Mẫu (1) -> ... -> Huynh Đệ (11)
+      // Sắp xếp 12 cung theo thứ tự chuẩn: Mệnh (0) -> Huynh Đệ -> ... -> Phụ Mẫu (11)
       const orderedPalaces = [...currentChart.palaces].sort((a, b) => a.cungIndex - b.cungIndex);
       const sortedDaiHan = [...currentChart.palaces].sort((a, b) => a.daiHan - b.daiHan);
 
       const headerTitle = document.getElementById('full-report-header-title');
-      if (headerTitle) headerTitle.textContent = `Bản Luận Giải Toàn Diện — ${m.name} (${m.amDuongStr})`;
+      if (headerTitle) headerTitle.textContent = `Bản Luận Giải Toàn Bộ 12 Cung — ${m.name} (${m.amDuongStr})`;
 
       const bodyEl = document.getElementById('full-report-body');
       bodyEl.innerHTML = `
@@ -2551,10 +3053,10 @@
         <div class="report-card bg-cream border-2 border-gold-600/50 rounded-xl p-4 sm:p-5 space-y-2">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gold-600/35 pb-2.5">
             <div>
-              <div class="text-[10px] uppercase tracking-widest text-gold-700 font-bold">${escapeHtml(brandName)} • Mệnh Lý Thiên Cơ Nam Phái</div>
-              <h2 class="font-serif-title text-xl font-extrabold text-navy-900">${escapeHtml(m.name)} — ${m.amDuongStr}</h2>
+              <div class="text-[10px] uppercase tracking-widest text-[#b45309] font-bold">${escapeHtml(brandName)} • Mệnh Lý Thiên Cơ Nam Phái</div>
+              <h2 class="font-serif-title text-xl font-extrabold text-[#0f172a]">${escapeHtml(m.name)} — ${m.amDuongStr}</h2>
             </div>
-            <div class="text-xs font-semibold text-navy-900 text-right">
+            <div class="text-xs font-semibold text-[#0f172a] sm:text-right">
               <div>${m.cucName} • Mệnh: ${m.banMenh.name}</div>
               <div class="text-jade">${m.amDuongLyStr} • ${m.menhCucRelation.text}</div>
             </div>
@@ -2569,31 +3071,44 @@
           </div>
         </div>
 
-        <!-- LUẬN GIẢI TOÀN BỘ 12 CUNG -->
-        <div class="space-y-4">
-          <h3 class="font-serif-title text-base sm:text-lg font-bold text-navy-900 border-b-2 border-gold-600/40 pb-1">PHẦN I: LUẬN GIẢI CHI TIẾT 12 CUNG</h3>
+        <!-- LUẬN GIẢI TOÀN BỘ 12 CUNG (ĐẦY ĐỦ 5 PHẦN CHO MỖI CUNG) -->
+        <div class="space-y-5">
+          <h3 class="font-serif-title text-base sm:text-lg font-bold text-[#0f172a] border-b-2 border-gold-600/40 pb-1">PHẦN I: LUẬN GIẢI CHI TIẾT TOÀN BỘ 12 CUNG (5 MỤC CHUYÊN SÂU)</h3>
           ${orderedPalaces.map((palace, idx) => {
             const sec = buildSinglePalaceAnalysisSections(currentChart, palace.chiIdx, dhTuHoaList);
             return `
-              <div class="report-card bg-white border border-gold-600/40 rounded-xl overflow-hidden shadow-sm">
-                <div class="bg-navy-900 px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+              <div class="report-card bg-[#faf8f5] border-2 border-gold-600/45 rounded-xl overflow-hidden shadow-sm">
+                <div class="bg-[#0f172a] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-gold-500/60">
                   <div class="font-serif-title font-bold text-xs sm:text-sm text-gold-400">
                     ${idx + 1}. CUNG ${palace.cungName.toUpperCase()} (${palace.canName} ${palace.chiName})${palace.isThan ? ' <CUNG THÂN>' : ''} — ĐH ${palace.daiHan}–${palace.daiHan + 9}t
                   </div>
-                  <div class="text-[11px] text-parchment">
-                    ${palace.chinhTinh.map(s => `${s.name}(${s.vd})`).join(' · ') || 'Vô Chính Diệu'}
+                  <div class="text-[11px] text-parchment font-medium">
+                    ${palace.chinhTinh.map(s => `${s.name}(${s.vd})`).join(' · ') || 'Vô Chính Diệu'} • Vòng TS: ${palace.trangSinh}
                   </div>
                 </div>
-                <div class="p-3.5 sm:p-4 space-y-2.5 text-xs">
-                  <p class="text-navy-900"><strong>Chủ đề cung vị:</strong> ${sec.topicDesc}</p>
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${sec.stanceHtml}</div>
-                  <div class="bg-cream/60 p-2.5 rounded-lg border border-gold-600/20 space-y-1">
-                    <div class="font-bold text-navy-900">Cách cục &amp; Tổ hợp Tam Phương (${sec.th1.chiName} – ${sec.p.chiName} – ${sec.th2.chiName} | Đối ${sec.doiCung.chiName}):</div>
-                    ${sec.cachCucs.map(c => `<p>• <strong>${c.title}:</strong> ${c.desc}</p>`).join('')}
-                    ${sec.comboBullets.map(b => `<p>${b}</p>`).join('')}
-                    ${sec.tuanTrietLines.map(l => `<p>${l}</p>`).join('')}
+                <div class="p-4 space-y-3.5 text-xs">
+                  <div class="space-y-1.5">
+                    <div class="font-serif-title font-bold text-[#0f172a] border-l-4 border-[#b45309] pl-2">1. Tổng Quan Cung Vị &amp; Vòng Tràng Sinh</div>
+                    ${sec.part1Html}
                   </div>
-                  <div class="space-y-1">${sec.hoaHtml}</div>
+                  <div class="space-y-1.5">
+                    <div class="font-serif-title font-bold text-[#0f172a] border-l-4 border-[#b45309] pl-2">2. Phân Tích Chính Tinh &amp; Thế Đứng Tại Cung</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${sec.part2Html}</div>
+                  </div>
+                  <div class="space-y-1.5">
+                    <div class="font-serif-title font-bold text-[#0f172a] border-l-4 border-[#b45309] pl-2">3. Tương Tác Phụ Tinh &amp; Tam Phương Tứ Chính</div>
+                    ${sec.part3Html}
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="p-3 rounded-lg bg-cream/70 border border-jade/35 space-y-1.5">
+                      <div class="font-serif-title font-bold text-jade">4. Chủ Mạnh Về Điểm Gì (Ưu Thế &amp; Cát Cách)</div>
+                      ${sec.part4Html}
+                    </div>
+                    <div class="p-3 rounded-lg bg-cream/70 border border-[#b45309]/35 space-y-1.5">
+                      <div class="font-serif-title font-bold text-[#b45309]">5. Chủ Khuyết Về Điểm Gì (Hạn Chế, Rủi Ro &amp; Hóa Giải)</div>
+                      ${sec.part5Html}
+                    </div>
+                  </div>
                 </div>
               </div>
             `;
@@ -2602,15 +3117,15 @@
 
         <!-- TỔNG LUẬN VẬN HẠN: 12 ĐẠI HẠN & TIỂU HẠN NĂM XEM -->
         <div class="report-card space-y-3">
-          <h3 class="font-serif-title text-base sm:text-lg font-bold text-navy-900 border-b-2 border-gold-600/40 pb-1">PHẦN II: LỘ TRÌNH 12 ĐẠI HẠN (10 NĂM) &amp; DỰ BÁO NĂM ${m.viewYear}</h3>
+          <h3 class="font-serif-title text-base sm:text-lg font-bold text-[#0f172a] border-b-2 border-gold-600/40 pb-1">PHẦN II: LỘ TRÌNH 12 ĐẠI HẠN (10 NĂM) &amp; DỰ BÁO NĂM ${m.viewYear}</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
             ${sortedDaiHan.map(dh => {
               const isActive = (dh.chiIdx === activeDhChi);
               const f = analyzeAnnualForecast(currentChart, dh);
               return `
-                <div class="p-3 rounded-lg border ${isActive ? 'bg-cream border-gold-600 ring-1 ring-gold-500' : 'bg-white border-gold-600/30'} space-y-1">
-                  <div class="font-bold text-navy-900">ĐH ${dh.daiHan}–${dh.daiHan + 9} tuổi: ${dh.cungName} (${dh.canName} ${dh.chiName})</div>
-                  <div class="text-[11px] text-amberdeep font-semibold">${dh.chinhTinh.map(s => `${s.name}(${s.vd})`).join(', ') || 'Vô Chính Diệu'}</div>
+                <div class="p-3 rounded-lg border ${isActive ? 'bg-cream border-gold-600 ring-1 ring-gold-500' : 'bg-[#faf8f5] border-gold-600/30'} space-y-1">
+                  <div class="font-bold text-[#0f172a]">ĐH ${dh.daiHan}–${dh.daiHan + 9} tuổi: ${dh.cungName} (${dh.canName} ${dh.chiName})</div>
+                  <div class="text-[11px] text-[#b45309] font-semibold">${dh.chinhTinh.map(s => `${s.name}(${s.vd})`).join(', ') || 'Vô Chính Diệu'}</div>
                   <p class="text-[11px] text-slateink">${f.dhTone}.</p>
                 </div>
               `;
@@ -2618,11 +3133,11 @@
           </div>
 
           <div class="bg-cream border-2 border-gold-600/45 rounded-xl p-4 space-y-1.5 text-xs">
-            <div class="font-serif-title font-bold text-sm text-navy-900">DỰ BÁO CHI TIẾT NĂM ${m.viewYear} (${m.viewCC.text} — ${m.tuoiMu} TUỔI ÂM)</div>
+            <div class="font-serif-title font-bold text-sm text-[#0f172a]">DỰ BÁO CHI TIẾT NĂM ${m.viewYear} (${m.viewCC.text} — ${m.tuoiMu} TUỔI ÂM)</div>
             <p>• <strong>Tiểu Hạn &amp; Lưu Thái Tuế:</strong> Tiểu hạn tại <strong>${forecast.thPalace.cungName} (${forecast.thPalace.chiName})</strong> • Lưu Thái Tuế tại <strong>${forecast.lttPalace.cungName} (${forecast.lttPalace.chiName})</strong>.</p>
             <p>• <strong>9 Sao Lưu Niên trong Tam Phương Tiểu Hạn:</strong> ${forecast.luuStarsInTH.map(x => `${x.name}(${x.chiName})`).join(', ')}.</p>
             <p>• <strong class="text-jade">Công việc &amp; Tài lộc:</strong> ${forecast.workConclusion}</p>
-            <p>• <strong class="text-gold-700">Tình cảm &amp; Gia đạo:</strong> ${forecast.loveConclusion}</p>
+            <p>• <strong class="text-[#b45309]">Tình cảm &amp; Gia đạo:</strong> ${forecast.loveConclusion}</p>
             <p>• <strong class="text-plum">Sức khỏe &amp; Thị phi giấy tờ:</strong> ${forecast.healthConclusion}</p>
           </div>
         </div>
