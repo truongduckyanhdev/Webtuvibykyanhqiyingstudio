@@ -94,11 +94,21 @@
     .sat-tinh { color: #5B2C6F; }     /* Sát tinh: Tím than */
     .bai-tinh { color: #6E473B; }     /* Bại tinh: Nâu đất */
 
-    /* Huy hiệu Tứ Hóa thanh nhã */
+    /* Huy hiệu Tứ Hóa thanh nhã (Bản Mệnh, Đại Hạn, Lưu Niên) */
     .badge-loc { background-color: #E6F4F0; color: #136F56; border: 1px solid #136F56; }
     .badge-quyen { background-color: #FEF3C7; color: #92400E; border: 1px solid #B45309; }
     .badge-khoa { background-color: #E0E7FF; color: #1E3A8A; border: 1px solid #1E40AF; }
     .badge-ky { background-color: #F3E8FF; color: #581C87; border: 1px solid #6B21A8; }
+
+    .badge-dh-loc { background-color: #F0FDF9; color: #157A5E; border: 1px dashed #157A5E; }
+    .badge-dh-quyen { background-color: #FFFBEB; color: #B45309; border: 1px dashed #B45309; }
+    .badge-dh-khoa { background-color: #EEF2FF; color: #1E40AF; border: 1px dashed #1E40AF; }
+    .badge-dh-ky { background-color: #FAF5FF; color: #5B2C6F; border: 1px dashed #5B2C6F; }
+
+    .badge-ln-loc { background-color: #0F1E36; color: #6EE7B7; border: 1px solid #157A5E; }
+    .badge-ln-quyen { background-color: #0F1E36; color: #FCD34D; border: 1px solid #B45309; }
+    .badge-ln-khoa { background-color: #0F1E36; color: #93C5FD; border: 1px solid #1E40AF; }
+    .badge-ln-ky { background-color: #0F1E36; color: #D8B4FE; border: 1px solid #6B21A8; }
 
     /* Lưới Thiên Bàn 4x4 cố định đều nhau 100% */
     .tuvi-grid {
@@ -198,7 +208,7 @@
       display: none;
     }
 
-    /* Highlight Tam Phương Tứ Chính */
+    /* Highlight Tam Phương Tứ Chính & Vận Hạn Động */
     .palace-active {
       background-color: #FFFDF7 !important;
       box-shadow: inset 0 0 0 2.5px #B8860B;
@@ -210,6 +220,25 @@
     .palace-xungchieu {
       background-color: #F2EDF8 !important;
       box-shadow: inset 0 0 0 1.5px #5B2C6F;
+    }
+    .palace-nguyethan-ring {
+      outline: 2px solid #B45309;
+      outline-offset: -4px;
+    }
+    .btn-daihan {
+      transition: all 0.15s ease;
+      border-radius: 4px;
+      padding: 1px 4px;
+      cursor: pointer;
+    }
+    .btn-daihan:hover {
+      background-color: rgba(212, 175, 55, 0.25);
+      color: #0F1E36;
+    }
+    .btn-daihan-active {
+      background-color: #0F1E36;
+      color: #E5C158 !important;
+      box-shadow: 0 1px 3px rgba(9, 18, 33, 0.25);
     }
 
     /* Trung Cung 2x2 */
@@ -421,26 +450,57 @@
       </div>
 
       <!-- Thanh Công Cụ Thao Tác Lá Số -->
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-navy-900 text-ivory px-4 py-3 rounded-xl border border-gold-600 no-print">
-        <div class="flex flex-wrap items-center gap-3 text-xs">
-          <span class="font-semibold text-gold-400">Chú giải Ngũ Hành &amp; Sao:</span>
-          <span class="px-2 py-0.5 rounded bg-ivory text-navy-900 font-semibold el-kim">Kim</span>
-          <span class="px-2 py-0.5 rounded bg-ivory text-navy-900 font-semibold el-moc">Mộc</span>
-          <span class="px-2 py-0.5 rounded bg-ivory text-navy-900 font-semibold el-thuy">Thủy</span>
-          <span class="px-2 py-0.5 rounded bg-ivory text-navy-900 font-semibold el-hoa">Hỏa</span>
-          <span class="px-2 py-0.5 rounded bg-ivory text-navy-900 font-semibold el-tho">Thổ</span>
-          <span class="hidden md:inline text-parchment">| Nhấp vào cung bất kỳ để xem Tam Phương Tứ Chính &amp; Luận Giải</span>
+      <div class="bg-navy-900 text-ivory px-4 py-3 rounded-xl border border-gold-600 space-y-3 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
+            <span class="font-semibold text-gold-400">Ngũ Hành:</span>
+            <span class="px-2 py-0.5 rounded bg-ivory text-navy-900 font-semibold el-kim">Kim</span>
+            <span class="px-2 py-0.5 rounded bg-ivory text-navy-900 font-semibold el-moc">Mộc</span>
+            <span class="px-2 py-0.5 rounded bg-ivory text-navy-900 font-semibold el-thuy">Thủy</span>
+            <span class="px-2 py-0.5 rounded bg-ivory text-navy-900 font-semibold el-hoa">Hỏa</span>
+            <span class="px-2 py-0.5 rounded bg-ivory text-navy-900 font-semibold el-tho">Thổ</span>
+            <span class="hidden lg:inline text-parchment">| Nhấp cung xem Tam Hợp • Nhấp số ĐH để đổi Đại Hạn Tứ Hóa</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-save-chart" class="px-3 py-1.5 rounded-lg bg-jade hover:bg-jade/90 text-white text-xs font-medium transition flex items-center gap-1.5 cursor-pointer">
+              <span>Lưu Hồ Sơ</span>
+            </button>
+            <button id="btn-export-png" class="px-3 py-1.5 rounded-lg bg-ivory hover:bg-gold-400 text-navy-900 border border-gold-500 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+              <span>Lưu ảnh lá số (PNG)</span>
+            </button>
+            <button id="btn-print-chart" class="px-3 py-1.5 rounded-lg bg-gold-600 hover:bg-gold-500 text-navy-950 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+              <span>In / Xuất PDF</span>
+            </button>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-save-chart" class="px-3 py-1.5 rounded-lg bg-jade hover:bg-jade/90 text-white text-xs font-medium transition flex items-center gap-1.5 cursor-pointer">
-            <span>Lưu Hồ Sơ</span>
-          </button>
-          <button id="btn-export-png" class="px-3 py-1.5 rounded-lg bg-ivory hover:bg-gold-400 text-navy-900 border border-gold-500 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
-            <span>Lưu ảnh lá số (PNG)</span>
-          </button>
-          <button id="btn-print-chart" class="px-3 py-1.5 rounded-lg bg-gold-600 hover:bg-gold-500 text-navy-950 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
-            <span>In / Xuất PDF</span>
-          </button>
+
+        <!-- Thanh Điều Khiển Vận Hạn Động (Đại Hạn, Lưu Niên Tứ Hóa, Nguyệt Hạn & Thương Hiệu) -->
+        <div class="pt-2.5 border-t border-gold-600/35 grid grid-cols-1 lg:grid-cols-12 gap-3 items-center text-xs">
+          <!-- Đại Hạn & Lưu Niên Tứ Hóa -->
+          <div class="lg:col-span-5 flex flex-wrap items-center gap-2">
+            <span class="text-gold-400 font-semibold whitespace-nowrap">Đại Hạn đang xem:</span>
+            <span id="dh-status-badge" class="px-2 py-1 rounded bg-navy-800 border border-gold-500/50 text-ivory font-semibold">ĐH --</span>
+            <button type="button" id="btn-reset-dh" class="px-2 py-1 rounded border border-gold-500/50 text-gold-400 hover:bg-navy-800 text-[11px] transition cursor-pointer">Theo tuổi hiện tại</button>
+            <label class="inline-flex items-center gap-1.5 ml-auto sm:ml-1 cursor-pointer select-none text-[11px] text-parchment">
+              <input type="checkbox" id="chk-dynamic-tuhoa" checked class="accent-gold-500 w-3.5 h-3.5 rounded" />
+              <span>Hiện ĐH &amp; LN Tứ Hóa</span>
+            </label>
+          </div>
+
+          <!-- Nguyệt Hạn Tháng 1 -> Tháng 12 Âm Lịch -->
+          <div class="lg:col-span-4 flex flex-wrap items-center gap-1">
+            <span class="text-gold-400 font-semibold mr-1 whitespace-nowrap">Nguyệt Hạn:</span>
+            <div id="nguyet-han-selector" class="flex flex-wrap gap-1">
+              <!-- Render 12 nút tháng Âm T1..T12 bằng JS -->
+            </div>
+            <button type="button" id="btn-clear-nh" class="px-1.5 py-0.5 rounded border border-parchment/30 text-[10px] text-parchment hover:bg-navy-800 transition cursor-pointer">Tắt</button>
+          </div>
+
+          <!-- Dấu Ấn Thương Hiệu Trung Tâm -->
+          <div class="lg:col-span-3 flex items-center gap-2">
+            <label for="inp-brand-name" class="text-gold-400 font-semibold whitespace-nowrap">Thương hiệu:</label>
+            <input type="text" id="inp-brand-name" value="Kỳ Anh 棋英 Studio" maxlength="48" placeholder="Tên thương hiệu..." class="w-full px-2.5 py-1 rounded bg-navy-800 border border-gold-500/50 text-ivory text-xs focus:outline-none focus:border-gold-400" />
+          </div>
         </div>
       </div>
 
@@ -919,22 +979,22 @@
       6: [9, 6, 11, 4, 1, 2, 10, 7, 0, 5, 2, 3, 11, 8, 1, 6, 3, 4, 0, 9, 2, 7, 4, 5, 1, 10, 3, 8, 5, 6]
     };
 
-    // Bảng Vượng Độ Miếu (M), Vượng (V), Đắc (Đ), Bình (B), Hãm (H) chuẩn Tử Vi Nam Phái (Mệnh Lý Thiên Cơ / Tân Biên)
+    // Bảng Vượng Độ Miếu (M), Vượng (V), Đắc (Đ), Bình (B), Hãm (H) chuẩn Tử Vi Nam Phái (Mệnh Lý Thiên Cơ / tuvinamphai.vn)
     // Mảng 12 phần tử theo Địa Chi: [Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi]
     const VUONG_DO_SAO = {
-      'Tử Vi':      ['B', 'Đ', 'M', 'B', 'V', 'M', 'M', 'Đ', 'M', 'B', 'V', 'B'],
-      'Thiên Cơ':   ['Đ', 'Đ', 'H', 'M', 'M', 'V', 'Đ', 'Đ', 'V', 'M', 'M', 'H'],
-      'Thái Dương': ['H', 'Đ', 'V', 'V', 'V', 'M', 'M', 'Đ', 'H', 'H', 'H', 'H'],
-      'Vũ Khúc':    ['V', 'M', 'V', 'Đ', 'M', 'H', 'V', 'M', 'V', 'Đ', 'M', 'H'],
-      'Thiên Đồng': ['V', 'H', 'M', 'Đ', 'H', 'Đ', 'H', 'H', 'M', 'H', 'H', 'Đ'],
-      'Liêm Trinh': ['V', 'Đ', 'V', 'H', 'M', 'H', 'V', 'Đ', 'V', 'H', 'M', 'H'],
-      'Thiên Phủ':  ['M', 'B', 'M', 'B', 'V', 'Đ', 'M', 'Đ', 'M', 'B', 'V', 'Đ'],
-      'Thái Âm':    ['V', 'Đ', 'H', 'H', 'H', 'H', 'H', 'Đ', 'V', 'M', 'M', 'M'],
+      'Tử Vi':      ['B', 'Đ', 'M', 'B', 'V', 'V', 'M', 'Đ', 'M', 'B', 'V', 'V'],
+      'Thiên Cơ':   ['Đ', 'H', 'Đ', 'V', 'M', 'V', 'M', 'H', 'Đ', 'V', 'M', 'B'],
+      'Thái Dương': ['H', 'H', 'V', 'V', 'V', 'V', 'M', 'Đ', 'B', 'H', 'H', 'H'],
+      'Vũ Khúc':    ['V', 'M', 'V', 'B', 'M', 'B', 'V', 'M', 'V', 'B', 'M', 'B'],
+      'Thiên Đồng': ['V', 'H', 'M', 'Đ', 'B', 'M', 'H', 'H', 'V', 'B', 'B', 'M'],
+      'Liêm Trinh': ['V', 'Đ', 'M', 'H', 'M', 'H', 'V', 'Đ', 'M', 'H', 'M', 'H'],
+      'Thiên Phủ':  ['M', 'M', 'M', 'B', 'V', 'Đ', 'M', 'Đ', 'M', 'B', 'V', 'Đ'],
+      'Thái Âm':    ['M', 'M', 'H', 'H', 'H', 'H', 'H', 'B', 'Đ', 'V', 'V', 'M'],
       'Tham Lang':  ['H', 'M', 'Đ', 'H', 'V', 'H', 'H', 'M', 'Đ', 'H', 'V', 'H'],
-      'Cự Môn':     ['V', 'H', 'V', 'M', 'H', 'H', 'V', 'H', 'Đ', 'M', 'H', 'Đ'],
+      'Cự Môn':     ['V', 'H', 'M', 'M', 'H', 'H', 'V', 'H', 'M', 'M', 'H', 'V'],
       'Thiên Tướng':['V', 'Đ', 'M', 'H', 'V', 'Đ', 'V', 'Đ', 'M', 'H', 'V', 'Đ'],
       'Thiên Lương':['V', 'Đ', 'V', 'V', 'M', 'H', 'M', 'Đ', 'V', 'H', 'M', 'H'],
-      'Thất Sát':   ['M', 'Đ', 'M', 'H', 'H', 'V', 'M', 'Đ', 'M', 'H', 'H', 'V'],
+      'Thất Sát':   ['V', 'M', 'M', 'H', 'H', 'B', 'V', 'M', 'M', 'H', 'H', 'B'],
       'Phá Quân':   ['M', 'V', 'H', 'H', 'Đ', 'H', 'M', 'V', 'H', 'H', 'Đ', 'H'],
       'Văn Xương':  ['Đ', 'M', 'H', 'Đ', 'Đ', 'M', 'H', 'Đ', 'Đ', 'M', 'H', 'Đ'],
       'Văn Khúc':   ['Đ', 'M', 'H', 'Đ', 'Đ', 'M', 'H', 'Đ', 'Đ', 'M', 'H', 'Đ'],
@@ -984,6 +1044,22 @@
       'L.Thái Tuế': 'Hỏa', 'L.Tang Môn': 'Mộc', 'L.Bạch Hổ': 'Kim', 'L.Thiên Khốc': 'Thủy', 'L.Thiên Hư': 'Thủy',
       'L.Lộc Tồn': 'Thổ', 'L.Kình Dương': 'Kim', 'L.Đà La': 'Kim', 'L.Thiên Mã': 'Hỏa'
     };
+
+    // Bảng Tứ Hóa Chuẩn Nam Phái (Mệnh Lý Thiên Cơ: Mậu Khoa Hữu Bật, Nhâm Khoa Tả Phù, Quý Khoa Thái Âm)
+    const TU_HOA_TABLE = [
+      ['Liêm Trinh', 'Phá Quân', 'Vũ Khúc', 'Thái Dương'],   // Giáp
+      ['Thiên Cơ', 'Thiên Lương', 'Tử Vi', 'Thái Âm'],       // Ất
+      ['Thiên Đồng', 'Thiên Cơ', 'Văn Xương', 'Liêm Trinh'], // Bính
+      ['Thái Âm', 'Thiên Đồng', 'Thiên Cơ', 'Cự Môn'],       // Đinh
+      ['Tham Lang', 'Thái Âm', 'Hữu Bật', 'Thiên Cơ'],       // Mậu
+      ['Vũ Khúc', 'Tham Lang', 'Thiên Lương', 'Văn Khúc'],   // Kỷ
+      ['Thái Dương', 'Vũ Khúc', 'Thái Âm', 'Thiên Đồng'],    // Canh
+      ['Cự Môn', 'Thái Dương', 'Văn Khúc', 'Văn Xương'],     // Tân
+      ['Thiên Lương', 'Tử Vi', 'Tả Phù', 'Vũ Khúc'],         // Nhâm
+      ['Phá Quân', 'Cự Môn', 'Thái Âm', 'Tham Lang']         // Quý
+    ];
+    const HOA_LABELS = ['Hóa Lộc', 'Hóa Quyền', 'Hóa Khoa', 'Hóa Kỵ'];
+    const HOA_SHORT = ['Lộc', 'Quyền', 'Khoa', 'Kỵ'];
 
     /**
      * =========================================================================
@@ -1256,20 +1332,7 @@
       addStar(THIEN_TRU_CAN[yCan], 'Thiên Trù', 'cat');
       addStar(LUU_HA_CAN[yCan], 'Lưu Hà', 'sat');
 
-      // Bảng Tứ Hóa Chuẩn Trang 19 Mệnh Lý Thiên Cơ
-      const TU_HOA_TABLE = [
-        ['Liêm Trinh', 'Phá Quân', 'Vũ Khúc', 'Thái Dương'],   // Giáp
-        ['Thiên Cơ', 'Thiên Lương', 'Tử Vi', 'Thái Âm'],       // Ất
-        ['Thiên Đồng', 'Thiên Cơ', 'Văn Xương', 'Liêm Trinh'], // Bính
-        ['Thái Âm', 'Thiên Đồng', 'Thiên Cơ', 'Cự Môn'],       // Đinh
-        ['Tham Lang', 'Thái Âm', 'Hữu Bật', 'Thiên Cơ'],       // Mậu (Mậu Hóa Khoa Hữu Bật)
-        ['Vũ Khúc', 'Tham Lang', 'Thiên Lương', 'Văn Khúc'],   // Kỷ
-        ['Thái Dương', 'Vũ Khúc', 'Thái Âm', 'Thiên Đồng'],    // Canh
-        ['Cự Môn', 'Thái Dương', 'Văn Khúc', 'Văn Xương'],     // Tân
-        ['Thiên Lương', 'Tử Vi', 'Tả Phù', 'Vũ Khúc'],         // Nhâm (Nhâm Hóa Khoa Tả Phù)
-        ['Phá Quân', 'Cự Môn', 'Thái Âm', 'Tham Lang']         // Quý (Quý Hóa Khoa Thái Âm)
-      ];
-      const HOA_LABELS = ['Hóa Lộc', 'Hóa Quyền', 'Hóa Khoa', 'Hóa Kỵ'];
+      // Gắn Tứ Hóa Bản Mệnh theo Can năm sinh (sử dụng TU_HOA_TABLE chuẩn Nam Phái)
       let tuHoaYear = TU_HOA_TABLE[yCan];
       tuHoaYear.forEach((starName, idx) => {
         let hoaName = HOA_LABELS[idx];
@@ -1457,6 +1520,27 @@
         palaces[mod12(thang1Pos + m)].thangAm = m + 1;
       }
 
+      // Xác định Đại Hạn mặc định theo tuổi mụ hiện tại
+      let defaultDaiHanPalace = palaces.find(p => tuoiMu >= p.daiHan && tuoiMu <= p.daiHan + 9);
+      let defaultDaiHanChi = defaultDaiHanPalace ? defaultDaiHanPalace.chiIdx : menhPos;
+
+      // Lưu Niên Tứ Hóa theo Thiên Can năm xem hạn (viewCC.canIdx)
+      let luuNienTuHoa = [];
+      let tuHoaLuuYear = TU_HOA_TABLE[viewCC.canIdx];
+      tuHoaLuuYear.forEach((starName, idx) => {
+        let hoaFull = HOA_LABELS[idx];
+        let hoaShort = `L.${HOA_SHORT[idx]}`;
+        palaces.forEach(p => {
+          let foundChinh = p.chinhTinh.find(s => s.name === starName);
+          if (foundChinh) foundChinh.lnBadge = hoaShort;
+          let foundCat = p.catTinh.find(s => !s.isLuu && s.name === starName);
+          if (foundCat) foundCat.lnBadge = hoaShort;
+          if (foundChinh || foundCat) {
+            luuNienTuHoa.push({ star: starName, hoa: hoaFull, short: hoaShort, chiIdx: p.chiIdx, chiName: p.chiName, cungName: p.cungName });
+          }
+        });
+      });
+
       return {
         meta: {
           name, gender, amDuongStr, amDuongLyStr, hanhHanStr,
@@ -1466,10 +1550,31 @@
           cucName, cucNum, cucHanh, banMenh: yearCC.napAm, menhCucRelation,
           menhPos, thanPos, menhChu, thanChu,
           tuanPair, trietPair,
-          viewYear, viewCC, tuoiMu, tieuHanViewPos
+          viewYear, viewCC, tuoiMu, tieuHanViewPos,
+          defaultDaiHanChi, luuNienTuHoa
         },
         palaces
       };
+    }
+
+    // Tính Đại Hạn Tứ Hóa động theo Thiên Can của cung Đại Hạn đang chọn
+    function computeDaiHanTuHoa(chart, daiHanChi) {
+      if (!chart || daiHanChi === null || daiHanChi === undefined) return [];
+      const dhPalace = chart.palaces[mod12(daiHanChi)];
+      if (!dhPalace) return [];
+      const stars = TU_HOA_TABLE[dhPalace.canIdx];
+      const result = [];
+      stars.forEach((starName, idx) => {
+        const hoaFull = HOA_LABELS[idx];
+        const hoaShort = `ĐH.${HOA_SHORT[idx]}`;
+        chart.palaces.forEach(p => {
+          const found = p.chinhTinh.find(s => s.name === starName) || p.catTinh.find(s => !s.isLuu && s.name === starName);
+          if (found) {
+            result.push({ star: starName, hoa: hoaFull, short: hoaShort, chiIdx: p.chiIdx, chiName: p.chiName, cungName: p.cungName });
+          }
+        });
+      });
+      return result;
     }
 
     /**
@@ -1659,12 +1764,74 @@
       return '';
     }
 
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[ch]);
+    }
+
+    function getDynamicHoaBadgeClass(hoaShort, kind) {
+      const prefix = kind === 'dh' ? 'badge-dh-' : 'badge-ln-';
+      if (hoaShort.endsWith('Lộc')) return prefix + 'loc';
+      if (hoaShort.endsWith('Quyền')) return prefix + 'quyen';
+      if (hoaShort.endsWith('Khoa')) return prefix + 'khoa';
+      if (hoaShort.endsWith('Kỵ')) return prefix + 'ky';
+      return '';
+    }
+
+    const BRAND_STORAGE_KEY = 'menh_ly_thien_co_brand_v1';
     let currentChart = null;
     let selectedPalaceChi = null;
+    let selectedDaiHanChi = null;
+    let selectedNguyetHanMonth = 1;
+    let showDynamicTuHoa = true;
+
+    function getBrandName() {
+      const inp = document.getElementById('inp-brand-name');
+      const val = inp ? inp.value.trim() : '';
+      return val || 'Kỳ Anh 棋英 Studio';
+    }
+
+    function renderNguyetHanControls() {
+      const container = document.getElementById('nguyet-han-selector');
+      if (!container) return;
+      let html = '';
+      for (let m = 1; m <= 12; m++) {
+        const active = (selectedNguyetHanMonth === m);
+        html += `<button type="button" data-nh-month="${m}" class="px-1.5 py-0.5 rounded text-[11px] font-semibold transition cursor-pointer ${active ? 'bg-gold-500 text-navy-950 font-bold shadow' : 'bg-navy-800 text-parchment hover:bg-navy-700 border border-gold-600/30'}">T${m}</button>`;
+      }
+      container.innerHTML = html;
+      container.querySelectorAll('button[data-nh-month]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = parseInt(btn.dataset.nhMonth, 10);
+          selectedNguyetHanMonth = (selectedNguyetHanMonth === m) ? null : m;
+          if (currentChart) renderTuViBoard(currentChart);
+        });
+      });
+    }
 
     function renderTuViBoard(chart) {
       currentChart = chart;
       if (selectedPalaceChi === null) selectedPalaceChi = chart.meta.menhPos;
+      if (selectedDaiHanChi === null) selectedDaiHanChi = chart.meta.defaultDaiHanChi;
+
+      const dhPalace = chart.palaces[selectedDaiHanChi];
+      const dhTuHoaList = computeDaiHanTuHoa(chart, selectedDaiHanChi);
+      const lnTuHoaList = chart.meta.luuNienTuHoa || [];
+      const brandName = getBrandName();
+
+      // Cập nhật trạng thái thanh điều khiển Đại Hạn & Nguyệt Hạn
+      const dhBadgeEl = document.getElementById('dh-status-badge');
+      if (dhBadgeEl && dhPalace) {
+        dhBadgeEl.textContent = `ĐH ${dhPalace.daiHan}–${dhPalace.daiHan + 9}t (${dhPalace.canName} ${dhPalace.chiName} · ${dhPalace.cungName})`;
+      }
+      renderNguyetHanControls();
+
+      // Map sao -> badge Đại Hạn Tứ Hóa
+      const dhStarMap = {};
+      dhTuHoaList.forEach(item => { dhStarMap[item.star] = item.short; });
+
+      const nhPalace = selectedNguyetHanMonth ? chart.palaces.find(pl => pl.thangAm === selectedNguyetHanMonth) : null;
 
       const gridEl = document.getElementById('tuvi-grid');
       gridEl.innerHTML = '';
@@ -1677,12 +1844,14 @@
         if (slot.type === 'center') {
           const m = chart.meta;
           const relColor = m.menhCucRelation.type === 'good' ? 'text-jade' : (m.menhCucRelation.type === 'warn' ? 'text-amberdeep' : 'text-navy-900');
+          const dhSummary = dhTuHoaList.map(h => `${h.short}:${h.star}`).join(' • ');
+          const lnSummary = lnTuHoaList.map(h => `${h.short}:${h.star}`).join(' • ');
           const centerDiv = document.createElement('div');
           centerDiv.className = 'thien-ban-center p-2.5 sm:p-4 lg:p-5 flex flex-col justify-between text-[11px] md:text-xs lg:text-[13px]';
           centerDiv.innerHTML = `
             <div class="text-center border-b border-gold-600/40 pb-1.5 sm:pb-2 shrink-0">
               <div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gold-700 font-bold">Thiên Bàn Tử Vi Nam Phái</div>
-              <h3 class="font-serif-title text-sm sm:text-base lg:text-lg font-extrabold text-navy-900 mt-0.5 truncate">${m.name}</h3>
+              <h3 class="font-serif-title text-sm sm:text-base lg:text-lg font-extrabold text-navy-900 mt-0.5 truncate">${escapeHtml(m.name)}</h3>
               <div class="flex flex-wrap justify-center gap-1 sm:gap-1.5 mt-1 text-[9.5px] sm:text-[10.5px] font-semibold">
                 <span class="px-1.5 sm:px-2 py-0.5 rounded bg-navy-900 text-gold-400">${m.amDuongStr}</span>
                 <span class="px-1.5 sm:px-2 py-0.5 rounded bg-gold-600/15 text-navy-900 border border-gold-600/40">${m.cucName}</span>
@@ -1690,7 +1859,7 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-[auto_1fr] gap-x-2.5 sm:gap-x-3 gap-y-1 sm:gap-y-1.5 my-1.5 text-[10px] sm:text-[11px] lg:text-xs overflow-y-auto palace-stars-scroll">
+            <div class="grid grid-cols-[auto_1fr] gap-x-2.5 sm:gap-x-3 gap-y-0.5 sm:gap-y-1 my-1 text-[9.8px] sm:text-[10.8px] lg:text-[11.5px] overflow-y-auto palace-stars-scroll">
               <div class="text-slateink">Dương Lịch:</div>
               <div class="font-semibold text-navy-900">${String(m.solarDate[0]).padStart(2, '0')}/${String(m.solarDate[1]).padStart(2, '0')}/${m.solarDate[2]} (Giờ ${m.hourChiName})</div>
 
@@ -1700,13 +1869,10 @@
               <div class="text-slateink">Can Chi Tứ Trụ:</div>
               <div class="font-semibold text-navy-900 leading-snug">Năm ${m.yearCC.text} • Tháng ${m.monthCC.text} • Ngày ${m.dayCC.text} • Giờ ${m.hourCC.text}</div>
 
-              <div class="text-slateink">Mệnh Chủ / Thân Chủ:</div>
-              <div class="font-semibold text-navy-900">${m.menhChu} / ${m.thanChu}</div>
+              <div class="text-slateink">Mệnh / Thân Chủ:</div>
+              <div class="font-semibold text-navy-900">${m.menhChu} / ${m.thanChu} (${DIA_CHI[m.menhPos]} / ${DIA_CHI[m.thanPos]})</div>
 
-              <div class="text-slateink">Cung Mệnh / Thân:</div>
-              <div class="font-semibold text-navy-900">${DIA_CHI[m.menhPos]} / ${DIA_CHI[m.thanPos]} (${chart.palaces[m.thanPos].cungName})</div>
-
-              <div class="text-slateink">Luận Âm Dương &amp; Cục:</div>
+              <div class="text-slateink">Âm Dương &amp; Cục:</div>
               <div class="font-semibold leading-snug">
                 <span class="text-navy-900">${m.amDuongLyStr}</span>
                 <span class="text-slateink/70"> • </span>
@@ -1714,14 +1880,21 @@
                 <span class="text-slateink/70 text-[0.9em]"> (${m.hanhHanStr})</span>
               </div>
 
-              <div class="text-slateink">Hạn Năm ${m.viewYear}:</div>
-              <div class="font-semibold text-amberdeep">${m.viewCC.text} (${m.tuoiMu} tuổi) — TH ${DIA_CHI[m.tieuHanViewPos]}</div>
+              <div class="text-slateink">Hạn ${m.viewYear} (${m.tuoiMu}t):</div>
+              <div class="font-semibold text-amberdeep">${m.viewCC.text} — TH ${DIA_CHI[m.tieuHanViewPos]}${nhPalace ? ` • NH T${selectedNguyetHanMonth}: ${nhPalace.chiName} (${nhPalace.cungName})` : ''}</div>
+
+              <div class="text-slateink">ĐH ${dhPalace.daiHan}–${dhPalace.daiHan + 9} (${dhPalace.canName}):</div>
+              <div class="font-medium text-navy-900 leading-tight text-[0.92em]">${dhSummary}</div>
+
+              <div class="text-slateink">LN Tứ Hóa (${THIEN_CAN[m.viewCC.canIdx]}):</div>
+              <div class="font-medium text-slateink leading-tight text-[0.92em]">${lnSummary}</div>
             </div>
 
-            ${m.leapNote ? `<div class="text-[9.5px] sm:text-[10px] text-amberdeep bg-amber-50 border border-amber-300 rounded px-2 py-0.5 text-center shrink-0 truncate" title="${m.leapNote}">${m.leapNote}</div>` : ''}
+            ${m.leapNote ? `<div class="text-[9px] sm:text-[9.5px] text-amberdeep bg-amber-50 border border-amber-300 rounded px-2 py-0.5 text-center shrink-0 truncate" title="${m.leapNote}">${m.leapNote}</div>` : ''}
 
-            <div class="text-center pt-1 border-t border-gold-600/30 text-[9px] sm:text-[10px] text-slateink italic shrink-0">
-              Chuẩn hóa thuật toán "Tuyển Tập Mệnh Lý Thiên Cơ"
+            <div class="text-center pt-1 border-t border-gold-600/35 shrink-0 flex flex-col items-center">
+              <div class="font-serif-title font-bold text-[10.5px] sm:text-[11.5px] tracking-wider text-navy-900">${escapeHtml(brandName)}</div>
+              <div class="text-[8.5px] sm:text-[9px] text-slateink italic">Chuẩn hóa thuật toán "Tuyển Tập Mệnh Lý Thiên Cơ"</div>
             </div>
           `;
           gridEl.appendChild(centerDiv);
@@ -1735,13 +1908,20 @@
         else if (slot.chi === doiCungChi) highlightClass = 'palace-xungchieu';
         else if (slot.chi === th1Chi || slot.chi === th2Chi) highlightClass = 'palace-tamhop';
 
-        cell.className = `palace-cell select-none ${highlightClass}`;
+        const isSelectedDH = (slot.chi === selectedDaiHanChi);
+        const isSelectedNH = (selectedNguyetHanMonth !== null && p.thangAm === selectedNguyetHanMonth);
+
+        cell.className = `palace-cell select-none ${highlightClass} ${isSelectedNH ? 'palace-nguyethan-ring' : ''}`;
         cell.onclick = () => {
           selectedPalaceChi = slot.chi;
           renderTuViBoard(currentChart);
         };
 
-        // TẦNG 1 — HÀNG TRÊN CÙNG: Địa Chi ở góc trái | Tên Cung + nhãn <Thân> ở giữa | Số cung ở góc phải
+        // TẦNG 1 — HÀNG TRÊN CÙNG: Địa Chi ở góc trái | Tên Cung + nhãn <Thân> ở giữa | Nhãn Nguyệt Hạn / Số cung ở góc phải
+        const rightTagHtml = isSelectedNH
+          ? `<span class="px-1 py-[1px] rounded bg-amberdeep text-ivory font-bold text-[0.8em] whitespace-nowrap">NH T${p.thangAm}</span>`
+          : `<span class="text-slateink/65 font-medium text-[0.9em]">${p.cungIndex + 1}</span>`;
+
         const headerHtml = `
           <div class="palace-tier-top grid grid-cols-[1fr_auto_1fr] items-center gap-1 border-b border-gold-600/30 pb-1 shrink-0">
             <div class="font-semibold text-navy-900 truncate" title="${p.canName} ${p.chiName}">
@@ -1751,9 +1931,27 @@
               <span>${p.cungName}</span>
               ${p.isThan ? '<span class="px-1 py-[1px] text-[0.72em] rounded bg-gold-600 text-ivory font-sansvn font-bold leading-none">&lt;Thân&gt;</span>' : ''}
             </div>
-            <div class="text-right text-slateink/65 font-medium text-[0.9em]">${p.cungIndex + 1}</div>
+            <div class="text-right">${rightTagHtml}</div>
           </div>
         `;
+
+        // Helper render badges Tứ Hóa (Bản mệnh + Đại Hạn + Lưu Niên)
+        const renderStarBadges = (s) => {
+          let out = '';
+          if (s.badge) {
+            out += `<span class="text-[8px] sm:text-[8.5px] font-sansvn px-1 rounded leading-tight ${getHoaBadgeClass(s.badge)}">${s.badge}</span>`;
+          }
+          if (showDynamicTuHoa) {
+            const dhShort = dhStarMap[s.name];
+            if (dhShort) {
+              out += `<span class="text-[7.5px] sm:text-[8px] font-sansvn font-semibold px-1 rounded leading-tight ${getDynamicHoaBadgeClass(dhShort, 'dh')}">${dhShort}</span>`;
+            }
+            if (s.lnBadge) {
+              out += `<span class="text-[7.5px] sm:text-[8px] font-sansvn font-semibold px-1 rounded leading-tight ${getDynamicHoaBadgeClass(s.lnBadge, 'ln')}">${s.lnBadge}</span>`;
+            }
+          }
+          return out;
+        };
 
         // TẦNG 2 — TẦNG CHÍNH TINH: Nằm nổi bật ngay dưới tên cung kèm vượng độ (M)/(V)/(Đ)/(B)/(H)
         let chinhHtml = '';
@@ -1769,9 +1967,9 @@
           chinhHtml = `
             <div class="py-1 flex flex-col items-center justify-center gap-0.5 shrink-0 border-b border-gold-600/15">
               ${p.chinhTinh.map(s => `
-                <div class="palace-chinh-tinh flex items-center justify-center flex-wrap gap-x-1 font-serif-body font-bold ${getHanhClass(s.hanh)}">
+                <div class="palace-chinh-tinh flex items-center justify-center flex-wrap gap-1 font-serif-body font-bold ${getHanhClass(s.hanh)}">
                   <span>${s.name}${s.vd ? ` <span class="font-sansvn font-semibold text-[0.82em]">(${s.vd})</span>` : ''}</span>
-                  ${s.badge ? `<span class="text-[8.5px] sm:text-[9px] font-sansvn px-1 rounded leading-tight ${getHoaBadgeClass(s.badge)}">${s.badge}</span>` : ''}
+                  ${renderStarBadges(s)}
                 </div>
               `).join('')}
             </div>
@@ -1783,9 +1981,9 @@
           <div class="palace-phu-tinh palace-stars-scroll grid grid-cols-2 gap-x-1.5 py-1 flex-1 min-h-0 overflow-y-auto items-start">
             <div class="space-y-0.5 pr-1 border-r border-gold-600/15 min-w-0">
               ${p.catTinh.map(s => `
-                <div class="flex items-center flex-wrap gap-x-0.5 ${s.isLuu ? 'italic text-amberdeep font-semibold' : `${getHanhClass(s.hanh)} font-medium`} break-words">
+                <div class="flex items-center flex-wrap gap-0.5 ${s.isLuu ? 'italic text-amberdeep font-semibold' : `${getHanhClass(s.hanh)} font-medium`} break-words">
                   <span>${s.name}${s.vd ? `(${s.vd})` : ''}</span>
-                  ${s.badge ? `<span class="text-[8px] px-0.5 rounded leading-tight ${getHoaBadgeClass(s.badge)}">${s.badge}</span>` : ''}
+                  ${!s.isLuu ? renderStarBadges(s) : ''}
                 </div>
               `).join('')}
             </div>
@@ -1799,23 +1997,37 @@
           </div>
         `;
 
-        // TẦNG 4 — HÀNG ĐÁY: Đại Hạn ở góc trái | Vòng Tràng Sinh ở giữa | Tiểu Hạn + Tháng Âm ở góc phải
+        // TẦNG 4 — HÀNG ĐÁY: Đại Hạn tương tác ở góc trái | Vòng Tràng Sinh ở giữa | Tiểu Hạn + Tháng Âm ở góc phải
         const isCurrentTH = (slot.chi === chart.meta.tieuHanViewPos);
         const footerHtml = `
           <div class="palace-tier-bottom border-t border-gold-600/30 pt-1 grid grid-cols-[1fr_auto_1fr] items-center gap-1 shrink-0">
-            <div class="font-bold text-navy-900 truncate" title="Đại Hạn ${p.daiHan} tuổi">
-              ĐH ${p.daiHan}
+            <div class="truncate">
+              <button type="button" data-dh-chi="${slot.chi}" class="btn-daihan font-bold text-navy-900 ${isSelectedDH ? 'btn-daihan-active' : ''}" title="Nhấp để xem Đại Hạn ${p.daiHan}–${p.daiHan + 9} tuổi &amp; Đại Hạn Tứ Hóa (Can ${p.canName})">
+                ĐH ${p.daiHan}
+              </button>
             </div>
             <div class="font-bold text-navy-900 text-center whitespace-nowrap" title="Vòng Tràng Sinh: ${p.trangSinh} | ${p.thaiTueStar}">
               ${p.trangSinh}
             </div>
-            <div class="text-right font-semibold ${isCurrentTH ? 'text-amberdeep font-bold' : 'text-slateink'} truncate" title="${isCurrentTH ? `Tiểu Hạn năm ${chart.meta.viewYear} (${p.tieuHanChi})` : `Tiểu Hạn ${p.tieuHanChi}`} • Tháng ${p.thangAm} Âm lịch">
+            <div class="text-right font-semibold ${isSelectedNH || isCurrentTH ? 'text-amberdeep font-bold' : 'text-slateink'} truncate" title="${isCurrentTH ? `Tiểu Hạn năm ${chart.meta.viewYear} (${p.tieuHanChi})` : `Tiểu Hạn ${p.tieuHanChi}`} • Tháng ${p.thangAm} Âm lịch">
               TH:${p.tieuHanChi}·T${p.thangAm}
             </div>
           </div>
         `;
 
         cell.innerHTML = headerHtml + chinhHtml + phuTinhHtml + footerHtml;
+
+        const dhBtn = cell.querySelector('button[data-dh-chi]');
+        if (dhBtn) {
+          dhBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectedDaiHanChi = slot.chi;
+            selectedPalaceChi = slot.chi;
+            renderTuViBoard(currentChart);
+            showToast(`Đang xem Đại Hạn ${p.daiHan}–${p.daiHan + 9} tuổi (Cung ${p.canName} ${p.chiName})`, 'info');
+          });
+        }
+
         gridEl.appendChild(cell);
       });
 
@@ -1853,7 +2065,7 @@
         gridEl.appendChild(marker);
       });
 
-      renderLuanGiaiPanel(chart, selectedPalaceChi);
+      renderLuanGiaiPanel(chart, selectedPalaceChi, dhTuHoaList);
     }
 
     const VD_LABELS = {
@@ -1871,8 +2083,10 @@
       'Hóa Kỵ': 'Dễ phát sinh thị phi, trắc trở hoặc tâm lý đa nghi; nhưng nếu đắc địa hoặc gặp Tuần/Triệt sẽ chuyển hóa thành sự chuyên tâm sâu sắc.'
     };
 
-    function renderLuanGiaiPanel(chart, chi) {
+    function renderLuanGiaiPanel(chart, chi, dhTuHoaList = []) {
       const { p, doiCung, th1, th2, cachCucs, hoaListTPTC } = analyzePalaceTamHop(chart, chi);
+      const tptcSet = new Set([chi, doiCung.chiIdx, th1.chiIdx, th2.chiIdx]);
+      const dhPalace = chart.palaces[selectedDaiHanChi ?? chart.meta.defaultDaiHanChi];
 
       document.getElementById('lg-title').textContent = `Luận Giải Cung ${p.cungName} (${p.canName} ${p.chiName})${p.isThan ? ' <Cung Thân>' : ''} — Đại Hạn ${p.daiHan}–${p.daiHan + 9} Tuổi`;
 
@@ -1924,7 +2138,7 @@
         `;
       }
 
-      // 2. Tác động Tứ Hóa (Bản cung + Tam Phương Tứ Chính)
+      // 2. Tác động Tứ Hóa (Bản cung + Tam Phương + Đại Hạn + Lưu Niên)
       const tuHoaHtml = hoaListTPTC.length
         ? hoaListTPTC.map(h => `
             <div class="p-2 rounded bg-cream/60 border border-gold-600/20 space-y-0.5">
@@ -1935,7 +2149,10 @@
               <p class="text-[11px] text-slateink">${TU_HOA_MEANING[h.hoa] || ''}</p>
             </div>
           `).join('')
-        : `<p class="text-xs text-slateink italic">Không có sao Tứ Hóa (Lộc, Quyền, Khoa, Kỵ) đóng trực tiếp trong Tam Phương Tứ Chính của cung này.</p>`;
+        : `<p class="text-xs text-slateink italic">Không có Tứ Hóa Bản Mệnh đóng trong Tam Phương Tứ Chính của cung này.</p>`;
+
+      const dhInTPTC = dhTuHoaList.filter(h => tptcSet.has(h.chiIdx));
+      const lnInTPTC = (chart.meta.luuNienTuHoa || []).filter(h => tptcSet.has(h.chiIdx));
 
       // 3. Tác động Tuần / Triệt
       let tuanTrietText = '';
@@ -1962,12 +2179,16 @@
         <div class="bg-ivory p-4 rounded-lg border border-gold-600/30 space-y-2.5">
           <h4 class="font-bold text-navy-900 border-b border-gold-600/20 pb-1">1. Đắc / Hãm Chính Tinh &amp; Vòng Tràng Sinh</h4>
           <div class="space-y-2">${chinhDetailHtml}</div>
-          <p class="text-xs text-slateink pt-1">• <strong>Vòng Tràng Sinh &amp; Thái Tuế:</strong> Đóng tại <strong>${p.trangSinh}</strong> • Thái Tuế: <strong>${p.thaiTueStar}</strong> • Tháng Âm: <strong>Tháng ${p.thangAm}</strong>.</p>
+          <p class="text-xs text-slateink pt-1">• <strong>Vòng Tràng Sinh &amp; Thái Tuế:</strong> Đóng tại <strong>${p.trangSinh}</strong> • Thái Tuế: <strong>${p.thaiTueStar}</strong> • Nguyệt Hạn: <strong>Tháng ${p.thangAm} Âm</strong>.</p>
         </div>
 
         <div class="bg-ivory p-4 rounded-lg border border-gold-600/30 space-y-2.5">
-          <h4 class="font-bold text-navy-900 border-b border-gold-600/20 pb-1">2. Tác Động Của Tứ Hóa (Bản Cung &amp; Tam Phương)</h4>
+          <h4 class="font-bold text-navy-900 border-b border-gold-600/20 pb-1">2. Tác Động Của Tứ Hóa (Bản Mệnh &amp; Vận Hạn Động)</h4>
           <div class="space-y-2">${tuHoaHtml}</div>
+          <div class="pt-1.5 border-t border-gold-600/20 text-[11px] space-y-1">
+            <div><strong class="text-navy-900">ĐH ${dhPalace.daiHan}–${dhPalace.daiHan + 9} (${dhPalace.canName} ${dhPalace.chiName}) trong Tam Phương:</strong> ${dhInTPTC.length ? dhInTPTC.map(h => `<span class="inline-block px-1.5 py-0.5 rounded ${getDynamicHoaBadgeClass(h.short, 'dh')} font-semibold">${h.short}: ${h.star} (${h.chiName})</span>`).join(' ') : '<span class="italic text-slateink">Không kích hoạt trực tiếp</span>'}</div>
+            <div><strong class="text-amberdeep">Lưu Niên ${chart.meta.viewYear} (${THIEN_CAN[chart.meta.viewCC.canIdx]}) trong Tam Phương:</strong> ${lnInTPTC.length ? lnInTPTC.map(h => `<span class="inline-block px-1.5 py-0.5 rounded ${getDynamicHoaBadgeClass(h.short, 'ln')} font-semibold">${h.short}: ${h.star} (${h.chiName})</span>`).join(' ') : '<span class="italic text-slateink">Không kích hoạt trực tiếp</span>'}</div>
+          </div>
         </div>
 
         <div class="bg-ivory p-4 rounded-lg border border-gold-600/30 space-y-2">
@@ -2477,6 +2698,7 @@
       document.getElementById('inp-viewyear').value = p.viewYear;
 
       selectedPalaceChi = null;
+      selectedDaiHanChi = null;
       let chart = calculateTuViChart(p);
       renderTuViBoard(chart);
       renderBatTuTab(chart);
@@ -2536,6 +2758,37 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      // Khôi phục tên thương hiệu đã lưu (mặc định Kỳ Anh 棋英 Studio)
+      const brandInput = document.getElementById('inp-brand-name');
+      try {
+        const savedBrand = localStorage.getItem(BRAND_STORAGE_KEY);
+        if (savedBrand && brandInput) brandInput.value = savedBrand;
+      } catch (e) {}
+
+      if (brandInput) {
+        brandInput.addEventListener('input', () => {
+          try { localStorage.setItem(BRAND_STORAGE_KEY, brandInput.value); } catch (e) {}
+          if (currentChart) renderTuViBoard(currentChart);
+        });
+      }
+
+      document.getElementById('btn-reset-dh').addEventListener('click', () => {
+        if (!currentChart) return;
+        selectedDaiHanChi = currentChart.meta.defaultDaiHanChi;
+        renderTuViBoard(currentChart);
+        showToast('Đã trở về Đại Hạn theo tuổi hiện tại', 'info');
+      });
+
+      document.getElementById('chk-dynamic-tuhoa').addEventListener('change', (e) => {
+        showDynamicTuHoa = e.target.checked;
+        if (currentChart) renderTuViBoard(currentChart);
+      });
+
+      document.getElementById('btn-clear-nh').addEventListener('click', () => {
+        selectedNguyetHanMonth = null;
+        if (currentChart) renderTuViBoard(currentChart);
+      });
+
       // Populate Day & Month dropdowns
       const daySel = document.getElementById('inp-day');
       for (let d = 1; d <= 31; d++) {
@@ -2568,6 +2821,7 @@
       document.getElementById('tuvi-form').addEventListener('submit', (e) => {
         e.preventDefault();
         selectedPalaceChi = null;
+        selectedDaiHanChi = null;
         let params = readFormParams();
         let chart = calculateTuViChart(params);
         renderTuViBoard(chart);
@@ -2585,6 +2839,7 @@
         document.getElementById('inp-year').value = 1988;
         document.getElementById('inp-hour').value = 6;
         selectedPalaceChi = null;
+        selectedDaiHanChi = null;
         let chart = calculateTuViChart(readFormParams());
         renderTuViBoard(chart);
         showToast('Đã nạp Mẫu 1: Cách cục Tử Phủ Triều Viên', 'info');
@@ -2599,6 +2854,7 @@
         document.getElementById('inp-year').value = 1995;
         document.getElementById('inp-hour').value = 10;
         selectedPalaceChi = null;
+        selectedDaiHanChi = null;
         let chart = calculateTuViChart(readFormParams());
         renderTuViBoard(chart);
         showToast('Đã nạp Mẫu 2: Cách cục Cơ Nguyệt Đồng Lương', 'info');
@@ -2663,13 +2919,14 @@
 
         const exportStyle = document.createElement('style');
         exportStyle.textContent = `
+          #png-export-host .tuvi-grid { grid-template-rows: repeat(4, minmax(295px, auto)) !important; }
           #png-export-host .palace-cell { padding: 9px !important; }
           #png-export-host .palace-tier-top { font-size: 11px !important; }
           #png-export-host .palace-cung-title { font-size: 13px !important; }
           #png-export-host .palace-chinh-tinh { font-size: 13.5px !important; }
           #png-export-host .palace-phu-tinh { font-size: 11px !important; line-height: 1.28 !important; }
           #png-export-host .palace-tier-bottom { font-size: 10.5px !important; }
-          #png-export-host .thien-ban-center { font-size: 13px !important; padding: 18px !important; }
+          #png-export-host .thien-ban-center { font-size: 12.5px !important; padding: 18px !important; }
           #png-export-host .tuan-pill, #png-export-host .triet-pill { font-size: 10px !important; padding: 2px 7px !important; }
         `;
         exportHost.id = 'png-export-host';
