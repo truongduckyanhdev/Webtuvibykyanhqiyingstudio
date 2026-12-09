@@ -2058,7 +2058,7 @@
               <div class="text-slateink">Âm Lịch (UTC+7):</div>
               <div class="font-semibold text-navy-900">${String(m.lunarDate.day).padStart(2, '0')}/${String(m.lunarDate.month).padStart(2, '0')}${m.lunarDate.leap ? ' (Nhuận)' : ''}/${m.lunarDate.year}</div>
 
-              <div class="text-slateink">Can Chi Tứ Trụ:</div>
+              <div class="text-slateink">Can Chi Bản Mệnh:</div>
               <div class="font-semibold text-navy-900 leading-snug">Năm ${m.yearCC.text} • Tháng ${m.monthCC.text} • Ngày ${m.dayCC.text} • Giờ ${m.hourCC.text}</div>
 
               <div class="text-slateink">Mệnh / Thân Chủ:</div>
@@ -2570,6 +2570,101 @@
       'Hóa Kỵ': 'Cảnh báo điểm nghẽn, thị phi, hiểu lầm, hao tổn hoặc tâm lý lo âu tập trung tại cung bị đóng/xung chiếu.'
     };
 
+    // Kho giải mã chuyên sâu toàn bộ 91 Phụ Tinh cố định theo chuẩn Tử Vi Nam Phái (Mệnh Lý Thiên Cơ)
+    const PHU_TINH_INSIGHT = {
+      'Tả Phù': 'Trợ tinh phò tá đắc lực (Thổ), chủ về bạn đồng hành, cộng sự tin cậy, khả năng mở rộng mạng lưới và được nhiều người chung vai gánh vác.',
+      'Hữu Bật': 'Trợ tinh mưu lược (Thủy), chủ về sự hỗ trợ linh hoạt từ hậu phương, có người hiến kế giải vây và tăng phúc lộc nhân duyên.',
+      'Văn Xương': 'Văn tinh chính thống (Kim), chủ về tư duy logic, khoa bảng thi cử, viết lách chuẩn mực, hợp đồng minh bạch và danh tiếng học thuật.',
+      'Văn Khúc': 'Văn nghệ tinh (Thủy), chủ về tài hoa ngôn ngữ, thuyết trình sắc bén, cảm xúc nghệ thuật và sự nhạy bén nắm bắt tâm lý người đối diện.',
+      'Thiên Khôi': 'Dương Quý Nhân (Hỏa), chủ về cơ hội dẫn đầu, được cấp trên hoặc bậc trưởng thượng công khai đề bạt, thi cử đỗ đạt cao.',
+      'Thiên Việt': 'Âm Quý Nhân (Hỏa), chủ về quý nhân âm thầm giúp đỡ đúng lúc ngặt nghèo, đem lại cơ duyên may mắn bất ngờ trong sự nghiệp.',
+      'Lộc Tồn': 'Thiên lộc tinh (Thổ), chủ về của cải tích lũy vững chắc, tính cách cẩn trọng giữ chữ tín và khả năng chế hóa nhiều sát khí.',
+      'Thiên Mã': 'Dịch Mã tinh (Hỏa), chủ về tinh thần tháo vát, dịch chuyển công tác, mở rộng thị trường phương xa; gặp Lộc Tồn thành thế Lộc Mã Giao Trì sinh tài.',
+      'Kình Dương': 'Cương sát tinh (Kim), mang tính quyết liệt, cạnh tranh trực diện và dám xông pha; đắc địa ở Tứ Mộ chủ quyền uy bứt phá, hãm địa dễ va chạm thương tích.',
+      'Đà La': 'Ám sát tinh (Kim), tạo nhịp chậm rãi, trì hoãn ngầm hoặc hay do dự suy tư; nếu biết dùng vào nghiên cứu chuyên sâu lại thành độ bền bỉ phi thường.',
+      'Hỏa Tinh': 'Hành động bạo phát (Hỏa), chủ về nhiệt huyết cao, tốc độ triển khai chớp nhoáng nhưng dễ nóng nảy; hội Tham Lang sáng thành cách bạo phát.',
+      'Linh Tinh': 'Nội lực thâm trầm (Hỏa), chủ về sự kiên trì âm ỉ và áp lực tinh thần dồn nén; khi đắc địa hoặc hợp Tham Lang tạo thành tựu lớn lâu dài.',
+      'Địa Không': 'Không vong tinh (Hỏa), kích thích tư duy sáng tạo đột phá khác biệt, song dễ khiến vật chất lên xuống thất thường và khó giữ kế hoạch tĩnh.',
+      'Địa Kiếp': 'Sát tinh biến động (Hỏa), chủ về táo bạo, dám thử thách giới hạn mới nhưng dễ gặp rủi ro bất ngờ về tài sản nếu thiếu tính toán kỹ lưỡng.',
+      'Thiên Hình': 'Hình tinh kỷ cương (Hỏa), chủ về nguyên tắc, pháp luật, kỷ luật sắt, y tế phẫu thuật; miếu vượng ở Dần Mão Thân Dậu rất lợi cho ngành luật và quản trị.',
+      'Thiên Diêu': 'Ám đào hoa tinh (Thủy), chủ về sức hút cảm xúc, năng khiếu nghệ thuật hoặc huyền học, nhưng nếu hãm dễ vướng rắc rối tình cảm hay lời ra tiếng vào.',
+      'Thiên Y': 'Phúc tinh y dược (Thủy), đồng cung Thiên Diêu, chủ về cơ duyên chăm sóc sức khỏe, gặp thầy hay thuốc tốt, ưa sạch sẽ và điều dưỡng tinh thần.',
+      'Thiên Không': 'Sao phản tỉnh tinh thần (Hỏa), đi trước Thái Tuế, dễ khiến mộng lớn khó thành trọn vẹn theo lối cũ nhưng mở ra trực giác triết lý và khả năng buông bỏ sáng suốt.',
+      'Thiên Khốc': 'Ưu tư tinh (Thủy), miếu tại Tý Ngọ Mão Dậu chủ tiếng nói vang xa, hùng biện truyền cảm; hãm địa dễ mang tâm trạng lo âu hoặc hay than phiền.',
+      'Thiên Hư': 'Hao tổn tinh (Thủy), dễ tạo cảm giác trống trải hoặc thiếu tự tin lúc đầu; khi đắc địa cùng Thiên Khốc thành thế Khốc Hư vang danh uy tín.',
+      'Đại Hao': 'Hao tinh lớn (Hỏa), chủ về chi tiêu quy mô rộng, luân chuyển dòng tiền nhanh; hợp thế "chúng thủy triều đông" tại Mão Dậu để buôn bán xoay vòng.',
+      'Tiểu Hao': 'Hao tinh nhỏ (Hỏa), biểu hiện những khoản chi lặt vặt, đổi mới thói quen hoặc phải tiêu tiền cho trải nghiệm và đối ngoại.',
+      'Cô Thần': 'Cô độc tinh (Thổ), tăng tính tự lập, trầm tĩnh và khả năng giữ gìn điền sản, nhưng đôi khi tạo khoảng cách tâm lý với người thân.',
+      'Quả Tú': 'Tĩnh tại tinh (Thổ), chủ về đời sống nội tâm khép kín, suy xét kỹ càng và biết tiết kiệm giữ của, cần cởi mở sẻ chia hơn trong gia đạo.',
+      'Đào Hoa': 'Nhân duyên tinh (Mộc), tăng sức hút ngoại hình, tài lẻ nghệ thuật và sự khéo léo kết nối con người trong môi trường hiện đại.',
+      'Hồng Loan': 'Hỷ tín tinh (Thủy), chủ về duyên lành sớm, vẻ đẹp thanh tú, tin vui gia đạo và sự trân trọng cái đẹp.',
+      'Thiên Hỷ': 'Hoan hỷ tinh (Thủy), mang lại tinh thần lạc quan, tin vui bất ngờ, bầu không khí hòa thuận và khả năng giải tỏa căng thẳng.',
+      'Hoa Cái': 'Uy nghi tinh (Kim), tạo phong thái sang trọng, tự trọng cao, yêu thẩm mỹ và có duyên tìm hiểu tôn giáo, triết lý.',
+      'Long Trì': 'Thanh quý tinh (Thủy), chủ về phong thái lịch lãm, khứu giác tinh tế, duyên nhà cửa khang trang và sự nâng đỡ nhẹ nhàng.',
+      'Phượng Các': 'Mỹ tinh cao quý (Thổ), chủ về danh dự thanh nhã, thính giác nhạy bén, bằng cấp và sự chăm chút hình ảnh cá nhân.',
+      'Giải Thần': 'Phúc tinh giải ách (Mộc), luôn đồng cung Phượng Các, giúp hóa giải hiểu lầm, giảm nhẹ bệnh tật và tháo gỡ bế tắc giấy tờ.',
+      'Thiên Giải': 'Cứu giải tinh (Hỏa), mang đức tính vị tha, hay làm việc thiện và có khả năng xoay chuyển tai họa lớn thành nhỏ.',
+      'Địa Giải': 'Hóa giải tinh (Thổ), chủ về may mắn vượt qua thử thách thực tế về nhà đất, công việc và sức khỏe nhờ nền tảng phúc hậu.',
+      'Tam Thai': 'Quý tinh phụ trợ Tả Phù (Thổ), chủ về phong độ đĩnh đạc, từng bước thăng tiến ổn định và coi trọng danh phận.',
+      'Bát Tọa': 'Quý tinh phụ trợ Hữu Bật (Mộc), chủ về sự an ổn, tước lộc vững vàng và khí chất ung dung tự tại.',
+      'Ân Quang': 'Ân điển tinh (Mộc), chủ về lòng biết ơn, tình thầy trò/cấp trên nâng đỡ đặc biệt và sự che chở tâm linh.',
+      'Thiên Quý': 'Tôn quý tinh (Thổ), đề cao chữ tín, đạo đức nhân hậu, giúp gặp dữ hóa lành và được người trọng vọng lâu dài.',
+      'Thai Phụ': 'Văn quý tinh (Kim), phò tá Văn Khúc, chủ về bằng cấp, chứng chỉ chuyên môn, phong hàm và vinh dự nghề nghiệp.',
+      'Phong Cáo': 'Sắc phong tinh (Thổ), chủ về khen thưởng, quyết định bổ nhiệm, uy tín trước tổ chức và danh vị chính thống.',
+      'Quốc Ấn': 'Ấn tín tinh (Thổ), chủ về con dấu quyền lực, chức vụ quản lý, bằng cấp xác thực, giấy tờ pháp lý và sự công nhận xã hội.',
+      'Đường Phù': 'Cơ sở tinh (Mộc), chủ về nhà cửa khang trang, trụ sở làm việc đàng hoàng, tài sản ổn định và phong thái đĩnh đạc.',
+      'LN Văn Tinh': 'Khoa giáp tinh (Hỏa), tăng cường độ nhạy bén trí tuệ, khả năng tiếp thu kiến thức mới, thi cử và sáng tác học thuật.',
+      'Thiên Quan': 'Quan quý tinh (Hỏa), chủ về tinh thần chính trực, năng lực gánh vác việc công và được cấp trên tin cậy giao trọng trách.',
+      'Thiên Phúc': 'Phúc thọ tinh (Thổ), chủ về tâm lành hướng thiện, sống thọ, gặp hoàn cảnh khó khăn thường có lối thoát an toàn.',
+      'Thiên Trù': 'Lộc thực tinh (Thổ), chủ về phúc lộc ăn uống, gu ẩm thực tinh tế, hậu cần chu toàn và tài lộc sinh hoạt sung túc.',
+      'Thiên Đức': 'Đức tinh (Hỏa), mang lại tâm tính từ hòa, nhân hậu và năng lực âm thầm hóa giải xung đột, tai ách.',
+      'Nguyệt Đức': 'Âm đức tinh (Hỏa), bổ trợ cho Thiên Đức, giúp ứng xử mềm mỏng, tăng duyên quý nhân và giữ gia đạo êm ấm.',
+      'Thiên Tài': 'Tài năng tinh (Thổ), nhấn mạnh sự thông minh ứng biến, khéo tay, đa kỹ năng và khả năng xoay xở theo thời cuộc.',
+      'Thiên Thọ': 'Thọ tinh (Thổ), chủ về tính cách điềm đạm, cẩn trọng, sức bền tuổi thọ và tâm thế biết đủ.',
+      'Đẩu Quân': 'Kỷ luật tinh (Hỏa), chủ về sự chặt chẽ nguyên tắc, quản lý chi tiêu kín kẽ và giúp định hướng trọng tâm vận hạn năm.',
+      'Lưu Hà': 'Lưu huyết tinh (Thủy), tạo khả năng ăn nói lưu loát nhưng nhắc nhở đề phòng sông nước, chảy máu hoặc tai nạn giao thông.',
+      'Kiếp Sát': 'Sát tinh bén nhọn (Hỏa), tăng tính quyết đoán dứt khoát và nhạy bén nắm bắt thời cơ, song dễ gây va chạm bất chợt.',
+      'Phá Toái': 'Toái tinh (Hỏa), dễ làm sứt mẻ kế hoạch nhỏ, phát sinh trở ngại vặt hoặc thể hiện tính khí thẳng thắn bộc trực.',
+      'Thiên Vu': 'Chủ về sự chuyển giao, thừa kế tài sản, tín ngưỡng tâm linh hoặc khả năng thăng chức thay đổi vị trí.',
+      'Thiên Nguyệt': 'Bệnh tinh nhẹ (Mộc), nhắc nhở chú ý giữ gìn vệ sinh, sức khỏe theo mùa và tránh làm việc quá sức.',
+      'Âm Sát': 'Ám tinh tâm lý (Thổ), dễ gây nghi ngại ngầm, giấc ngủ chập chờn hoặc cảm giác bất an vô cớ; cần giữ tâm sáng và minh bạch.',
+      'Thiên Thương': 'Luôn cư cung Bộc Dịch (Thổ), báo hiệu sự hao tâm tổn sức trong giao tế, cần rành mạch quyền lợi với bạn bè, cấp dưới.',
+      'Thiên Sứ': 'Luôn cư cung Tật Ách (Thủy), đại diện cho thử thách sức khỏe hay tai ương tiềm ẩn cần chủ động phòng ngừa bằng lối sống lành mạnh.',
+      'Thiên La': 'Cố định tại Thìn (Thổ), tượng trưng vòng vây thử thách tinh thần, đòi hỏi sự kiên nhẫn tháo gỡ từng nút thắt.',
+      'Địa Võng': 'Cố định tại Tuất (Thổ), tượng trưng ràng buộc thực tế và pháp lý, nhắc nhở tuân thủ quy chuẩn để giữ bình an.',
+      'Bác Sĩ': 'Đứng đầu vòng Bác Sĩ (Thủy), chủ về sự thông tuệ, ham đọc hiểu, có năng lực chuyên môn và khả năng giải trừ tai ách.',
+      'Lực Sĩ': 'Sức mạnh hành động (Hỏa), tăng cường thể lực, tinh thần chịu khó gánh vác nhưng cần tránh làm việc quá sức.',
+      'Thanh Long': 'Cát tinh vòng Bác Sĩ (Thủy), chủ về tin vui, sự hanh thông công việc, hỷ tín và phong thái nhanh nhẹn sáng sủa.',
+      'Tướng Quân': 'Uy quyền tinh (Mộc), tăng tính tự chủ, khí phách chỉ huy, bảo vệ chính nghĩa; hợp Quốc Ấn tạo thế Tướng Ấn uy danh.',
+      'Tấu Thư': 'Văn thư tinh (Kim), chủ về khiếu ăn nói khéo léo, xử lý văn bản hợp đồng nhạy bén và năng khiếu âm nhạc/ngôn ngữ.',
+      'Hỉ Thần': 'Thần vui vẻ (Hỏa), đem lại sự cởi mở, tin lành về hôn nhân/công việc và giúp bầu không khí xung quanh nhẹ nhàng.',
+      'Phi Liêm': 'Tốc độ tinh (Hỏa), chủ về sự nhanh nhẹn chớp thời cơ nhưng cũng dễ mang lại tin đồn thị phi bất ngờ.',
+      'Bệnh Phù': 'Sức khỏe tinh (Thổ), nhắc nhở chăm sóc thể trạng định kỳ, tránh để căng thẳng kéo dài làm giảm năng lượng.',
+      'Phục Binh': 'Ẩn tàng tinh (Hỏa), cảnh báo cạnh tranh ngầm, tiểu nhân gièm pha hoặc kế hoạch chưa chín muồi; cần cẩn trọng bảo mật thông tin.',
+      'Quan Phủ': 'Pháp lý tinh (Hỏa), nhắc nhở lưu tâm thủ tục hành chính, tranh chấp hợp đồng và giữ sự chính trực khi xử lý công vụ.',
+      'Thái Tuế': 'Chủ tinh vòng Thái Tuế (Hỏa), đề cao công lý, lý lẽ đanh thép, sự chính trực và tinh thần làm chủ vận hạn năm.',
+      'Thiếu Dương': 'Quang minh tinh (Hỏa), chủ về sự thông minh vui vẻ, rộng lượng, giúp hóa giải bớt tối tăm và tăng cơ hội học hỏi.',
+      'Tang Môn': 'Ưu phiền tinh (Mộc), chủ về suy tư sâu sắc, dễ lo lắng cho gia đình hoặc nhạy cảm trước biến cố; đắc địa ở Dần Mão lại có tài tổ chức.',
+      'Thiếu Âm': 'Nhu hòa tinh (Thủy), chủ về đức độ điềm đạm, khéo léo dung hòa mâu thuẫn và phúc khí âm thầm.',
+      'Quan Phù': 'Kiện tụng tinh (Hỏa), nhắc nhở tôn trọng pháp luật, đọc kỹ điều khoản hợp đồng và tránh tranh cãi vô ích.',
+      'Tử Phù': 'Trở lực tinh (Hỏa), dễ làm giảm nhịp hưng phấn hoặc gặp tiểu hao tâm sức nếu không kiên trì.',
+      'Tuế Phá': 'Xung phá tinh (Hỏa), chủ về tinh thần phản biện mạnh mẽ, hay đứng mũi chịu sào đổi mới nhưng dễ va chạm lời nói.',
+      'Long Đức': 'Phúc đức tinh (Thủy), mang lại tấm lòng nhân hậu, hòa giải xung đột và biến nguy thành an nhờ sống có đức.',
+      'Bạch Hổ': 'Uy dũng tinh (Kim), tại Dần Thân Mão Dậu chủ quyền uy, chính trực và tài hùng biện; hãm địa cần phòng huyết quang, xương khớp.',
+      'Phúc Đức': 'Thiện tinh (Thổ), tăng thêm lòng bao dung, sự che chở của gia tiên và niềm vui bình an trong đời sống.',
+      'Điếu Khách': 'Giao tế tinh (Hỏa), chủ về thích giao lưu rộng rãi, ăn nói phóng khoáng nhưng cần kiểm soát chi tiêu và tránh thị phi đám đông.',
+      'Trực Phù': 'Chấp hành tinh (Hỏa), chủ về sự thẳng thắn, làm việc theo quy trình nghiêm túc nhưng đôi khi thiếu mềm dẻo.',
+      'Tướng Tinh': 'Đứng đầu vòng Tướng Tinh (Mộc), tăng khí chất chỉ huy, sự tự tin và năng lực dẫn dắt đội nhóm thực chiến.',
+      'Phan Án': 'Quý khí vòng Tướng Tinh (Thổ), chủ về công danh, thăng tiến nhẹ nhàng và được người trên tin dùng.',
+      'Tuế Dịch': 'Dịch chuyển tinh (Hỏa), thúc đẩy đi lại, thay đổi môi trường hoặc cơ hội công tác mở rộng địa bàn.',
+      'Tức Thần': 'Ám hao tinh (Hỏa), dễ khiến tâm trí phân tán hoặc gặp sự cố nhỏ bất ngờ nếu thiếu tập trung.',
+      'Tai Sát': 'Hung tinh nhẹ (Hỏa), nhắc nhở phòng ngừa tai nạn vặt, hư hỏng đồ đạc hoặc va chạm bất cẩn.',
+      'Thiên Sát': 'Khắc chế tinh (Hỏa), dễ tạo cảm giác áp lực từ hoàn cảnh bên ngoài, đòi hỏi bản lĩnh điềm tĩnh vượt qua.',
+      'Chỉ Bối': 'Thị phi tinh (Thủy), dễ gặp lời nói sau lưng hoặc sự thiếu đồng thuận trong tập thể; cần minh bạch giao tiếp.',
+      'Nguyệt Sát': 'Sát tinh nhẹ (Hỏa), lưu ý chuyện buồn phiền vặt vãnh hoặc trục trặc ngắn hạn trong gia đạo, công việc.',
+      'Vong Thần': 'Thất thoát tinh (Hỏa), dễ gây đãng trí, làm rơi mất đồ đạc hoặc bỏ lỡ chi tiết quan trọng nếu không ghi chép kỹ.'
+    };
+
     function analyzeNhiGiap(chart, chi) {
       const prevIdx = mod12(chi - 1);
       const nextIdx = mod12(chi + 1);
@@ -2868,16 +2963,16 @@
       if (hasDuongPhuTPTC) {
         catSegments.push(`<strong>Đường Phù (${findStarLocLabel('Đường Phù')})</strong> chủ về cơ sở vật chất, nhà cửa khang trang, phong thái đàng hoàng và uy tín bền vững trước đối tác`);
       }
-      const otherCatStars = ['Ân Quang', 'Thiên Quý', 'Tam Thai', 'Bát Tọa', 'Thai Phụ', 'Phong Cáo', 'LN Văn Tinh', 'Thiên Đức', 'Nguyệt Đức', 'Thiên Y', 'Đào Hoa', 'Hồng Loan', 'Thiên Hỷ', 'Hoa Cái'].filter(st => allSatSet.has(st));
+      const otherCatStars = ['Ân Quang', 'Thiên Quý', 'Tam Thai', 'Bát Tọa', 'Thai Phụ', 'Phong Cáo', 'LN Văn Tinh', 'Thiên Đức', 'Nguyệt Đức', 'Thiên Y', 'Đào Hoa', 'Hồng Loan', 'Thiên Hỷ', 'Hoa Cái', 'Long Trì', 'Phượng Các', 'Giải Thần', 'Thiên Giải', 'Địa Giải', 'Thiên Quan', 'Thiên Phúc', 'Thiên Trù', 'Thiên Tài', 'Thiên Thọ', 'Đẩu Quân'].filter(st => allSatSet.has(st));
       if (otherCatStars.length) {
-        catSegments.push(`nhóm phúc/quý tinh <strong>${otherCatStars.join(', ')}</strong> bổ sung nhân duyên hài hòa, danh dự cá nhân và khả năng cứu giải khi gặp trắc trở`);
+        catSegments.push(`nhóm phúc/quý tinh <strong>${otherCatStars.join(', ')}</strong> bổ sung nhân duyên hài hòa, danh dự, ấn tín văn bằng và khả năng cứu giải tai ách khi gặp trắc trở`);
       }
 
       const catProse = catSegments.length
         ? `Trong Tam Phương Tứ Chính (Bản cung ${p.chiName}, Đối cung ${doiCung.chiName}, Tam Hợp ${th1.chiName} &amp; ${th2.chiName}), hệ thống cát tinh hội tụ tương đối rõ nét: ${catSegments.join('; ')}. Sự phối hợp giữa các phụ tinh này giúp nâng cao chất lượng thực thi của Chính tinh tại cung ${p.cungName}, biến năng lực tiềm ẩn thành vị thế xã hội, chứng nhận chuyên môn và dòng chảy cơ hội cụ thể trong công việc hiện đại. Khi biết chủ động kết nối đội nhóm và giữ chữ tín, đương số dễ nhận được sự hỗ trợ đúng lúc từ cả cấp trên lẫn mạng lưới cộng sự.`
         : `Tam Phương Tứ Chính của cung ${p.cungName} không có nhiều Lục Cát hội tụ dày đặc, điều này cho thấy thành quả trong phương diện này chủ yếu xuất phát từ thực lực tự thân, kinh nghiệm tích lũy và bản lĩnh của Chính tinh thay vì trông chờ vào sự nâng đỡ thụ động từ bên ngoài. Việc chủ động trau dồi kỹ năng chuyên môn, xây dựng quy trình làm việc chuẩn mực và chọn đúng đối tác tin cậy sẽ giúp bù đắp hoàn toàn khoảng trống trợ lực này.`;
 
-      const baiSatList = ['Kình Dương', 'Đà La', 'Địa Không', 'Địa Kiếp', 'Hỏa Tinh', 'Linh Tinh', 'Thiên Hình', 'Thiên Diêu', 'Cô Thần', 'Quả Tú', 'Tang Môn', 'Bạch Hổ', 'Thiên Khốc', 'Thiên Hư', 'Đại Hao', 'Tiểu Hao', 'Thiên Thương', 'Thiên Sứ'].filter(st => allSatSet.has(st));
+      const baiSatList = ['Kình Dương', 'Đà La', 'Địa Không', 'Địa Kiếp', 'Hỏa Tinh', 'Linh Tinh', 'Thiên Hình', 'Thiên Diêu', 'Cô Thần', 'Quả Tú', 'Tang Môn', 'Bạch Hổ', 'Thiên Khốc', 'Thiên Hư', 'Đại Hao', 'Tiểu Hao', 'Thiên Không', 'Kiếp Sát', 'Phá Toái', 'Lưu Hà', 'Thiên Thương', 'Thiên Sứ', 'Thiên La', 'Địa Võng', 'Thiên Nguyệt', 'Âm Sát', 'Phục Binh', 'Quan Phủ', 'Quan Phù', 'Tử Phù', 'Tuế Phá', 'Điếu Khách', 'Trực Phù'].filter(st => allSatSet.has(st));
       const hasSPTBright = ['Thất Sát', 'Phá Quân', 'Tham Lang'].some(st => p.chinhTinh.some(c => c.name === st && ['M', 'V', 'Đ'].includes(c.vd)));
       let satProse = '';
       if (baiSatList.length > 0) {
@@ -2888,6 +2983,9 @@
         if (baiSatList.includes('Thiên Hình') || baiSatList.includes('Thiên Diêu')) satExplanations.push('Thiên Hình / Thiên Diêu liên quan chặt chẽ tới kỷ luật, quy định pháp lý hoặc sự nhạy cảm trong quan hệ tình cảm');
         if (baiSatList.some(s => ['Cô Thần', 'Quả Tú', 'Tang Môn', 'Bạch Hổ', 'Thiên Khốc', 'Thiên Hư'].includes(s))) satExplanations.push('Cô Quả / Tang Hổ / Khốc Hư dễ gợi cảm giác cô độc nội tâm, tự đặt gánh nặng tâm lý hoặc lo âu thái quá');
         if (baiSatList.includes('Đại Hao') || baiSatList.includes('Tiểu Hao')) satExplanations.push('Song Hao khiến nguồn lực hoặc tài chính tại cung dễ luân chuyển nhanh, khó giữ nguyên trạng tĩnh');
+        if (baiSatList.some(s => ['Thiên Không', 'Kiếp Sát', 'Phá Toái', 'Lưu Hà'].includes(s))) satExplanations.push('Thiên Không / Kiếp Sát / Phá Toái / Lưu Hà nhắc nhở phòng tránh sự cố phát sinh đột ngột, sứt mẻ kế hoạch hoặc sơ suất ngôn từ/đi lại');
+        if (baiSatList.some(s => ['Thiên Thương', 'Thiên Sứ', 'Thiên La', 'Địa Võng', 'Thiên Nguyệt', 'Âm Sát'].includes(s))) satExplanations.push('La Võng / Thương Sứ / Nguyệt Ám đòi hỏi sự kiên nhẫn tháo gỡ ràng buộc, bảo vệ sức khỏe và giữ tâm lý vững vàng');
+        if (baiSatList.some(s => ['Phục Binh', 'Quan Phủ', 'Quan Phù', 'Tử Phù', 'Tuế Phá', 'Điếu Khách', 'Trực Phù'].includes(s))) satExplanations.push('Phục Binh / Quan Phù / Tuế Phá lưu ý bảo mật kế hoạch, minh bạch hồ sơ pháp lý và tiết chế tranh luận trực diện');
 
         satProse = `Ở chiều thử thách, Tam Phương Tứ Chính ghi nhận sự xuất hiện của các Sát/Bại tinh gồm <strong>${baiSatList.join(', ')}</strong>: ${satExplanations.join('; ')}.${hasSPTBright ? ' May mắn là bản cung có bộ Sát Phá Tham sáng địa nên vẫn hội đủ khí chất "biến sát vi quyền", chuyển hóa áp lực khắc nghiệt thành sức bật tiên phong.' : ''} Trong thực tế hiện đại, những hung tinh này nhắc nhở đương số tuyệt đối không làm việc cảm tính, cần hợp đồng giấy tờ minh bạch, đa dạng hóa phương án dự phòng và rèn tâm thế điềm tĩnh trước biến động.`;
       } else {
@@ -2928,6 +3026,14 @@
         `<div class="p-3 rounded-lg border ${c.type === 'warn' ? 'bg-plum/10 border-plum/30 text-[#0F294A]' : 'bg-[#FAF8F5] border-[#B45309]/30 text-[#0F294A]'}"><strong class="${c.type === 'warn' ? 'text-plum' : 'text-[#B45309]'}">${c.title}:</strong> ${c.desc}</div>`
       ).join('');
 
+      const localPhuTinhs = [...p.catTinh.map(s => ({ ...s, kind: 'cat' })), ...p.satTinh.map(s => ({ ...s, kind: 'sat' }))].filter(s => !s.isLuu);
+      const localPhuTinhItemsHtml = localPhuTinhs.map(s => {
+        const ptDesc = PHU_TINH_INSIGHT[s.name] || `Phụ tinh hành ${s.hanh}, bổ trợ sắc thái cho cung ${p.cungName}.`;
+        const vdText = s.vd ? ` (${s.vd})` : '';
+        const hoaTag = s.badge ? ` • ${s.badge}` : '';
+        return `<div class="p-2.5 rounded-lg bg-[#FAF8F5] border ${s.kind === 'cat' ? 'border-jade/25' : 'border-plum/25'} text-xs sm:text-[13px] leading-relaxed"><strong class="${s.kind === 'cat' ? getHanhClass(s.hanh) : 'sat-tinh'}">${s.name}${vdText}${hoaTag}</strong> <span class="text-slateink">[${s.hanh}]</span>: ${ptDesc}</div>`;
+      }).join('');
+
       const part3Html = `
         <div class="space-y-3.5 text-[#0F294A]">
           <div class="space-y-2">
@@ -2938,6 +3044,11 @@
           <p class="leading-relaxed"><strong>C. Tác động Sát / Bại Tinh &amp; Điểm Nghẽn:</strong> ${satProse}</p>
           <p class="leading-relaxed"><strong>D. Ảnh Hưởng Nhị Giáp (Hai Cung Kẹp Hai Bên):</strong> ${giapSummaryProse}</p>
           <p class="leading-relaxed"><strong>E. Tuần Không &amp; Triệt Lộ:</strong> ${tuanTrietProse}</p>
+          ${localPhuTinhs.length ? `
+          <div class="space-y-2 pt-1 border-t border-[#B45309]/20">
+            <div class="font-serif-title font-bold text-sm text-[#0F294A] uppercase tracking-wide">F. Giải Mã Chi Tiết Toàn Bộ ${localPhuTinhs.length} Phụ Tinh Tọa Thủ Tại Bản Cung ${p.cungName}</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${localPhuTinhItemsHtml}</div>
+          </div>` : ''}
         </div>
       `;
 
@@ -3052,7 +3163,7 @@
       }
 
       if (strengthParagraphs.length === 0) {
-        const protectiveMinor = ['Thiên Đức', 'Nguyệt Đức', 'Long Đức', 'Phúc Đức', 'Giải Thần', 'Bác Sĩ', 'Ân Quang', 'Thiên Quý'].filter(st => selfCatNatal.includes(st) || allSatSet.has(st));
+        const protectiveMinor = ['Thiên Đức', 'Nguyệt Đức', 'Long Đức', 'Phúc Đức', 'Giải Thần', 'Thiên Giải', 'Địa Giải', 'Thiên Quan', 'Thiên Phúc', 'Long Trì', 'Phượng Các', 'Bác Sĩ', 'Ân Quang', 'Thiên Quý'].filter(st => selfCatNatal.includes(st) || allSatSet.has(st));
         strengthParagraphs.push(
           protectiveMinor.length
             ? `<strong>1. Nội lực điềm tĩnh &amp; Phúc tinh âm thầm trợ giải (${protectiveMinor.join(', ')}):</strong> Dù bố cục không phô trương rực rỡ bề nổi, cung ${p.cungName} vẫn sở hữu nguồn phúc khí điều hòa giúp giảm nhẹ va chạm và duy trì sự an toàn bền bỉ qua nhiều giai đoạn.`
@@ -3455,7 +3566,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
             <div>• <strong>Dương lịch:</strong> ${String(m.solarDate[0]).padStart(2,'0')}/${String(m.solarDate[1]).padStart(2,'0')}/${m.solarDate[2]} (Giờ ${m.hourChiName})</div>
             <div>• <strong>Âm lịch (UTC+7):</strong> ${String(m.lunarDate.day).padStart(2,'0')}/${String(m.lunarDate.month).padStart(2,'0')}${m.lunarDate.leap ? ' (Nhuận)' : ''}/${m.lunarDate.year}</div>
-            <div>• <strong>Tứ Trụ:</strong> Năm ${m.yearCC.text} • Tháng ${m.monthCC.text} • Ngày ${m.dayCC.text} • Giờ ${m.hourCC.text}</div>
+            <div>• <strong>Can Chi Sinh:</strong> Năm ${m.yearCC.text} • Tháng ${m.monthCC.text} • Ngày ${m.dayCC.text} • Giờ ${m.hourCC.text}</div>
             <div>• <strong>Mệnh / Thân Chủ:</strong> ${m.menhChu} / ${m.thanChu} (Mệnh tại ${DIA_CHI[m.menhPos]}, Thân tại ${DIA_CHI[m.thanPos]})</div>
             <div>• <strong>Tuần / Triệt:</strong> Tuần tại ${DIA_CHI[m.tuanPair[0]]}–${DIA_CHI[m.tuanPair[1]]} • Triệt tại ${DIA_CHI[m.trietPair[0]]}–${DIA_CHI[m.trietPair[1]]}</div>
             <div>• <strong>Năm xem hạn:</strong> ${m.viewYear} (${m.viewCC.text}, ${m.tuoiMu} tuổi Âm)</div>
@@ -4181,7 +4292,7 @@
       { name: 'Tử Vi', group: 'Chính Tinh', hanh: 'Thổ', hoaKhi: 'Tôn Quý', desc: 'Đế tinh đứng đầu Bắc Đẩu, chủ về quyền uy, phúc lộc, khả năng chế hóa sát tinh và lãnh đạo.' },
       { name: 'Thiên Cơ', group: 'Chính Tinh', hanh: 'Mộc', hoaKhi: 'Thiện Tinh', desc: 'Chủ về trí tuệ, mưu lược, sự khéo léo, biến hóa linh hoạt và lòng nhân từ.' },
       { name: 'Thái Dương', group: 'Chính Tinh', hanh: 'Hỏa', hoaKhi: 'Quý Tinh', desc: 'Chủ về công danh, quang minh chính đại, cha và nam giới; ưa miếu vượng ban ngày.' },
-      { name: 'Vũ Khúc', group: 'Chính Tinh', hanh: 'Kim', hoaKhi: 'Tài Tinh', desc: 'Chính tài tinh, chủ về quyết đoán, hành động thực tế, quản lý tài chính và võ nghiệp.' },
+      { name: 'Vũ Khúc', group: 'Chính Tinh', hanh: 'Kim', hoaKhi: 'Tài Tinh', desc: 'Tài tinh chủ quản tiền bạc, tính quyết đoán, hành động thực tế, quản lý tài chính và võ nghiệp.' },
       { name: 'Thiên Đồng', group: 'Chính Tinh', hanh: 'Thủy', hoaKhi: 'Phúc Tinh', desc: 'Chủ về phúc thọ, ôn hòa, nghệ thuật, hưởng thụ và sự thay đổi nhẹ nhàng.' },
       { name: 'Liêm Trinh', group: 'Chính Tinh', hanh: 'Hỏa', hoaKhi: 'Tù Tinh / Đào Hoa Thứ', desc: 'Chủ về liêm khiết, nguyên tắc, chính trị, giao tế; đắc địa thì thanh liêm, hãm địa dễ vướng thị phi pháp lý.' },
       { name: 'Thiên Phủ', group: 'Chính Tinh', hanh: 'Thổ', hoaKhi: 'Lệnh Tinh / Kho Tài', desc: 'Đứng đầu Nam Đẩu, chủ về kho tàng, bảo thủ vững chắc, bao dung và tài lộc ổn định.' },
@@ -4192,6 +4303,7 @@
       { name: 'Thiên Lương', group: 'Chính Tinh', hanh: 'Mộc', hoaKhi: 'Ấm Tinh', desc: 'Chủ về che chở, phúc thọ, y dược, giáo dục, thanh cao và giải ách trừ tai.' },
       { name: 'Thất Sát', group: 'Chính Tinh', hanh: 'Kim', hoaKhi: 'Tướng Tinh / Quyền Sát', desc: 'Chủ về uy dũng, độc lập, khai phá, nghiêm khắc và sức chịu đựng phi thường.' },
       { name: 'Phá Quân', group: 'Chính Tinh', hanh: 'Thủy', hoaKhi: 'Hao Tinh', desc: 'Chủ về tiên phong phá cũ lập mới, biến động mạnh mẽ, dám nghĩ dám làm.' },
+
       { name: 'Tả Phù', group: 'Lục Cát & Quý Tinh', hanh: 'Thổ', hoaKhi: 'Trợ Lực', desc: 'Phò tá đắc lực cho chính tinh, chủ về quý nhân đồng cấp, bạn bè và sự hỗ trợ trực tiếp.' },
       { name: 'Hữu Bật', group: 'Lục Cát & Quý Tinh', hanh: 'Thủy', hoaKhi: 'Trợ Lực', desc: 'Phò tá mưu lược, tăng cường phúc lộc và khả năng xoay xở linh hoạt.' },
       { name: 'Văn Xương', group: 'Lục Cát & Quý Tinh', hanh: 'Kim', hoaKhi: 'Văn Tinh', desc: 'Chủ về khoa bảng, văn chương chính thống, tư duy logic và danh tiếng học thuật.' },
@@ -4200,22 +4312,75 @@
       { name: 'Thiên Việt', group: 'Lục Cát & Quý Tinh', hanh: 'Hỏa', hoaKhi: 'Âm Quý Nhân', desc: 'Quý nhân giúp đỡ âm thầm trong lúc khó khăn, mang lại may mắn bất ngờ.' },
       { name: 'Lộc Tồn', group: 'Lục Cát & Quý Tinh', hanh: 'Thổ', hoaKhi: 'Tài Lộc / Giải Ách', desc: 'Chủ về tiền bạc tích lũy, phúc thọ và khả năng chế hóa hung tai.' },
       { name: 'Thiên Mã', group: 'Lục Cát & Quý Tinh', hanh: 'Hỏa', hoaKhi: 'Dịch Mã', desc: 'Chủ về di chuyển, tháo vát, phát triển nơi phương xa, hợp với Lộc Tồn.' },
+
       { name: 'Kình Dương', group: 'Lục Sát & Bại Tinh', hanh: 'Kim', hoaKhi: 'Hình Sát', desc: 'Cương cường, quả quyết, sắc bén; miếu vượng thì uy dũng, hãm địa dễ thương tích va chạm.' },
       { name: 'Đà La', group: 'Lục Sát & Bại Tinh', hanh: 'Kim', hoaKhi: 'Ám Sát / Trì Trệ', desc: 'Chủ về âm thầm, kéo dài, kiên trì nghiên cứu nhưng dễ gặp cản trở ngầm.' },
       { name: 'Hỏa Tinh', group: 'Lục Sát & Bại Tinh', hanh: 'Hỏa', hoaKhi: 'Bạo Phát', desc: 'Nhiệt huyết, nóng nảy, hành động chớp nhoáng; hợp Tham Lang tạo cách bạo phát.' },
       { name: 'Linh Tinh', group: 'Lục Sát & Bại Tinh', hanh: 'Hỏa', hoaKhi: 'Uất Kết / Thâm Trầm', desc: 'Bền bỉ, sâu sắc nhưng dễ dồn nén cảm xúc; hợp Tham Lang chủ thành tựu lớn.' },
       { name: 'Địa Không', group: 'Lục Sát & Bại Tinh', hanh: 'Hỏa', hoaKhi: 'Không Vong', desc: 'Tư duy siêu thoát, sáng tạo đột phá nhưng dễ thăng trầm về vật chất.' },
       { name: 'Địa Kiếp', group: 'Lục Sát & Bại Tinh', hanh: 'Hỏa', hoaKhi: 'Kiếp Sát', desc: 'Biến động mạnh, táo bạo, thích hợp lĩnh vực tư tưởng, triết học hoặc công nghệ mới.' },
+      { name: 'Thiên Hình', group: 'Lục Sát & Bại Tinh', hanh: 'Hỏa', hoaKhi: 'Hình Tinh / Kỷ Luật', desc: 'Chủ về kỷ luật nghiêm minh, pháp luật, y tế phẫu thuật; miếu vượng rất hợp ngành luật và điều hành.' },
+      { name: 'Thiên Diêu', group: 'Lục Sát & Bại Tinh', hanh: 'Thủy', hoaKhi: 'Ám Đào Hoa', desc: 'Chủ về sức hút cảm xúc, nghệ thuật và huyền học; hãm địa dễ vướng đào hoa phức tạp.' },
+      { name: 'Thiên Không', group: 'Lục Sát & Bại Tinh', hanh: 'Hỏa', hoaKhi: 'Phản Tỉnh / Không Vong', desc: 'Đi trước Thái Tuế 1 cung; dễ làm mộng lớn dang dở nhưng giúp khai mở tư duy triết lý.' },
+      { name: 'Thiên Khốc', group: 'Lục Sát & Bại Tinh', hanh: 'Thủy', hoaKhi: 'Hình Khắc / Hùng Biện', desc: 'Miếu địa chủ tiếng nói vang xa, hùng biện truyền cảm; hãm địa chủ lo âu, buồn phiền.' },
+      { name: 'Thiên Hư', group: 'Lục Sát & Bại Tinh', hanh: 'Thủy', hoaKhi: 'Hư Hao', desc: 'Chủ về sự trống trải, thiếu tự tin ban đầu; đắc địa cùng Khốc tạo thanh danh.' },
+      { name: 'Lưu Hà', group: 'Lục Sát & Bại Tinh', hanh: 'Thủy', hoaKhi: 'Lưu Huyết / Hung Tinh', desc: 'Chủ về sự nhanh nhạy ngôn từ nhưng cần thận trọng sông nước và tai nạn.' },
+      { name: 'Kiếp Sát', group: 'Lục Sát & Bại Tinh', hanh: 'Hỏa', hoaKhi: 'Sát Tinh', desc: 'Chủ về biến cố bất ngờ, quyết liệt; đắc cách thì uy quyền sắc bén.' },
+      { name: 'Cô Thần', group: 'Lục Sát & Bại Tinh', hanh: 'Thổ', hoaKhi: 'Cô Độc', desc: 'Chủ về tính cách độc lập, nội tâm khép kín, giữ gìn điền sản.' },
+      { name: 'Quả Tú', group: 'Lục Sát & Bại Tinh', hanh: 'Thổ', hoaKhi: 'Cô Quạnh', desc: 'Chủ về sự tự lập, ít chia sẻ, cần cởi mở hơn trong gia đạo.' },
+      { name: 'Phá Toái', group: 'Lục Sát & Bại Tinh', hanh: 'Hỏa', hoaKhi: 'Phá Hoại', desc: 'Chủ về sự hao tổn nhỏ, trở ngại bất chợt và tính khí thẳng thắn.' },
+      { name: 'Thiên Nguyệt', group: 'Lục Sát & Bại Tinh', hanh: 'Mộc', hoaKhi: 'Bệnh Tinh', desc: 'An theo tháng sinh; chủ về suy nhược, cảm mạo và lưu ý chăm sóc sức khỏe.' },
+      { name: 'Âm Sát', group: 'Lục Sát & Bại Tinh', hanh: 'Thổ', hoaKhi: 'Ám Tinh', desc: 'Chủ về sự đa nghi ngầm, áp lực tâm lý hoặc giấc ngủ thiếu an yên.' },
+      { name: 'Thiên Thương', group: 'Lục Sát & Bại Tinh', hanh: 'Thổ', hoaKhi: 'Ám Hại', desc: 'Luôn đóng cung Bộc Dịch, chủ về hao tổn tâm sức hoặc thị phi từ bạn bè.' },
+      { name: 'Thiên Sứ', group: 'Lục Sát & Bại Tinh', hanh: 'Thủy', hoaKhi: 'Bệnh Ách', desc: 'Luôn đóng cung Tật Ách, chủ về thử thách sức khỏe và tai ương cần hóa giải.' },
+      { name: 'Thiên La', group: 'Lục Sát & Bại Tinh', hanh: 'Thổ', hoaKhi: 'Lưới Trời', desc: 'Cố định tại cung Thìn, chủ về sự ràng buộc, thử thách cần vượt qua.' },
+      { name: 'Địa Võng', group: 'Lục Sát & Bại Tinh', hanh: 'Thổ', hoaKhi: 'Lưới Đất', desc: 'Cố định tại cung Tuất, chủ về sự vướng mắc, cẩn trọng pháp lý và cam kết.' },
+
       { name: 'Hóa Lộc', group: 'Tứ Hóa', hanh: 'Mộc', hoaKhi: 'Tài Lộc & Duyên Lành', desc: 'Biến hóa mang lại tài lộc, sự suôn sẻ, lạc quan và nhân duyên tốt đẹp.' },
       { name: 'Hóa Quyền', group: 'Tứ Hóa', hanh: 'Mộc', hoaKhi: 'Quyền Lực & Chủ Động', desc: 'Tăng cường uy quyền, năng lực kiểm soát, ý chí vươn lên làm chủ.' },
       { name: 'Hóa Khoa', group: 'Tứ Hóa', hanh: 'Thủy', hoaKhi: 'Danh Tiếng & Giải Ách', desc: 'Chủ về học vấn, danh dự, thanh cao và là đệ nhất giải thần cứu nguy.' },
       { name: 'Hóa Kỵ', group: 'Tứ Hóa', hanh: 'Thủy', hoaKhi: 'Trở Ngại & Chuyên Tâm', desc: 'Chủ về thị phi, đa nghi, trắc trở nhưng cũng tạo sự tập trung nghiên cứu sâu sắc.' },
+
       { name: 'Thái Tuế', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Hỏa', hoaKhi: 'Tuế Kiến', desc: 'Chủ về lý lẽ, công lý, sự chính trực và ảnh hưởng của vận hạn năm.' },
+      { name: 'Thiếu Dương', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Hỏa', hoaKhi: 'Quang Minh', desc: 'Chủ về thông minh, cởi mở, rộng lượng và giảm bớt u ám tai ương.' },
       { name: 'Tang Môn', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Mộc', hoaKhi: 'Ưu Tư', desc: 'Chủ về lo âu, suy tư sâu sắc, dễ có chuyện buồn phiền nếu hãm địa.' },
+      { name: 'Thiếu Âm', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Thủy', hoaKhi: 'Âm Đức', desc: 'Chủ về sự nhu hòa, khéo léo dung hòa mâu thuẫn và phúc khí âm thầm.' },
+      { name: 'Quan Phù', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Hỏa', hoaKhi: 'Kiện Tụng', desc: 'Chủ về giấy tờ pháp lý, tranh luận công việc; cần thận trọng điều khoản cam kết.' },
+      { name: 'Tử Phù', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Hỏa', hoaKhi: 'Trở Lực', desc: 'Chủ về sự suy giảm hưng phấn hoặc tiểu hao tâm sức trong công việc.' },
+      { name: 'Tuế Phá', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Hỏa', hoaKhi: 'Xung Phá', desc: 'Chủ về tính phản biện mạnh, dám đối đầu lối cũ nhưng dễ va chạm khẩu thiệt.' },
+      { name: 'Long Đức', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Thủy', hoaKhi: 'Phúc Đức', desc: 'Chủ về lòng nhân hậu, hòa giải xung đột và gặp dữ hóa lành.' },
       { name: 'Bạch Hổ', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Kim', hoaKhi: 'Quyền Uy / Hình Khắc', desc: 'Miếu vượng tại Dần Thân Mão Dậu chủ uy quyền công danh; hãm địa chủ lo âu huyết quang.' },
+      { name: 'Phúc Đức', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Thổ', hoaKhi: 'Thiện Tinh', desc: 'Chủ về tâm lành hướng thiện, sự che chở của gia tiên và niềm vui bình an.' },
+      { name: 'Điếu Khách', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Hỏa', hoaKhi: 'Giao Tế', desc: 'Chủ về thích giao du rộng rãi, ăn nói phóng khoáng nhưng dễ hao tài đám đông.' },
+      { name: 'Trực Phù', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Hỏa', hoaKhi: 'Chấp Hành', desc: 'Chủ về tính thẳng thắn, nguyên tắc nhưng đôi khi hơi cứng nhắc.' },
       { name: 'Bác Sĩ', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Thủy', hoaKhi: 'Thông Minh', desc: 'Sao đứng đầu vòng Bác Sĩ, chủ về học rộng hiểu nhiều, giải trừ tai ách.' },
+      { name: 'Lực Sĩ', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Hỏa', hoaKhi: 'Sức Mạnh', desc: 'Chủ về thể lực dồi dào, năng lực thực thi mạnh mẽ và chịu áp lực tốt.' },
+      { name: 'Thanh Long', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Thủy', hoaKhi: 'Hỷ Tín', desc: 'Chủ về tin vui, công việc hanh thông, thanh danh và sự nhanh nhẹn.' },
+      { name: 'Tiểu Hao', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Hỏa', hoaKhi: 'Tiểu Hao', desc: 'Chủ về chi tiêu nhỏ linh hoạt, đổi mới thói quen sinh hoạt.' },
+      { name: 'Tướng Quân', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Mộc', hoaKhi: 'Uy Quyền', desc: 'Chủ về khí phách tự chủ, chỉ huy điều phối; gặp Quốc Ấn thành Tướng Ấn.' },
+      { name: 'Tấu Thư', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Kim', hoaKhi: 'Văn Thư', desc: 'Chủ về khéo ăn nói, xử lý văn bản giấy tờ sắc bén và năng khiếu nghệ thuật.' },
+      { name: 'Phi Liêm', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Hỏa', hoaKhi: 'Tốc Độ / Thị Phi', desc: 'Chủ về sự nhanh nhạy thời cơ nhưng dễ phát sinh lời đồn bất ngờ.' },
+      { name: 'Hỉ Thần', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Hỏa', hoaKhi: 'Vui Vẻ', desc: 'Chủ về sự cởi mở, tin lành về hôn nhân, sự nghiệp và tinh thần lạc quan.' },
+      { name: 'Bệnh Phù', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Thổ', hoaKhi: 'Sức Khỏe', desc: 'Chủ về sự mệt mỏi nhẹ, nhắc nhở điều dưỡng sức khỏe và nhịp nghỉ ngơi.' },
+      { name: 'Đại Hao', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Hỏa', hoaKhi: 'Đại Hao', desc: 'Chủ về chi tiêu lớn, dòng tiền luân chuyển mạnh; hợp Mão Dậu buôn bán quy mô.' },
+      { name: 'Phục Binh', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Hỏa', hoaKhi: 'Ẩn Tàng', desc: 'Cảnh báo cạnh tranh ngầm, tiểu nhân gièm pha hoặc kế hoạch cần bảo mật.' },
+      { name: 'Quan Phủ', group: 'Vòng Thái Tuế & Bác Sĩ', hanh: 'Hỏa', hoaKhi: 'Công Vụ / Pháp Lý', desc: 'Chủ về thủ tục hành chính, kiện tụng và đòi hỏi minh bạch giấy tờ.' },
+
       { name: 'Tràng Sinh', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thủy', hoaKhi: 'Sinh Trưởng', desc: 'Khởi đầu sinh sôi nảy nở, sức sống dồi dào, phúc thọ lâu dài.' },
+      { name: 'Mộc Dục', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thủy', hoaKhi: 'Biến Động', desc: 'Chủ sự tắm gội, làm mới, nhạy cảm thẩm mỹ nhưng dễ dao động.' },
+      { name: 'Quan Đới', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Kim', hoaKhi: 'Trưởng Thành', desc: 'Chủ ý chí cầu tiến, ưa danh vị, dễ tạo dấu ấn học vấn và nghề nghiệp.' },
+      { name: 'Lâm Quan', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Kim', hoaKhi: 'Tự Chủ', desc: 'Khí lực sung mãn, vững vàng gánh vác trọng trách và dễ lập thân.' },
       { name: 'Đế Vượng', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Kim', hoaKhi: 'Cực Thịnh', desc: 'Đỉnh cao năng lượng, uy nghi, vững vàng và đầy đủ phúc lộc.' },
+      { name: 'Suy', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thủy', hoaKhi: 'Thu Liễm', desc: 'Khí lực thu liễm, giảm phô trương bên ngoài để tập trung chiều sâu.' },
+      { name: 'Bệnh', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Hao Tổn', desc: 'Bề mặt dễ suy nhược hoặc lo nghĩ nhiều, cần điều độ nhịp sinh hoạt.' },
+      { name: 'Tử', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thủy', hoaKhi: 'Trầm Lắng', desc: 'Hướng nội sâu sắc, nặng suy tư nghiên cứu và giữ vững chữ tín.' },
+      { name: 'Mộ', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Tích Tụ / Mộ Khố', desc: 'Thu tàng vào kho cất giữ; rất tốt tại Tài Bạch và Điền Trạch để giữ của.' },
+      { name: 'Tuyệt', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Chuyển Hóa', desc: 'Kết thúc chu kỳ cũ để chuyển hướng mới, dễ có bước ngoặt dứt khoát.' },
+      { name: 'Thai', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Ấp Ủ', desc: 'Phôi thai ý tưởng và nhân duyên mới, cần thời gian nuôi dưỡng.' },
+      { name: 'Dưỡng', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Mộc', hoaKhi: 'Nuôi Dưỡng', desc: 'Tích lũy âm thầm, chăm chút nền tảng thực lực lâu dài.' },
+
+      { name: 'Tuần Không', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Không Vong', desc: 'An theo Can Chi năm sinh; che chắn cung Vô Chính Diệu và làm chậm sao sáng đầu đời.' },
+      { name: 'Triệt Lộ', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Kim', hoaKhi: 'Không Vong', desc: 'An theo Thiên Can năm sinh; tác động mạnh tiền vận trước 30 tuổi, giải hung cho sao hãm.' },
       { name: 'Ân Quang', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Mộc', hoaKhi: 'Ân Điển', desc: 'Chủ về ân huệ, lòng biết ơn, được bề trên nâng đỡ và che chở.' },
       { name: 'Thiên Quý', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Tôn Quý', desc: 'Chủ về chữ tín, nhân hậu, gặp hung hóa cát nhờ đức độ.' },
       { name: 'Tam Thai', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Quý Tinh', desc: 'Phụ trợ Tả Phù, chủ về đường hoàng, địa vị và thanh danh.' },
@@ -4225,26 +4390,34 @@
       { name: 'Quốc Ấn', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Ấn Tín / Danh Vị', desc: 'An thuận 9 cung từ Lộc Tồn; chủ về ấn tín, bằng cấp, chức vụ, sự công nhận và giấy tờ pháp lý.' },
       { name: 'Đường Phù', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Mộc', hoaKhi: 'Cơ Sở / Uy Tín', desc: 'An nghịch 8 cung từ Lộc Tồn; chủ về nhà cửa, cơ sở vật chất, sự đàng hoàng và uy tín bền vững.' },
       { name: 'LN Văn Tinh', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Văn Học / Khoa Giáp', desc: 'Lưu Niên Văn Tinh an theo Thiên Can năm sinh; chủ về trí tuệ nhạy bén, thi cử đỗ đạt và danh tiếng học thuật.' },
+      { name: 'Thiên Quan', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Quan Quý', desc: 'An theo Thiên Can năm sinh; chủ về chính trực, công danh và được cấp trên tin cậy.' },
+      { name: 'Thiên Phúc', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Phúc Thọ', desc: 'An theo Thiên Can năm sinh; chủ về đức độ, gặp khó có lối thoát bình an.' },
+      { name: 'Thiên Trù', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Ẩm Thực / Phúc Lộc', desc: 'Chủ về lộc ăn uống, tài chính dồi dào và sự chu toàn hậu cần.' },
       { name: 'Thiên Đức', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Phúc Đức / Giải Ách', desc: 'Khởi từ Dậu đếm thuận theo Chi năm sinh; chủ về đức độ, nhân hậu, gặp hung hóa cát và hóa giải tai ương.' },
       { name: 'Nguyệt Đức', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Phúc Tinh / Từ Hòa', desc: 'Khởi từ Tỵ đếm thuận theo Chi năm sinh; bổ trợ Thiên Đức mang lại sự ôn hòa, quý nhân và bình an.' },
       { name: 'Thiên Y', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thủy', hoaKhi: 'Y Dược / Thanh Khiết', desc: 'Đồng cung Thiên Diêu theo tháng sinh; chủ về y dược, điều dưỡng sức khỏe, sự sạch sẽ và cứu giải bệnh tật.' },
+      { name: 'Long Trì', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thủy', hoaKhi: 'Thanh Quý', desc: 'Khởi từ Thìn thuận theo Chi năm; chủ về lịch lãm, khứu giác tinh tế và nhà cửa khang trang.' },
+      { name: 'Phượng Các', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Mỹ Tinh', desc: 'Khởi từ Tuất nghịch theo Chi năm; chủ về danh dự thanh nhã, thính giác nhạy và văn bằng.' },
+      { name: 'Giải Thần', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Mộc', hoaKhi: 'Giải Ách', desc: 'Đồng cung Phượng Các; giúp hóa giải hiểu lầm, giảm nhẹ bệnh tật và tháo gỡ trắc trở.' },
+      { name: 'Thiên Giải', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Cứu Giải', desc: 'Khởi từ Thân thuận theo tháng sinh; chủ về lòng vị tha và khả năng giải trừ tai họa.' },
+      { name: 'Địa Giải', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Hóa Giải', desc: 'Khởi từ Mùi thuận theo tháng sinh; hỗ trợ vượt qua trở ngại thực tế về nhà đất, công việc.' },
+      { name: 'Thiên Vu', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Thăng Chức / Thừa Kế', desc: 'An theo tháng sinh; chủ về thừa kế, tín ngưỡng tâm linh và cơ hội chuyển vị trí.' },
       { name: 'Đẩu Quân', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Kỷ Luật', desc: 'Chủ về sự chặt chẽ, nguyên tắc, giữ gìn của cải và định hạn năm.' },
       { name: 'Thiên Tài', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Tài Năng', desc: 'Chủ về năng lực ứng biến, tài nghệ bẩm sinh và trí lực.' },
       { name: 'Thiên Thọ', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Phúc Thọ', desc: 'Chủ về sự điềm đạm, trường thọ, phúc hậu và hóa giải tai ách.' },
-      { name: 'Đào Hoa', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Mộc', hoaKhi: 'Nhân Duyên', desc: 'Chủ về duyên dáng, nghệ thuật, tình cảm và sự thu hút giao tiếp.' },
+      { name: 'Đào Hoa', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Mộc', hoaKhi: 'Nhân Duyên / Hàm Trì', desc: 'Vị trí Hàm Trì trong vòng Tướng Tinh; chủ về duyên dáng, nghệ thuật, tình cảm và giao tế.' },
       { name: 'Hồng Loan', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thủy', hoaKhi: 'Hỷ Tín', desc: 'Chủ về hỷ sự, hôn nhân, vẻ đẹp thanh tú và duyên lành.' },
       { name: 'Thiên Hỷ', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thủy', hoaKhi: 'Vui Mừng', desc: 'Chủ về tin vui, sự lạc quan, hòa hợp gia đạo và nhân duyên.' },
+      { name: 'Tướng Tinh', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Mộc', hoaKhi: 'Chỉ Huy', desc: 'Đứng đầu vòng Tướng Tinh; chủ về khí chất lãnh đạo, tự tin và bản lĩnh thực chiến.' },
+      { name: 'Phan Án', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Quý Khí', desc: 'Chủ về công danh, thăng tiến nhẹ nhàng và được cấp trên tin dùng.' },
+      { name: 'Tuế Dịch', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Dịch Chuyển', desc: 'Thúc đẩy đi lại, thay đổi môi trường hoặc cơ hội công tác mở rộng địa bàn.' },
+      { name: 'Tức Thần', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Phân Tán', desc: 'Chủ về sự xao nhãng nhỏ, nhắc nhở giữ tập trung tinh thần.' },
       { name: 'Hoa Cái', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Kim', hoaKhi: 'Uy Nghi / Thanh Cao', desc: 'Chủ về phong thái sang trọng, tư duy tâm linh và sự độc lập.' },
-      { name: 'Thiên Trù', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Ẩm Thực / Phúc Lộc', desc: 'Chủ về lộc ăn uống, tài chính dồi dào và sự chu toàn hậu cần.' },
-      { name: 'Lưu Hà', group: 'Lục Sát & Bại Tinh', hanh: 'Thủy', hoaKhi: 'Lưu Huyết / Hung Tinh', desc: 'Chủ về sự nhanh nhạy ngôn từ nhưng cần thận trọng sông nước và tai nạn.' },
-      { name: 'Kiếp Sát', group: 'Lục Sát & Bại Tinh', hanh: 'Hỏa', hoaKhi: 'Sát Tinh', desc: 'Chủ về biến cố bất ngờ, quyết liệt; đắc cách thì uy quyền sắc bén.' },
-      { name: 'Cô Thần', group: 'Lục Sát & Bại Tinh', hanh: 'Thổ', hoaKhi: 'Cô Độc', desc: 'Chủ về tính cách độc lập, nội tâm khép kín, giữ gìn điền sản.' },
-      { name: 'Quả Tú', group: 'Lục Sát & Bại Tinh', hanh: 'Thổ', hoaKhi: 'Cô Quạnh', desc: 'Chủ về sự tự lập, ít chia sẻ, cần cởi mở hơn trong gia đạo.' },
-      { name: 'Phá Toái', group: 'Lục Sát & Bại Tinh', hanh: 'Hỏa', hoaKhi: 'Phá Hoại', desc: 'Chủ về sự hao tổn nhỏ, trở ngại bất chợt và tính khí thẳng thắn.' },
-      { name: 'Thiên Thương', group: 'Lục Sát & Bại Tinh', hanh: 'Thổ', hoaKhi: 'Ám Hại', desc: 'Luôn đóng cung Bộc Dịch, chủ về hao tổn tâm sức hoặc thị phi từ bạn bè.' },
-      { name: 'Thiên Sứ', group: 'Lục Sát & Bại Tinh', hanh: 'Thủy', hoaKhi: 'Bệnh Ách', desc: 'Luôn đóng cung Tật Ách, chủ về thử thách sức khỏe và tai ương cần hóa giải.' },
-      { name: 'Thiên La', group: 'Lục Sát & Bại Tinh', hanh: 'Thổ', hoaKhi: 'Lưới Trời', desc: 'Cố định tại cung Thìn, chủ về sự ràng buộc, thử thách cần vượt qua.' },
-      { name: 'Địa Võng', group: 'Lục Sát & Bại Tinh', hanh: 'Thổ', hoaKhi: 'Lưới Đất', desc: 'Cố định tại cung Tuất, chủ về sự vướng mắc, cẩn trọng pháp lý và cam kết.' }
+      { name: 'Tai Sát', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Phòng Tai', desc: 'Nhắc nhở phòng ngừa tai nạn vặt, hư hỏng đồ đạc hoặc va chạm bất cẩn.' },
+      { name: 'Thiên Sát', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Khắc Chế', desc: 'Tạo áp lực từ hoàn cảnh bên ngoài, rèn bản lĩnh điềm tĩnh vượt qua.' },
+      { name: 'Chỉ Bối', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thủy', hoaKhi: 'Thị Phi', desc: 'Lưu ý lời nói sau lưng hoặc sự thiếu đồng thuận trong tập thể.' },
+      { name: 'Nguyệt Sát', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Trắc Trở Nhẹ', desc: 'Lưu ý phiền muộn vặt vãnh hoặc trục trặc ngắn hạn trong sinh hoạt.' },
+      { name: 'Vong Thần', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Thất Thoát', desc: 'Nhắc nhở ghi chép kỹ lưỡng để tránh đãng trí, quên việc hoặc thất lạc đồ.' }
     ];
 
     function renderStarsDictionary() {
