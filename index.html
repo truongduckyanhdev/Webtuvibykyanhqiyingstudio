@@ -1144,8 +1144,8 @@
       'Tang Môn': 'Mộc', 'Bạch Hổ': 'Kim', 'Thái Tuế': 'Hỏa', 'Quan Phù': 'Hỏa', 'Điếu Khách': 'Hỏa', 'Trực Phù': 'Hỏa',
       'Thiếu Dương': 'Hỏa', 'Thiếu Âm': 'Thủy', 'Tử Phù': 'Hỏa', 'Tuế Phá': 'Hỏa', 'Long Đức': 'Thủy', 'Phúc Đức': 'Thổ',
       'Long Trì': 'Thủy', 'Phượng Các': 'Thổ', 'Giải Thần': 'Mộc', 'Thiên Giải': 'Hỏa', 'Địa Giải': 'Thổ',
-      'Tam Thai': 'Thổ', 'Bát Tọa': 'Mộc', 'Ân Quang': 'Mộc', 'Thiên Quý': 'Thổ', 'Thai Phụ': 'Kim', 'Phong Cáo': 'Thổ', 'Quốc Ấn': 'Thổ', 'Đường Phù': 'Mộc',
-      'Thiên Quan': 'Hỏa', 'Thiên Phúc': 'Thổ', 'Thiên Trù': 'Thổ', 'Thiên Vu': 'Thổ', 'Thiên Nguyệt': 'Mộc', 'Âm Sát': 'Thổ',
+      'Tam Thai': 'Thổ', 'Bát Tọa': 'Mộc', 'Ân Quang': 'Mộc', 'Thiên Quý': 'Thổ', 'Thai Phụ': 'Kim', 'Phong Cáo': 'Thổ', 'Quốc Ấn': 'Thổ', 'Đường Phù': 'Mộc', 'LN Văn Tinh': 'Hỏa',
+      'Thiên Quan': 'Hỏa', 'Thiên Phúc': 'Thổ', 'Thiên Trù': 'Thổ', 'Thiên Đức': 'Hỏa', 'Nguyệt Đức': 'Hỏa', 'Thiên Y': 'Thủy', 'Thiên Vu': 'Thổ', 'Thiên Nguyệt': 'Mộc', 'Âm Sát': 'Thổ',
       'Thiên Tài': 'Thổ', 'Thiên Thọ': 'Thổ', 'Thiên Thương': 'Thổ', 'Thiên Sứ': 'Thủy', 'Hoa Cái': 'Kim', 'Phi Liêm': 'Hỏa',
       'Đẩu Quân': 'Hỏa', 'Lưu Hà': 'Thủy', 'Thiên La': 'Thổ', 'Địa Võng': 'Thổ',
       'Bác Sĩ': 'Thủy', 'Lực Sĩ': 'Hỏa', 'Thanh Long': 'Thủy', 'Tướng Quân': 'Mộc', 'Tấu Thư': 'Kim',
@@ -1387,14 +1387,11 @@
       addStar(huuBatPos, 'Hữu Bật', 'cat');
       addStar(9 + mIdx, 'Thiên Hình', 'sat'); // Dậu (9) thuận
       addStar(1 + mIdx, 'Thiên Diêu', 'sat'); // Sửu (1) thuận
+      addStar(1 + mIdx, 'Thiên Y', 'cat');    // Sửu (1) thuận (đồng cung Thiên Diêu)
 
       // Thiên Mã cố định theo Chi năm sinh (Thân-Tý-Thìn -> Dần; Dần-Ngọ-Tuất -> Thân; Tỵ-Dậu-Sửu -> Hợi; Hợi-Mão-Mùi -> Tỵ)
       let thienMaPos = [2, 11, 8, 5][yChi % 4];
       addStar(thienMaPos, 'Thiên Mã', 'cat');
-
-      // Giải Thần theo tháng (Thân, Thân, Tuất, Tuất, Tý, Tý, Dần, Dần, Thìn, Thìn, Ngọ, Ngọ)
-      const GIAI_THAN_THANG = [8, 8, 10, 10, 0, 0, 2, 2, 4, 4, 6, 6];
-      addStar(GIAI_THAN_THANG[mIdx], 'Giải Thần', 'cat');
 
       // Thiên Vu: Tỵ(5), Thân(8), Dần(2), Hợi(11) lặp 3 lần
       const THIEN_VU_THANG = [5, 8, 2, 11, 5, 8, 2, 11, 5, 8, 2, 11];
@@ -1441,11 +1438,13 @@
       const THIEN_QUAN_CAN = [7, 4, 5, 2, 3, 9, 11, 9, 10, 6]; // Mùi, Thìn, Tỵ, Dần, Mão, Dậu, Hợi, Dậu, Tuất, Ngọ
       const THIEN_PHUC_CAN = [9, 8, 0, 11, 3, 2, 6, 5, 6, 5];  // Dậu, Thân, Tý, Hợi, Mão, Dần, Ngọ, Tỵ, Ngọ, Tỵ
       const THIEN_TRU_CAN  = [5, 6, 0, 5, 6, 8, 2, 6, 9, 10];  // Tỵ, Ngọ, Tý, Tỵ, Ngọ, Thân, Dần, Ngọ, Dậu, Tuất
+      const LN_VAN_TINH_CAN = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3]; // Tỵ, Ngọ, Thân, Dậu, Thân, Dậu, Hợi, Tý, Dần, Mão
       // Lưu Hà: Giáp-Dậu(9), Ất-Tuất(10), Bính-Mùi(7), Đinh-Thân(8), Mậu-Tỵ(5), Kỷ-Ngọ(6), Canh-Thìn(4), Tân-Mão(3), Nhâm-Hợi(11), Quý-Dần(2)
       const LUU_HA_CAN     = [9, 10, 7, 8, 5, 6, 4, 3, 11, 2];
       addStar(THIEN_QUAN_CAN[yCan], 'Thiên Quan', 'cat');
       addStar(THIEN_PHUC_CAN[yCan], 'Thiên Phúc', 'cat');
       addStar(THIEN_TRU_CAN[yCan], 'Thiên Trù', 'cat');
+      addStar(LN_VAN_TINH_CAN[yCan], 'LN Văn Tinh', 'cat');
       addStar(LUU_HA_CAN[yCan], 'Lưu Hà', 'sat');
 
       // Gắn Tứ Hóa Bản Mệnh theo Can năm sinh (sử dụng TU_HOA_TABLE chuẩn Nam Phái)
@@ -1508,13 +1507,16 @@
         }
       });
 
-      // Các sao theo Chi năm khác (Bảng 17)
-      addStar(yChi + 1, 'Thiên Không', 'sat'); // Thái Tuế tiến 1 cung
-      addStar(6 + yChi, 'Thiên Khốc', 'sat');  // Ngọ (6) thuận
-      addStar(6 - yChi, 'Thiên Hư', 'sat');    // Ngọ (6) nghịch
-      addStar(4 + yChi, 'Long Trì', 'cat');    // Thìn (4) thuận
-      addStar(10 - yChi, 'Phượng Các', 'cat'); // Tuất (10) nghịch
-      let hongLoanPos = mod12(3 - yChi);       // Mão (3) nghịch
+      // Các sao theo Chi năm khác (Bảng 17 - Chuẩn Tử Vi Nam Phái)
+      addStar(yChi + 1, 'Thiên Không', 'sat');    // Thái Tuế tiến 1 cung
+      addStar(6 - yChi, 'Thiên Khốc', 'sat');     // Ngọ (6) đếm nghịch: (6 - chiNam + 12) % 12
+      addStar(6 + yChi, 'Thiên Hư', 'sat');       // Ngọ (6) đếm thuận: (6 + chiNam) % 12
+      addStar(4 + yChi, 'Long Trì', 'cat');       // Thìn (4) thuận
+      addStar(10 - yChi, 'Phượng Các', 'cat');    // Tuất (10) nghịch
+      addStar(10 - yChi, 'Giải Thần', 'cat');     // Đồng cung Phượng Các tại (10 - chiNam + 12) % 12
+      addStar(9 + yChi, 'Thiên Đức', 'cat');      // Dậu (9) thuận
+      addStar(5 + yChi, 'Nguyệt Đức', 'cat');     // Tỵ (5) thuận
+      let hongLoanPos = mod12(3 - yChi);          // Mão (3) nghịch
       addStar(hongLoanPos, 'Hồng Loan', 'cat');
       addStar(hongLoanPos + 6, 'Thiên Hỷ', 'cat');
 
@@ -1624,8 +1626,8 @@
       addLuuStar(viewCC.chiIdx, 'L.Thái Tuế', 'sat');
       addLuuStar(viewCC.chiIdx + 2, 'L.Tang Môn', 'sat');
       addLuuStar(viewCC.chiIdx + 8, 'L.Bạch Hổ', 'sat');
-      addLuuStar(6 + viewCC.chiIdx, 'L.Thiên Khốc', 'sat');
-      addLuuStar(6 - viewCC.chiIdx, 'L.Thiên Hư', 'sat');
+      addLuuStar(6 - viewCC.chiIdx, 'L.Thiên Khốc', 'sat');
+      addLuuStar(6 + viewCC.chiIdx, 'L.Thiên Hư', 'sat');
       addLuuStar(luuLocPos + 1, 'L.Kình Dương', 'sat');
       addLuuStar(luuLocPos - 1, 'L.Đà La', 'sat');
       palaces[tieuHanViewPos].luuNienStars.push(`TH ${viewYear}`);
@@ -2708,7 +2710,7 @@
         catDetails.push(`<strong>Đường Phù (${duongPhuLoc}):</strong> Chủ về <em>nhà cửa, cơ sở vật chất, sự đàng hoàng và uy tín</em>.${dpExtra}`);
       }
 
-      const otherCatStars = ['Ân Quang', 'Thiên Quý', 'Tam Thai', 'Bát Tọa', 'Thai Phụ', 'Phong Cáo', 'Đào Hoa', 'Hồng Loan', 'Thiên Hỷ', 'Hoa Cái'].filter(st => allSatSet.has(st));
+      const otherCatStars = ['Ân Quang', 'Thiên Quý', 'Tam Thai', 'Bát Tọa', 'Thai Phụ', 'Phong Cáo', 'LN Văn Tinh', 'Thiên Đức', 'Nguyệt Đức', 'Thiên Y', 'Đào Hoa', 'Hồng Loan', 'Thiên Hỷ', 'Hoa Cái'].filter(st => allSatSet.has(st));
       if (otherCatStars.length) {
         catDetails.push(`<strong>Quý/Phúc tinh hội tụ (${otherCatStars.join(', ')}):</strong> Bổ sung duyên lành, danh dự, uy tín và khả năng cứu giải khi gặp trắc trở.`);
       }
@@ -3446,7 +3448,7 @@
       if (tatMainHanh.includes('Thổ')) healthFocus.push('dạ dày, tiêu hóa, tỳ vị và nhịp ăn uống');
       if (tatMainHanh.includes('Kim')) healthFocus.push('hệ hô hấp (phổi, họng), xoang và xương khớp/răng');
       if (tatMainHanh.includes('Thủy')) healthFocus.push('thận, tiết niệu, nội tiết tố và tuần hoàn');
-      const tatHealers = ['Thiên Lương', 'Thiên Phủ', 'Thiên Đồng', 'Tử Vi', 'Hóa Khoa', 'Giải Thần', 'Thiên Đức', 'Nguyệt Đức'].filter(s => getNatalNames(tatP).includes(s) || getNatalNames(phucP).includes(s));
+      const tatHealers = ['Thiên Lương', 'Thiên Phủ', 'Thiên Đồng', 'Tử Vi', 'Hóa Khoa', 'Giải Thần', 'Thiên Đức', 'Nguyệt Đức', 'Thiên Y'].filter(s => getNatalNames(tatP).includes(s) || getNatalNames(phucP).includes(s));
       const healthSummary = `Cung <strong>Tật Ách (${tatP.chiName})</strong> &amp; <strong>Phúc Đức (${phucP.chiName})</strong>: Cần chú ý chăm sóc ${healthFocus.length ? healthFocus.join('; ') : 'thể lực tổng quát và cân bằng nghỉ ngơi'}. ${tatHealers.length ? `Điểm may mắn là có các sao giải ách/phúc đức (${tatHealers.join(', ')}) giúp gặp thầy hay thuốc tốt và phục hồi nhanh khi giữ tinh thần lạc quan.` : 'Nên duy trì tập luyện thể chất đều đặn và thiền/thư giãn để giải tỏa áp lực nội tâm.'}`;
 
       // -----------------------------------------------------------------------
@@ -3991,6 +3993,10 @@
       { name: 'Phong Cáo', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Phong Thưởng', desc: 'Chủ về sắc phong, khen thưởng, danh vị và uy tín xã hội.' },
       { name: 'Quốc Ấn', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Ấn Tín / Danh Vị', desc: 'An thuận 9 cung từ Lộc Tồn; chủ về ấn tín, bằng cấp, chức vụ, sự công nhận và giấy tờ pháp lý.' },
       { name: 'Đường Phù', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Mộc', hoaKhi: 'Cơ Sở / Uy Tín', desc: 'An nghịch 8 cung từ Lộc Tồn; chủ về nhà cửa, cơ sở vật chất, sự đàng hoàng và uy tín bền vững.' },
+      { name: 'LN Văn Tinh', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Văn Học / Khoa Giáp', desc: 'Lưu Niên Văn Tinh an theo Thiên Can năm sinh; chủ về trí tuệ nhạy bén, thi cử đỗ đạt và danh tiếng học thuật.' },
+      { name: 'Thiên Đức', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Phúc Đức / Giải Ách', desc: 'Khởi từ Dậu đếm thuận theo Chi năm sinh; chủ về đức độ, nhân hậu, gặp hung hóa cát và hóa giải tai ương.' },
+      { name: 'Nguyệt Đức', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Phúc Tinh / Từ Hòa', desc: 'Khởi từ Tỵ đếm thuận theo Chi năm sinh; bổ trợ Thiên Đức mang lại sự ôn hòa, quý nhân và bình an.' },
+      { name: 'Thiên Y', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thủy', hoaKhi: 'Y Dược / Thanh Khiết', desc: 'Đồng cung Thiên Diêu theo tháng sinh; chủ về y dược, điều dưỡng sức khỏe, sự sạch sẽ và cứu giải bệnh tật.' },
       { name: 'Đẩu Quân', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Kỷ Luật', desc: 'Chủ về sự chặt chẽ, nguyên tắc, giữ gìn của cải và định hạn năm.' },
       { name: 'Thiên Tài', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Tài Năng', desc: 'Chủ về năng lực ứng biến, tài nghệ bẩm sinh và trí lực.' },
       { name: 'Thiên Thọ', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Phúc Thọ', desc: 'Chủ về sự điềm đạm, trường thọ, phúc hậu và hóa giải tai ách.' },
