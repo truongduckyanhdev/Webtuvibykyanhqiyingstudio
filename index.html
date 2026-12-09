@@ -94,7 +94,29 @@
     .sat-tinh { color: #5B2C6F; }     /* Sát tinh: Tím than */
     .bai-tinh { color: #6E473B; }     /* Bại tinh: Nâu đất */
 
-    /* Huy hiệu Tứ Hóa thanh nhã (Bản Mệnh, Đại Hạn, Lưu Niên) */
+    /* Huy hiệu Tứ Hóa & Thân thanh nhã dạng inline-block chống lệch khi xuất html2canvas */
+    .badge-tuhoa {
+      display: inline-block;
+      vertical-align: middle;
+      padding: 1.5px 5px;
+      line-height: 1.25;
+      border-radius: 4px;
+      white-space: nowrap;
+      margin-left: 3px;
+    }
+    .badge-than {
+      display: inline-block;
+      vertical-align: middle;
+      padding: 1.5px 5px;
+      line-height: 1.25;
+      border-radius: 4px;
+      background-color: #B45309;
+      color: #FAF8F5;
+      font-size: 0.7em;
+      font-weight: 700;
+      white-space: nowrap;
+      margin-left: 4px;
+    }
     .badge-loc { background-color: #E6F4F0; color: #136F56; border: 1px solid #136F56; }
     .badge-quyen { background-color: #FEF3C7; color: #92400E; border: 1px solid #B45309; }
     .badge-khoa { background-color: #E0E7FF; color: #1E3A8A; border: 1px solid #1E40AF; }
@@ -129,35 +151,39 @@
       transform: translate(-50%, -50%);
       z-index: 20;
       pointer-events: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
+      text-align: center;
       white-space: nowrap;
+      line-height: 1;
     }
     .tuan-pill {
+      display: inline-block;
+      vertical-align: middle;
       background-color: #0F1E36;
       color: #E5C158;
       border: 1.5px solid #D4AF37;
       font-size: clamp(8.5px, 1.05vw, 10px);
       font-weight: 800;
       letter-spacing: 0.06em;
-      padding: 1.5px 6px;
+      padding: 2.5px 7px;
+      margin: 0 2px;
       border-radius: 4px;
       box-shadow: 0 2px 6px rgba(9, 18, 33, 0.32);
-      line-height: 1.2;
+      line-height: 1.25;
     }
     .triet-pill {
+      display: inline-block;
+      vertical-align: middle;
       background-color: #5B2C6F;
       color: #FAF8F3;
       border: 1.5px solid #D4AF37;
       font-size: clamp(8.5px, 1.05vw, 10px);
       font-weight: 800;
       letter-spacing: 0.06em;
-      padding: 1.5px 6px;
+      padding: 2.5px 7px;
+      margin: 0 2px;
       border-radius: 4px;
       box-shadow: 0 2px 6px rgba(91, 44, 111, 0.34);
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     .palace-cell {
@@ -2111,7 +2137,7 @@
 
         // TẦNG 1 — HÀNG TRÊN CÙNG: Địa Chi ở góc trái | Tên Cung + nhãn <Thân> ở giữa | Nhãn Nguyệt Hạn / Số cung ở góc phải
         const rightTagHtml = isSelectedNH
-          ? `<span class="px-1 py-[1px] rounded bg-amberdeep text-ivory font-bold text-[0.8em] whitespace-nowrap">NH T${p.thangAm}</span>`
+          ? `<span class="inline-block align-middle px-1.5 py-[1.5px] leading-[1.25] rounded bg-amberdeep text-ivory font-bold text-[0.8em] whitespace-nowrap">NH T${p.thangAm}</span>`
           : `<span class="text-slateink/65 font-medium text-[0.9em]">${p.cungIndex + 1}</span>`;
 
         const headerHtml = `
@@ -2119,27 +2145,26 @@
             <div class="font-semibold text-navy-900 truncate" title="${p.canName} ${p.chiName}">
               <span class="font-bold">${p.chiName}</span><span class="text-slateink/70 font-normal text-[0.88em]"> · ${p.canName}</span>
             </div>
-            <div class="palace-cung-title font-serif-title font-bold text-navy-900 text-center tracking-tight whitespace-nowrap flex items-center justify-center gap-1">
-              <span>${p.cungName}</span>
-              ${p.isThan ? '<span class="px-1 py-[1px] text-[0.72em] rounded bg-gold-600 text-ivory font-sansvn font-bold leading-none">&lt;Thân&gt;</span>' : ''}
+            <div class="palace-cung-title font-serif-title font-bold text-navy-900 text-center tracking-tight whitespace-nowrap">
+              <span class="inline-block align-middle">${p.cungName}</span>${p.isThan ? '<span class="badge-than font-sansvn">&lt;Thân&gt;</span>' : ''}
             </div>
             <div class="text-right">${rightTagHtml}</div>
           </div>
         `;
 
-        // Helper render badges Tứ Hóa (Bản mệnh + Đại Hạn + Lưu Niên)
+        // Helper render badges Tứ Hóa (Bản mệnh + Đại Hạn + Lưu Niên) dạng inline-block chuẩn html2canvas
         const renderStarBadges = (s) => {
           let out = '';
           if (s.badge) {
-            out += `<span class="text-[8px] sm:text-[8.5px] font-sansvn px-1 rounded leading-tight ${getHoaBadgeClass(s.badge)}">${s.badge}</span>`;
+            out += `<span class="badge-tuhoa text-[8px] sm:text-[8.5px] font-sansvn ${getHoaBadgeClass(s.badge)}">${s.badge}</span>`;
           }
           if (showDynamicTuHoa) {
             const dhShort = dhStarMap[s.name];
             if (dhShort) {
-              out += `<span class="text-[7.5px] sm:text-[8px] font-sansvn font-semibold px-1 rounded leading-tight ${getDynamicHoaBadgeClass(dhShort, 'dh')}">${dhShort}</span>`;
+              out += `<span class="badge-tuhoa text-[7.5px] sm:text-[8px] font-sansvn font-semibold ${getDynamicHoaBadgeClass(dhShort, 'dh')}">${dhShort}</span>`;
             }
             if (s.lnBadge) {
-              out += `<span class="text-[7.5px] sm:text-[8px] font-sansvn font-semibold px-1 rounded leading-tight ${getDynamicHoaBadgeClass(s.lnBadge, 'ln')}">${s.lnBadge}</span>`;
+              out += `<span class="badge-tuhoa text-[7.5px] sm:text-[8px] font-sansvn font-semibold ${getDynamicHoaBadgeClass(s.lnBadge, 'ln')}">${s.lnBadge}</span>`;
             }
           }
           return out;
@@ -2159,9 +2184,8 @@
           chinhHtml = `
             <div class="py-1 flex flex-col items-center justify-center gap-0.5 shrink-0 border-b border-gold-600/15">
               ${p.chinhTinh.map(s => `
-                <div class="palace-chinh-tinh flex items-center justify-center flex-wrap gap-1 font-serif-body font-bold ${getHanhClass(s.hanh)}">
-                  <span>${s.name}${s.vd ? ` <span class="font-sansvn font-semibold text-[0.82em]">(${s.vd})</span>` : ''}</span>
-                  ${renderStarBadges(s)}
+                <div class="palace-chinh-tinh text-center font-serif-body font-bold leading-snug ${getHanhClass(s.hanh)}">
+                  <span class="inline-block align-middle">${s.name}${s.vd ? ` <span class="font-sansvn font-semibold text-[0.82em]">(${s.vd})</span>` : ''}</span>${renderStarBadges(s)}
                 </div>
               `).join('')}
             </div>
@@ -2173,9 +2197,8 @@
           <div class="palace-phu-tinh palace-stars-scroll grid grid-cols-2 gap-x-1.5 py-1 flex-1 min-h-0 overflow-y-auto items-start">
             <div class="space-y-0.5 pr-1 border-r border-gold-600/15 min-w-0">
               ${p.catTinh.map(s => `
-                <div class="flex items-center flex-wrap gap-0.5 ${s.isLuu ? 'italic text-amberdeep font-semibold' : `${getHanhClass(s.hanh)} font-medium`} break-words">
-                  <span>${s.name}${s.vd ? `(${s.vd})` : ''}</span>
-                  ${!s.isLuu ? renderStarBadges(s) : ''}
+                <div class="${s.isLuu ? 'italic text-amberdeep font-semibold' : `${getHanhClass(s.hanh)} font-medium`} leading-snug break-words">
+                  <span class="align-middle">${s.name}${s.vd ? `(${s.vd})` : ''}</span>${!s.isLuu ? renderStarBadges(s) : ''}
                 </div>
               `).join('')}
             </div>
@@ -4711,44 +4734,172 @@
         btn.disabled = true;
         btn.innerHTML = '<span>Đang xuất PNG...</span>';
 
-        // Tạo vùng dựng ngoài màn hình kích thước chuẩn 1220px có lề an toàn để không bao giờ bị cắt lề trên iPad/điện thoại
+        // Helper chuẩn hóa DOM clone cho html2canvas: tắt tô sáng TPTC, chống cắt chữ hàng đáy, cân đối trung cung & nhãn inline-block
+        const prepareExportClone = (rootNode) => {
+          rootNode.querySelectorAll('.palace-cell').forEach(cell => {
+            cell.classList.remove('palace-active', 'palace-tamhop', 'palace-xungchieu', 'palace-nguyethan-ring');
+            cell.style.backgroundColor = '#FAF8F5';
+            cell.style.boxShadow = 'none';
+            cell.style.outline = 'none';
+            cell.style.overflow = 'visible';
+            cell.style.height = 'auto';
+          });
+          rootNode.querySelectorAll('.btn-daihan').forEach(b => {
+            b.classList.remove('btn-daihan-active');
+            b.style.backgroundColor = 'transparent';
+            b.style.color = '#0F294A';
+            b.style.boxShadow = 'none';
+            b.style.padding = '0';
+          });
+          rootNode.querySelectorAll('.palace-stars-scroll, .palace-tier-bottom, .palace-tier-bottom > div, .palace-phu-tinh').forEach(el => {
+            el.style.overflow = 'visible';
+            el.style.textOverflow = 'clip';
+            el.style.maxHeight = 'none';
+          });
+        };
+
+        // Tạo khung chứa bản sao ngoài màn hình theo kích thước chuẩn Desktop 1280px (chiều cao tự giãn)
         const exportHost = document.createElement('div');
+        exportHost.id = 'png-export-host';
         exportHost.style.position = 'fixed';
         exportHost.style.left = '-10000px';
         exportHost.style.top = '0';
-        exportHost.style.width = '1232px';
+        exportHost.style.width = '1280px';
+        exportHost.style.height = 'auto';
         exportHost.style.padding = '16px';
-        exportHost.style.backgroundColor = '#FAF8F3';
+        exportHost.style.boxSizing = 'border-box';
+        exportHost.style.backgroundColor = '#FAF8F5';
         exportHost.style.zIndex = '-1';
-        exportHost.style.setProperty('--palace-height', '280px');
+        exportHost.style.overflow = 'visible';
 
         const clonedBoard = sourceBoard.cloneNode(true);
         clonedBoard.removeAttribute('id');
-        clonedBoard.style.width = '1200px';
-        clonedBoard.style.minWidth = '1200px';
-        clonedBoard.style.maxWidth = '1200px';
+        clonedBoard.style.width = '1248px';
+        clonedBoard.style.minWidth = '1248px';
+        clonedBoard.style.maxWidth = '1248px';
+        clonedBoard.style.height = 'auto';
         clonedBoard.style.overflow = 'visible';
         clonedBoard.style.boxShadow = 'none';
         clonedBoard.style.borderRadius = '8px';
+        prepareExportClone(clonedBoard);
 
-        // Đảm bảo vùng phụ tinh hiển thị trọn vẹn không bị thanh cuộn cắt chữ khi chụp
-        clonedBoard.querySelectorAll('.palace-stars-scroll').forEach(el => {
-          el.style.overflow = 'visible';
-        });
+        const buildExportCss = (rowHeightPx) => `
+          #png-export-host, #png-export-host * { box-sizing: border-box !important; }
+          #png-export-host .tuvi-grid {
+            width: 1248px !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            grid-template-rows: repeat(4, ${rowHeightPx}px) !important;
+            height: auto !important;
+            overflow: visible !important;
+          }
+          #png-export-host .palace-cell {
+            background-color: #FAF8F5 !important;
+            box-shadow: none !important;
+            outline: none !important;
+            overflow: visible !important;
+            height: 100% !important;
+            padding: 10px 11px 11px 11px !important;
+          }
+          #png-export-host .palace-tier-top {
+            font-size: 11.5px !important;
+            line-height: 1.35 !important;
+            padding-bottom: 5px !important;
+            overflow: visible !important;
+          }
+          #png-export-host .palace-cung-title {
+            font-size: 13.5px !important;
+            line-height: 1.3 !important;
+            display: block !important;
+            text-align: center !important;
+          }
+          #png-export-host .palace-chinh-tinh {
+            font-size: 14px !important;
+            line-height: 1.38 !important;
+            display: block !important;
+            text-align: center !important;
+          }
+          #png-export-host .palace-phu-tinh {
+            font-size: 11.2px !important;
+            line-height: 1.35 !important;
+            overflow: visible !important;
+          }
+          #png-export-host .palace-stars-scroll {
+            overflow: visible !important;
+            max-height: none !important;
+          }
+          #png-export-host .palace-tier-bottom {
+            font-size: 11px !important;
+            line-height: 1.45 !important;
+            padding-top: 6px !important;
+            padding-bottom: 3px !important;
+            overflow: visible !important;
+          }
+          #png-export-host .palace-tier-bottom > div {
+            overflow: visible !important;
+            text-overflow: clip !important;
+          }
+          #png-export-host .badge-tuhoa {
+            display: inline-block !important;
+            vertical-align: middle !important;
+            padding: 1.5px 5px !important;
+            line-height: 1.25 !important;
+            font-size: 8.5px !important;
+            margin-left: 3px !important;
+          }
+          #png-export-host .badge-than {
+            display: inline-block !important;
+            vertical-align: middle !important;
+            padding: 1.5px 5px !important;
+            line-height: 1.25 !important;
+            font-size: 9.5px !important;
+            margin-left: 4px !important;
+          }
+          #png-export-host .tuan-triet-marker {
+            display: block !important;
+            text-align: center !important;
+            white-space: nowrap !important;
+            line-height: 1 !important;
+          }
+          #png-export-host .tuan-pill, #png-export-host .triet-pill {
+            display: inline-block !important;
+            vertical-align: middle !important;
+            font-size: 10.5px !important;
+            padding: 3px 8px !important;
+            line-height: 1.25 !important;
+            margin: 0 2px !important;
+          }
+          #png-export-host .thien-ban-center {
+            background: #FAF8F5 !important;
+            padding: 20px 26px !important;
+            justify-content: center !important;
+            gap: 16px !important;
+            font-size: 13px !important;
+            overflow: visible !important;
+          }
+          #png-export-host .thien-ban-center > div:first-child h3 {
+            font-size: 20px !important;
+            line-height: 1.3 !important;
+          }
+          #png-export-host .thien-ban-center > div:nth-child(2) {
+            flex: 0 0 auto !important;
+            row-gap: 6px !important;
+            column-gap: 14px !important;
+            font-size: 12.5px !important;
+            line-height: 1.45 !important;
+            margin: 0 !important;
+            overflow: visible !important;
+          }
+          #png-export-host .thien-ban-center > div:last-child {
+            padding-top: 10px !important;
+          }
+          #png-export-host .thien-ban-center > div:last-child > div:first-child {
+            font-size: 12.5px !important;
+            letter-spacing: 0.08em !important;
+          }
+        `;
 
         const exportStyle = document.createElement('style');
-        exportStyle.textContent = `
-          #png-export-host .tuvi-grid { grid-template-rows: repeat(4, minmax(295px, auto)) !important; }
-          #png-export-host .palace-cell { padding: 9px !important; }
-          #png-export-host .palace-tier-top { font-size: 11px !important; }
-          #png-export-host .palace-cung-title { font-size: 13px !important; }
-          #png-export-host .palace-chinh-tinh { font-size: 13.5px !important; }
-          #png-export-host .palace-phu-tinh { font-size: 11px !important; line-height: 1.28 !important; }
-          #png-export-host .palace-tier-bottom { font-size: 10.5px !important; }
-          #png-export-host .thien-ban-center { font-size: 12.5px !important; padding: 18px !important; }
-          #png-export-host .tuan-pill, #png-export-host .triet-pill { font-size: 10px !important; padding: 2px 7px !important; }
-        `;
-        exportHost.id = 'png-export-host';
+        exportStyle.textContent = buildExportCss(315);
         exportHost.appendChild(exportStyle);
         exportHost.appendChild(clonedBoard);
         document.body.appendChild(exportHost);
@@ -4757,16 +4908,51 @@
           if (document.fonts && document.fonts.ready) {
             await document.fonts.ready;
           }
-          const canvas = await html2canvas(exportHost, {
-            scale: 2,
-            backgroundColor: '#FAF8F3',
+
+          // Đo chiều cao tự nhiên lớn nhất trong 12 ô cung (ở mode height:auto) để ép 4 hàng bằng nhau không bao giờ cắt chữ đáy
+          exportHost.querySelectorAll('.palace-cell').forEach(c => { c.style.height = 'auto'; });
+          let maxCellH = 305;
+          exportHost.querySelectorAll('.palace-cell').forEach(c => {
+            maxCellH = Math.max(maxCellH, Math.ceil(c.scrollHeight) + 14);
+          });
+          exportStyle.textContent = buildExportCss(maxCellH);
+          exportHost.querySelectorAll('.palace-cell').forEach(c => { c.style.height = '100%'; });
+
+          const hostHeight = Math.ceil(exportHost.scrollHeight);
+          // Ưu tiên scale: 3 siêu nét; tự hạ xuống 2.5 hoặc 2 nếu vượt giới hạn 16.5M pixels trên iPad/iOS Safari
+          let exportScale = 3;
+          if (1280 * hostHeight * 9 > 16200000) exportScale = 2.5;
+          if (1280 * hostHeight * 6.25 > 16200000) exportScale = 2;
+
+          const runCapture = (scaleVal) => html2canvas(exportHost, {
+            scale: scaleVal,
+            backgroundColor: '#FAF8F5',
             useCORS: true,
             logging: false,
-            width: 1232,
+            width: 1280,
+            height: hostHeight,
             windowWidth: 1280,
+            windowHeight: hostHeight,
             scrollX: 0,
-            scrollY: 0
+            scrollY: 0,
+            onclone: (clonedDoc) => {
+              const clonedHost = clonedDoc.getElementById('png-export-host');
+              if (clonedHost) {
+                prepareExportClone(clonedHost);
+                clonedHost.querySelectorAll('.palace-cell').forEach(cell => {
+                  cell.style.setProperty('background-color', '#FAF8F5', 'important');
+                  cell.style.setProperty('box-shadow', 'none', 'important');
+                  cell.style.setProperty('outline', 'none', 'important');
+                  cell.style.setProperty('overflow', 'visible', 'important');
+                });
+              }
+            }
           });
+
+          let canvas = await runCapture(exportScale);
+          if ((!canvas || canvas.width === 0 || canvas.height === 0) && exportScale > 2) {
+            canvas = await runCapture(2);
+          }
 
           const safeName = (currentChart?.meta?.name || 'la-so-tu-vi')
             .toLowerCase()
