@@ -1144,7 +1144,7 @@
       'Tang Môn': 'Mộc', 'Bạch Hổ': 'Kim', 'Thái Tuế': 'Hỏa', 'Quan Phù': 'Hỏa', 'Điếu Khách': 'Hỏa', 'Trực Phù': 'Hỏa',
       'Thiếu Dương': 'Hỏa', 'Thiếu Âm': 'Thủy', 'Tử Phù': 'Hỏa', 'Tuế Phá': 'Hỏa', 'Long Đức': 'Thủy', 'Phúc Đức': 'Thổ',
       'Long Trì': 'Thủy', 'Phượng Các': 'Thổ', 'Giải Thần': 'Mộc', 'Thiên Giải': 'Hỏa', 'Địa Giải': 'Thổ',
-      'Tam Thai': 'Thổ', 'Bát Tọa': 'Mộc', 'Ân Quang': 'Mộc', 'Thiên Quý': 'Thổ', 'Thai Phụ': 'Kim', 'Phong Cáo': 'Thổ',
+      'Tam Thai': 'Thổ', 'Bát Tọa': 'Mộc', 'Ân Quang': 'Mộc', 'Thiên Quý': 'Thổ', 'Thai Phụ': 'Kim', 'Phong Cáo': 'Thổ', 'Quốc Ấn': 'Thổ', 'Đường Phù': 'Mộc',
       'Thiên Quan': 'Hỏa', 'Thiên Phúc': 'Thổ', 'Thiên Trù': 'Thổ', 'Thiên Vu': 'Thổ', 'Thiên Nguyệt': 'Mộc', 'Âm Sát': 'Thổ',
       'Thiên Tài': 'Thổ', 'Thiên Thọ': 'Thổ', 'Thiên Thương': 'Thổ', 'Thiên Sứ': 'Thủy', 'Hoa Cái': 'Kim', 'Phi Liêm': 'Hỏa',
       'Đẩu Quân': 'Hỏa', 'Lưu Hà': 'Thủy', 'Thiên La': 'Thổ', 'Địa Võng': 'Thổ',
@@ -1426,6 +1426,10 @@
       addStar(locTonPos, 'Lộc Tồn', 'cat');
       addStar(locTonPos + 1, 'Kình Dương', 'sat');
       addStar(locTonPos - 1, 'Đà La', 'sat');
+      // Quốc Ấn & Đường Phù tính từ cung Lộc Tồn (đếm Lộc Tồn là 1):
+      // Quốc Ấn đếm thuận đến cung thứ 9 (+8); Đường Phù đếm nghịch đến cung thứ 8 (-7)
+      addStar(locTonPos + 8, 'Quốc Ấn', 'cat');
+      addStar(locTonPos - 7, 'Đường Phù', 'cat');
 
       // Thiên Khôi - Thiên Việt theo chuẩn Tử Vi Nam Phái ("Canh Tân phùng Mã Hổ")
       // Giáp Mậu: Sửu(1)/Mùi(7); Ất Kỷ: Tý(0)/Thân(8); Bính Đinh: Hợi(11)/Dậu(9); Canh Tân: Dần(2)/Ngọ(6); Nhâm Quý: Mão(3)/Tỵ(5)
@@ -2678,6 +2682,32 @@
               : '<strong>Thiên Mã:</strong> Chủ sự năng động, bôn ba lập nghiệp hoặc mở rộng phạm vi hoạt động phương xa.'
         );
       }
+      const findStarLocLabel = (starName) => {
+        if (selfCatNatal.includes(starName)) return 'tọa thủ Bản cung';
+        if (doiCung.catTinh.some(s => !s.isLuu && s.name === starName)) return `từ Đối cung ${doiCung.cungName} (${doiCung.chiName}) chiếu về`;
+        if (th1.catTinh.some(s => !s.isLuu && s.name === starName)) return `từ Tam Hợp ${th1.cungName} (${th1.chiName}) hội về`;
+        if (th2.catTinh.some(s => !s.isLuu && s.name === starName)) return `từ Tam Hợp ${th2.cungName} (${th2.chiName}) hội về`;
+        return 'hội trong Tam Phương Tứ Chính';
+      };
+
+      const hasQuocAnTPTC = allSatSet.has('Quốc Ấn');
+      const hasDuongPhuTPTC = allSatSet.has('Đường Phù');
+      const quocAnLoc = hasQuocAnTPTC ? findStarLocLabel('Quốc Ấn') : '';
+      const duongPhuLoc = hasDuongPhuTPTC ? findStarLocLabel('Đường Phù') : '';
+
+      if (hasQuocAnTPTC) {
+        const qaCombo = ['Tướng Quân', 'Thiên Tướng', 'Hóa Quyền', 'Phong Cáo', 'Thai Phụ', 'Hóa Khoa'].filter(st => allSatSet.has(st));
+        catDetails.push(`<strong>Quốc Ấn (${quocAnLoc}):</strong> Chủ về <em>ấn tín, bằng cấp, chức vụ, sự công nhận chính thống và giấy tờ pháp lý</em>.${qaCombo.length ? ` Hội cùng ${qaCombo.join(', ')} càng làm tăng quyền lực ký duyệt, uy tín danh phận và khả năng thăng chức/đỗ đạt.` : ' Thuận lợi cho việc xin cấp phép, ký kết văn bản, chứng chỉ chuyên môn và khẳng định vị thế.'}`);
+      }
+      if (hasDuongPhuTPTC) {
+        const dpExtra = p.cungName === 'ĐIỀN TRẠCH'
+          ? ' Đóng/chiếu đúng cung Điền Trạch giúp dễ sở hữu nhà cửa khang trang, trụ sở rộng rãi và gia phong nền nếp.'
+          : (p.cungName === 'QUAN LỘC' || p.cungName === 'MỆNH')
+            ? ' Gia tăng phong thái đàng hoàng, cơ sở làm việc vững chắc và uy tín bền lâu trước đối tác, cấp dưới.'
+            : ' Giúp củng cố nền tảng cơ sở vật chất, sự chỉn chu và uy tín đáng tin cậy.';
+        catDetails.push(`<strong>Đường Phù (${duongPhuLoc}):</strong> Chủ về <em>nhà cửa, cơ sở vật chất, sự đàng hoàng và uy tín</em>.${dpExtra}`);
+      }
+
       const otherCatStars = ['Ân Quang', 'Thiên Quý', 'Tam Thai', 'Bát Tọa', 'Thai Phụ', 'Phong Cáo', 'Đào Hoa', 'Hồng Loan', 'Thiên Hỷ', 'Hoa Cái'].filter(st => allSatSet.has(st));
       if (otherCatStars.length) {
         catDetails.push(`<strong>Quý/Phúc tinh hội tụ (${otherCatStars.join(', ')}):</strong> Bổ sung duyên lành, danh dự, uy tín và khả năng cứu giải khi gặp trắc trở.`);
@@ -2807,6 +2837,15 @@
       }
       if (allSatSet.has('Lộc Tồn') || allSatSet.has('Thiên Mã')) {
         strengths.push(`<strong>Tài – Dịch tinh (${[allSatSet.has('Lộc Tồn') ? 'Lộc Tồn' : '', allSatSet.has('Thiên Mã') ? 'Thiên Mã' : ''].filter(Boolean).join(' & ')}):</strong> Gia tăng khả năng tích lũy giá trị và xoay chuyển cơ hội thực tế.`);
+      }
+      if (hasQuocAnTPTC || hasDuongPhuTPTC) {
+        const qdNames = [hasQuocAnTPTC ? 'Quốc Ấn' : '', hasDuongPhuTPTC ? 'Đường Phù' : ''].filter(Boolean).join(' &amp; ');
+        const qdDesc = hasQuocAnTPTC && hasDuongPhuTPTC
+          ? 'Đồng thời có ấn tín, bằng cấp, chức vụ, giấy tờ pháp lý thuận lợi (Quốc Ấn) và nhà cửa, cơ sở đàng hoàng, uy tín vững chắc (Đường Phù).'
+          : hasQuocAnTPTC
+            ? 'Tăng lợi thế về bằng cấp, chức vụ, ấn tín ký duyệt, giấy tờ pháp lý và sự công nhận chính thống.'
+            : 'Mang lại sự đàng hoàng, uy tín và nền tảng nhà cửa, cơ sở ổn định vững vàng.';
+        strengths.push(`<strong>Ấn – Cơ sở tinh (${qdNames}):</strong> ${qdDesc}`);
       }
       if (['Tràng Sinh', 'Quan Đới', 'Lâm Quan', 'Đế Vượng'].includes(p.trangSinh) || (p.trangSinh === 'Mộ' && (p.cungName === 'TÀI BẠCH' || p.cungName === 'ĐIỀN TRẠCH'))) {
         strengths.push(`<strong>Khí lực Vòng Tràng Sinh (${p.trangSinh}):</strong> ${p.trangSinh === 'Mộ' ? 'Đóng thế Nhập Mộ Khố cực kỳ lợi cho giữ gìn, tích sản.' : 'Sinh khí dồi dào giúp mọi kế hoạch tại cung dễ triển khai và thu kết quả.'}`);
@@ -3300,7 +3339,7 @@
       // Định vị Vai Trò (Làm chủ vs Freelancer/Creator vs Quản lý tổ chức) & Cơ chế kiếm tiền
       const hasLeadership = ['Tử Vi', 'Thiên Phủ', 'Thất Sát', 'Phá Quân'].some(s => careerMainPool.has(s)) || corePool.has('Hóa Quyền') || corePool.has('Tả Phù');
       const hasIndependent = ['Thất Sát', 'Phá Quân', 'Thiên Cơ', 'Cự Môn', 'Tham Lang'].some(s => careerMainPool.has(s)) || quanP.chinhTinh.length === 0 || quanP.tuan || quanP.triet;
-      const hasOrgFit = ['Thiên Tướng', 'Thiên Lương', 'Thiên Phủ', 'Thái Dương'].some(s => careerMainPool.has(s)) || corePool.has('Thiên Khôi') || corePool.has('Thiên Việt');
+      const hasOrgFit = ['Thiên Tướng', 'Thiên Lương', 'Thiên Phủ', 'Thái Dương'].some(s => careerMainPool.has(s)) || corePool.has('Thiên Khôi') || corePool.has('Thiên Việt') || corePool.has('Quốc Ấn');
 
       let workRoleType = '';
       if (hasLeadership && hasIndependent) {
@@ -3314,11 +3353,11 @@
       }
 
       const moneyModes = [];
-      if (corePool.has('Thiên Cơ') || corePool.has('Cự Môn') || corePool.has('Văn Xương') || corePool.has('Văn Khúc') || corePool.has('Hóa Khoa')) {
-        moneyModes.push('Trí tuệ, kiến thức & kỹ năng chuyên môn sâu');
+      if (corePool.has('Thiên Cơ') || corePool.has('Cự Môn') || corePool.has('Văn Xương') || corePool.has('Văn Khúc') || corePool.has('Hóa Khoa') || corePool.has('Quốc Ấn')) {
+        moneyModes.push('Trí tuệ, bằng cấp chuyên môn, uy tín pháp lý & chức danh chính thống');
       }
-      if (corePool.has('Thái Dương') || corePool.has('Tham Lang') || corePool.has('Tả Phù') || corePool.has('Hữu Bật') || corePool.has('Đào Hoa')) {
-        moneyModes.push('Giao tiếp, thương hiệu cá nhân & mạng lưới cộng đồng');
+      if (corePool.has('Thái Dương') || corePool.has('Tham Lang') || corePool.has('Tả Phù') || corePool.has('Hữu Bật') || corePool.has('Đào Hoa') || corePool.has('Đường Phù')) {
+        moneyModes.push('Giao tiếp, thương hiệu cá nhân, sự đàng hoàng & mạng lưới cộng đồng');
       }
       if (corePool.has('Vũ Khúc') || corePool.has('Thiên Phủ') || corePool.has('Thái Âm') || corePool.has('Lộc Tồn')) {
         moneyModes.push('Tài sản tích lũy, đầu tư & quản trị dòng vốn');
@@ -3413,18 +3452,18 @@
       // -----------------------------------------------------------------------
       // 4. KẾT LUẬN TỔNG QUÁT: CUỐI CÙNG NGƯỜI NÀY SẼ CÓ GÌ & LÀ AI?
       // -----------------------------------------------------------------------
-      const dienBright = dienP.chinhTinh.some(s => ['M', 'V', 'Đ'].includes(s.vd)) || ['Thiên Phủ', 'Thái Âm', 'Tử Vi', 'Vũ Khúc', 'Lộc Tồn', 'Hóa Lộc'].some(s => getNatalNames(dienP).includes(s)) || dienP.trangSinh === 'Mộ';
+      const dienBright = dienP.chinhTinh.some(s => ['M', 'V', 'Đ'].includes(s.vd)) || ['Thiên Phủ', 'Thái Âm', 'Tử Vi', 'Vũ Khúc', 'Lộc Tồn', 'Hóa Lộc', 'Đường Phù'].some(s => getNatalNames(dienP).includes(s)) || dienP.trangSinh === 'Mộ';
       const taiBright = taiP.chinhTinh.some(s => ['M', 'V', 'Đ'].includes(s.vd)) || corePool.has('Lộc Tồn') || taiTamHop.hoaListTPTC.some(h => h.hoa === 'Hóa Lộc' || h.hoa === 'Hóa Quyền');
       const taiHao = ['Phá Quân', 'Đại Hao', 'Tiểu Hao', 'Địa Không', 'Địa Kiếp'].some(s => getNatalNames(taiP).includes(s) || getNatalNames(dienP).includes(s));
 
       const materialDestiny = dienBright && taiBright && !taiHao
-        ? 'Khả năng tích lũy tài sản và bất động sản trung – hậu vận rất vững vàng; dễ sở hữu nhà đất ổn định, nguồn thu tăng trưởng bền theo tuổi đời.'
+        ? `Khả năng tích lũy tài sản và bất động sản trung – hậu vận rất vững vàng; dễ sở hữu nhà đất ổn định${getNatalNames(dienP).includes('Đường Phù') ? ' (có Đường Phù tăng sự khang trang, đàng hoàng cho cơ ngơi)' : ''}, nguồn thu tăng trưởng bền theo tuổi đời.`
         : taiHao
           ? 'Tài chính vận hành theo thế "tiền vào ra mạnh / luân chuyển để sinh lời" (dễ tự tay gây dựng từ hai bàn tay trắng, tiền đến muộn hơn nhưng càng biết chuyển hóa thành tài sản cố định như đất đai/vàng/quỹ dài hạn thì càng chắc).'
-          : 'Tài sản và nhà cửa tích lũy từng bước ổn định qua công việc chuyên môn và kỷ luật chi tiêu; hậu vận đủ đầy an tâm.';
+          : `Tài sản và nhà cửa tích lũy từng bước ổn định qua công việc chuyên môn và kỷ luật chi tiêu${getNatalNames(dienP).includes('Đường Phù') ? ' (Đường Phù hỗ trợ giữ cơ sở và nơi ăn chốn ở đàng hoàng)' : ''}; hậu vận đủ đầy an tâm.`;
 
-      const legacyDestiny = quanTamHop.cachCucs.some(c => c.type === 'good') || corePool.has('Hóa Khoa') || corePool.has('Hóa Quyền')
-        ? 'Dễ khẳng định vị thế rõ ràng trong lĩnh vực chuyên môn hoặc kinh doanh, được đồng nghiệp/cộng đồng ghi nhận về năng lực thực chất và uy tín lâu dài.'
+      const legacyDestiny = quanTamHop.cachCucs.some(c => c.type === 'good') || corePool.has('Hóa Khoa') || corePool.has('Hóa Quyền') || corePool.has('Quốc Ấn')
+        ? `Dễ khẳng định vị thế rõ ràng trong lĩnh vực chuyên môn hoặc kinh doanh, được đồng nghiệp/cộng đồng ghi nhận về năng lực thực chất${corePool.has('Quốc Ấn') ? ', có ấn tín – bằng cấp hoặc chức danh chính thống (Quốc Ấn)' : ''} và uy tín lâu dài${corePool.has('Đường Phù') ? ' (Đường Phù trợ uy tín, cơ sở vững vàng)' : ''}.`
         : 'Tạo dựng giá trị bền vững bằng sự chân thành, tinh thần trách nhiệm với gia đình và dấu ấn chuyên môn âm thầm nhưng đáng tin cậy.';
 
       // 3 Chìa khóa vàng kích hoạt lá số
@@ -3950,6 +3989,8 @@
       { name: 'Bát Tọa', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Mộc', hoaKhi: 'Quý Tinh', desc: 'Phụ trợ Hữu Bật, chủ về sự an ổn, tước lộc và tôn quý.' },
       { name: 'Thai Phụ', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Kim', hoaKhi: 'Vinh Hiển', desc: 'Chủ về bằng cấp, chức sắc, sự phụ tá đắc lực cho Văn Khúc.' },
       { name: 'Phong Cáo', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Phong Thưởng', desc: 'Chủ về sắc phong, khen thưởng, danh vị và uy tín xã hội.' },
+      { name: 'Quốc Ấn', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Ấn Tín / Danh Vị', desc: 'An thuận 9 cung từ Lộc Tồn; chủ về ấn tín, bằng cấp, chức vụ, sự công nhận và giấy tờ pháp lý.' },
+      { name: 'Đường Phù', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Mộc', hoaKhi: 'Cơ Sở / Uy Tín', desc: 'An nghịch 8 cung từ Lộc Tồn; chủ về nhà cửa, cơ sở vật chất, sự đàng hoàng và uy tín bền vững.' },
       { name: 'Đẩu Quân', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Hỏa', hoaKhi: 'Kỷ Luật', desc: 'Chủ về sự chặt chẽ, nguyên tắc, giữ gìn của cải và định hạn năm.' },
       { name: 'Thiên Tài', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Tài Năng', desc: 'Chủ về năng lực ứng biến, tài nghệ bẩm sinh và trí lực.' },
       { name: 'Thiên Thọ', group: 'Vòng Tràng Sinh & Phụ Tinh', hanh: 'Thổ', hoaKhi: 'Phúc Thọ', desc: 'Chủ về sự điềm đạm, trường thọ, phúc hậu và hóa giải tai ách.' },
